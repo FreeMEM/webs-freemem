@@ -1,0 +1,18 @@
+# Lee S:Startup-Sequence, guarda sus líneas y las escribe de la última a la primera
+Main
+    texto = file_read_text("S:Startup-Sequence")
+    if texto == nil
+        Print "No se puede leer"
+        return
+    end
+    lineas = str_split(texto, "\n")
+    if lineas[lineas.length - 1] == ""
+        lineas.pop()
+    end
+
+    i = lineas.length - 1
+    while i >= 0
+        Print lineas[i]
+        i = i - 1
+    end
+end

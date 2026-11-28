@@ -617,6 +617,85 @@ main dd {
   color: #7f9cc2;
 }
 
+/* ---------- Frente a C: la misma tarea en los dos lenguajes, con sus líneas ---------- */
+
+.frente-cifras {
+  list-style: none;
+  margin: 2rem 0 2.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 60rem;
+}
+
+.frente-cifras li {
+  display: grid;
+  grid-template-columns: 14rem 1fr 12rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.frente-tarea {
+  font-family: var(--fuente-topaz), monospace;
+}
+
+.frente-barras {
+  display: grid;
+  gap: 4px;
+}
+
+.frente-barra {
+  display: block;
+  min-inline-size: fit-content;
+  padding: 0.1rem 0.5rem;
+  font-family: var(--fuente-topaz), monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border: 2px solid var(--negro);
+}
+
+.frente-barra strong {
+  font-weight: 400;
+}
+
+.frente-barra-c {
+  background: var(--blanco-suave);
+  color: var(--azul-codigo);
+}
+
+.frente-barra-dash {
+  background: var(--naranja);
+  color: var(--negro);
+}
+
+.frente-menos {
+  color: var(--blanco-suave);
+  font-size: 0.95rem;
+}
+
+.frente-menos strong {
+  font-family: var(--fuente-topaz), monospace;
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: var(--naranja);
+  margin-right: 0.3rem;
+}
+
+.frente {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.frente-nota {
+  margin: 1.25rem 0 0;
+}
+
+.lista-todo.lista-frente > div {
+  grid-template-columns: 13rem 1fr;
+}
+
 /* ---------- Todo el Amiga: la lista y las funciones por área ---------- */
 
 .seccion-todo,
@@ -826,14 +905,20 @@ main dd {
   .portada,
   .seccion-todo,
   .seccion-editor,
-  .tuberia {
+  .tuberia,
+  .frente {
     grid-template-columns: 1fr;
+  }
+  .frente-cifras li {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
   }
 }
 
 @media (max-width: 40rem) {
   .hechos,
   .lista-todo > div,
+  .lista-todo.lista-frente > div,
   .hitos > div {
     grid-template-columns: 1fr;
     gap: 0.25rem;

@@ -1,0 +1,21 @@
+# Una ventana en el Workbench con un botón de GadTools: al pulsarlo escribe "Pulsado"; se acaba al cerrarla
+Window Hola
+    title "Hola"
+    width 240
+    height 80
+end
+
+Main
+    Hola.open
+    gt_init()
+    boton = gt_button(70, 20, 100, 16, "Pulsa")
+    gt_attach()
+
+    ev = gt_wait_event()
+    while ev != -2
+        if ev == boton
+            Print "Pulsado"
+        end
+        ev = gt_wait_event()
+    end
+end

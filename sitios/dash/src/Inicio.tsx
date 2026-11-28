@@ -4,6 +4,7 @@ import { BolaBoing, Gracias, Cabecera, Codigo, Novedades, Pie, VentanaDesplazabl
 import { AREAS, BASE, BUILTINS, COLUMNAS_DASH, COMPARATIVA, CONTENIDO, DIVISION_CERO, EXTENSION, HISTORIA, LENGUAJES, PRUEBAS, REPO, VELOCIDAD, VIDEO, VIDEO_LIGHTSTORM } from "./contenido";
 import codigos from "./comparativa_codigo.json";
 import ejemplos from "./ejemplos.json";
+import frenteAC from "./frente_a_c.json";
 import { LogoDash } from "./LogoDash";
 import { Pestanas } from "./Pestanas";
 
@@ -26,7 +27,7 @@ function numero(n: number, idioma: Idioma) {
 }
 
 /** Las secciones, en orden: su id es el ancla (#comparativa) que se puede enlazar, igual en los dos idiomas */
-const SECCIONES = ["lightstorm", "novedades", "tuberia", "todo", "tecnica", "comparativa", "historia", "editor", "hecho", "documentacion", "requisitos"] as const;
+const SECCIONES = ["frente-a-c", "lightstorm", "novedades", "tuberia", "todo", "tecnica", "comparativa", "historia", "editor", "hecho", "documentacion", "requisitos"] as const;
 
 /** Título de sección con su ancla: el # lleva a la sección y deja su enlace en la barra del navegador */
 function Titulo({ id, etiqueta, children }: { id: string; etiqueta: string; children: React.ReactNode }) {
@@ -39,6 +40,11 @@ function Titulo({ id, etiqueta, children }: { id: string; etiqueta: string; chil
     </h2>
   );
 }
+
+/** Las tres tareas de "Frente a C", en el orden de sus pestañas (herramientas/frente_a_c.py) */
+const TAREAS = ["ventana", "lineas", "https"] as const;
+/** Los seis programas, en el repositorio de esta web */
+const FUENTES_FRENTE_A_C = "https://github.com/FreeMEM/webs-freemem/tree/main/herramientas/frente_a_c";
 
 function kb(bytes: number) {
   return `${(bytes / 1024).toFixed(1).replace(".0", "")} KB`;
@@ -94,6 +100,34 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
     };
   });
 
+  const frente = TAREAS.map((id) => {
+    const tarea = frenteAC[id];
+    return { id, ...tarea, menos: Math.round((1 - tarea.lineas_dash / tarea.lineas_c) * 100) };
+  });
+  const panelesFrente = frente.map((f) => ({
+    id: `frente-${f.id}`,
+    nombre: t.frenteC.pestanas[f.id],
+    contenido: (
+      <>
+        <div className="frente">
+          <figure className="tuberia-paso tuberia-c">
+            <figcaption>
+              <span className="tuberia-marca">{f.id}.c</span> {f.lineas_c} {t.frenteC.lineas}
+            </figcaption>
+            <Codigo codigo={f.c} lenguaje="c" />
+          </figure>
+          <figure className="tuberia-paso">
+            <figcaption>
+              <span className="tuberia-marca">{f.id}.dash</span> {f.lineas_dash} {t.frenteC.lineas}
+            </figcaption>
+            <Codigo codigo={f.dash} lenguaje="dash" />
+          </figure>
+        </div>
+        <p className="medida frente-nota">{t.frenteC.notas[f.id]}</p>
+      </>
+    ),
+  }));
+
   return (
     <>
       <Cabecera actual="dash" idioma={idioma} rutaOtroIdioma={idioma === "es" ? "/en/" : "/"} />
@@ -127,6 +161,42 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
             ))}
           </ul>
         </nav>
+
+        <section className="seccion" aria-labelledby="frente-a-c">
+          <Titulo id="frente-a-c" etiqueta={t.indice.enlace}>{t.frenteC.titulo}</Titulo>
+          <p className="medida">{t.frenteC.texto}</p>
+          <ul className="frente-cifras">
+            {frente.map((f) => (
+              <li key={f.id}>
+                <span className="frente-tarea">{t.frenteC.pestanas[f.id]}</span>
+                <span className="frente-barras">
+                  <span className="frente-barra frente-barra-c" style={{ inlineSize: "100%" }}>
+                    C <strong>{f.lineas_c}</strong>
+                  </span>
+                  <span className="frente-barra frente-barra-dash" style={{ inlineSize: `${(f.lineas_dash / f.lineas_c) * 100}%` }}>
+                    Dash <strong>{f.lineas_dash}</strong>
+                  </span>
+                </span>
+                <span className="frente-menos">
+                  <strong>{f.menos} %</strong> {t.frenteC.menos}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Pestanas etiqueta={t.frenteC.titulo} paneles={panelesFrente} />
+          <p className="nota medida">
+            {t.frenteC.cuenta} <a href={FUENTES_FRENTE_A_C}>{t.frenteC.fuentes}</a>
+          </p>
+          <h3 className="comparativa-porque">{t.frenteC.listaTitulo}</h3>
+          <dl className="lista-todo lista-tecnica lista-frente">
+            {t.frenteC.lista.map(([que, como]) => (
+              <div key={que}>
+                <dt>{que}</dt>
+                <dd>{como}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <section className="seccion seccion-editor seccion-lightstorm" aria-labelledby="lightstorm">
           <div className="editor-texto">

@@ -1,0 +1,11 @@
+# Baja https://dash.freemem.space/ comprobando el certificado y dice el estado y cuántos bytes trae la página
+import "lib/red/http.dash"
+
+Main
+    r = http_get("https://dash.freemem.space/", 15000)
+    if r.error != ""
+        Print r.error
+    else
+        Print "#{r.estado}: #{r.cuerpo.length} bytes"
+    end
+end

@@ -10,19 +10,19 @@ export const VIDEO = "_UTJ_0s3xLc";
 /** El vídeo sobre LightStorm 3D de SantiDarkG (hecho con Dash), uno por idioma; publicado con su permiso. */
 export const VIDEO_LIGHTSTORM = { es: "EX7Y2g-nRDk", en: "ZPfov4_nNpo" };
 export const BASE = "https://dash.freemem.space";
-export const BUILTINS = 1080;
+export const BUILTINS = 1116;
 
 /** Las funciones de Dash por área (docs/BUILTINS.md): nombre en castellano, en inglés y cuántas. */
 export const AREAS = [
-  ["MUI", "MUI", 122],
+  ["MUI", "MUI", 126],
   ["Tareas, reloj y escritorio", "Tasks, clock and desktop", 94],
   ["Gráficos avanzados: sprites, BOBs, mapas", "Advanced graphics: sprites, BOBs, maps", 91],
   ["ReAction", "ReAction", 79],
   ["Intuition: ventanas y gadgets", "Intuition: windows and gadgets", 60],
-  ["Red: TCP, UDP, TLS y en segundo plano", "Network: TCP, UDP, TLS and in the background", 47],
+  ["Red: TCP, UDP, TLS y en segundo plano", "Network: TCP, UDP, TLS and in the background", 53],
   ["Sistema y programa", "System and program", 49],
-  ["Texto, UTF-8 y búferes", "Text, UTF-8 and buffers", 40],
-  ["Imágenes y fuentes", "Pictures and fonts", 38],
+  ["Texto, UTF-8 y búferes", "Text, UTF-8 and buffers", 43],
+  ["Imágenes y fuentes", "Pictures and fonts", 39],
   ["Entrada y pantallas", "Input and screens", 37],
   ["Sistema y memoria", "System and memory", 32],
   ["DashOS", "DashOS", 32],
@@ -34,7 +34,8 @@ export const AREAS = [
   ["Matemáticas", "Maths", 22],
   ["RTG", "RTG", 21],
   ["Audio", "Audio", 26],
-  ["3D con MiniGL", "3D with MiniGL", 41],
+  ["3D con MiniGL", "3D with MiniGL", 44],
+  ["Sistemas de archivos (handlers)", "File systems (handlers)", 19],
   ["Compresión, portapapeles, JSON y más", "Compression, clipboard, JSON and more", 78],
 ] as const;
 
@@ -85,7 +86,7 @@ export const CONTENIDO = {
     bola: "La bola Boing, la demo del Amiga de 1984, botando",
     novedades: {
       titulo: "Novedades: Dash 2.2",
-      texto: "La última versión es la 2.18.1, del 18 de noviembre de 2026. Compila también para DashOS (AArch64), trae lo que piden el dock y los colores de Trasfondo y lo que necesita dashgit, un git escrito en Dash, y un instalador que pone al día una instalación anterior. Desde la 2.0, con la misma orden, dash, un programa se compila de dos formas: a un ejecutable hunk nativo del Amiga, o a C intermedio que compila GCC.",
+      texto: "La última versión es la 2.21.0, del 25 de noviembre de 2026. Compila también para DashOS (AArch64), trae lo que piden el dock y los colores de Trasfondo y lo que necesita dashgit, un git escrito en Dash, y un instalador que pone al día una instalación anterior. Desde la 2.0, con la misma orden, dash, un programa se compila de dos formas: a un ejecutable hunk nativo del Amiga, o a C intermedio que compila GCC.",
       lista: [
         {
           estado: "Nuevo en la 2.2",
@@ -100,7 +101,7 @@ export const CONTENIDO = {
         {
           estado: "Para el Amiga",
           titulo: "Y compila en el propio Amiga",
-          texto: "La orden dash funciona en Linux y en el Amiga, desde un 68000 con OS 2.0. Se instala con dash-2.18.1-amiga.lha y su propio instalador, que trae también Forja, el IDE de Dash, con sus editores de sprites y de mapas, e Inferencia, la IA que programa en el Amiga. Un \"hola\" se compila en menos de un segundo en un A1200 emulado, y en 2 o 3 segundos en un A500. El ejecutable que sale es idéntico en el PC y en el Amiga.",
+          texto: "La orden dash funciona en Linux y en el Amiga, desde un 68000 con OS 2.0. Se instala con dash-2.21.0-amiga.lha y su propio instalador, que trae también Forja, el IDE de Dash, con sus editores de sprites y de mapas, e Inferencia, la IA que programa en el Amiga. Un \"hola\" se compila en menos de un segundo en un A1200 emulado, y en 2 o 3 segundos en un A500. El ejecutable que sale es idéntico en el PC y en el Amiga.",
         },
         {
           estado: "Medido",
@@ -109,19 +110,48 @@ export const CONTENIDO = {
         },
         {
           estado: "Hecho",
-          titulo: "1080 funciones, cada una explicada",
+          titulo: `${BUILTINS} funciones, cada una explicada`,
           texto: "Todas están explicadas en castellano y en inglés: qué es cada parámetro, qué devuelven y qué pasa si fallan, con una introducción y un ejemplo probado por grupo. Entre las nuevas de la 2.x hay imágenes JPEG, PNG, WebP y SVG que decodifica el propio programa, fuentes TrueType y WOFF, red en segundo plano, un gestor de ventanas, un depurador que también usa VS Code y, en la 2.2, mapas de tiles. Con @link se pueden enlazar librerías de C; QuickJS ya funciona compilado directo a hunk.",
         },
         {
           estado: "Futuro",
-          titulo: "C intermedio, camino a PowerPC",
-          texto: "El modo --gcc genera C y lo compila el GCC de Amiga de bebbo. Hoy da ejecutables de 68000 y sirve para los programas que llevan C dentro (@native). Esos ejecutables ya funcionan en MorphOS con su emulación de 68k. Como GCC también genera código PowerPC, por ahí llegará la versión nativa para MorphOS y AmigaOS 4.",
+          titulo: "PowerPC, sin pasar por C",
+          texto: "El modo --gcc genera C y lo compila el GCC de Amiga de bebbo. Hoy da ejecutables de 68000 y sirve para los programas que llevan C dentro (@native). Los ejecutables de 68k ya funcionan en MorphOS con su emulación. La versión nativa para MorphOS y AmigaOS 4 la generará el propio compilador de Dash, como ya hace con el 68000 y con AArch64, sin pasar por C. Está decidido y aún sin empezar.",
         },
+      ],
+    },
+    frenteC: {
+      titulo: "Lo que en C se hace a mano, Dash lo trae hecho",
+      texto:
+        "Con C se puede programar todo el Amiga, pero cada programa empieza por lo mismo: abrir librerías, pedir memoria y devolverla, comprobar cada puntero y cerrarlo todo en orden, también cuando algo falla. En Dash eso ya está hecho, y en el código queda solo lo que hace tu programa. Aquí tienes tres tareas escritas en C con el SDK y en Dash. El C está escrito como en un programa de verdad: comprueba cada error y libera todo lo que pide.",
+      lineas: "líneas",
+      menos: "menos que en C",
+      cuenta:
+        "Se cuentan las líneas de código, sin las vacías ni las que solo llevan un comentario. Los seis programas se compilaron (el C con m68k-amigaos-gcc -O2, los includes de AmigaOS y el SDK de AmiSSL; el de Dash, con ./dash) y se probaron en FS-UAE con AmigaOS 3.2: los de la ventana y el fichero, en un A1200; los de HTTPS, en un 68040 con AmiSSL 5.",
+      fuentes: "Los seis programas, en GitHub",
+      pestanas: { ventana: "Una ventana con un botón", lineas: "Un fichero en líneas", https: "Una página por HTTPS" },
+      notas: {
+        ventana:
+          "Los dos abren una ventana en el Workbench con un botón de GadTools y escriben \"Pulsado\" cada vez que se pulsa. En C hay que bloquear la pantalla, pedir su información visual, calcular dónde empieza el interior de la ventana según el borde y la fuente, atender el aviso de repintar y devolverlo todo al final, en orden. En Dash, gt_init, gt_button y gt_attach hacen todo eso, y al acabar el programa la ventana y sus gadgets se liberan solos.",
+        lineas:
+          "Los dos leen S:Startup-Sequence, guardan sus líneas y las escriben de la última a la primera. El C lee el fichero entero, lo corta en su sitio y guarda las líneas en una tabla que crece con realloc, así que no tiene límite de longitud, igual que el de Dash. Con un búfer fijo y fgets sería más corto, pero una línea más larga que el búfer saldría partida en dos. En Dash, el texto y la lista se liberan solos.",
+        https:
+          "Los dos bajan la portada de esta web, comprueban que el certificado es válido y que es de este servidor, y dicen el estado y el tamaño de la página. El C usa bsdsocket.library y AmiSSL directamente: abre las librerías, busca el nombre, conecta, prepara el TLS, lee la respuesta en un búfer que crece y separa las cabeceras. También tiene que pedir más pila, porque OpenSSL no cabe en la que suele dar el Shell; Dash la pone él solo. El de Dash usa lib/red/http.dash, que viene con Dash, y hace más: sigue redirecciones, entiende las respuestas por trozos (chunked) y las comprimidas, y no se queda esperando para siempre si el servidor no contesta. En C también se puede usar una librería de otros, pero hay que buscarla, compilarla y enlazarla.",
+      },
+      listaTitulo: "Lo que ya no tienes que hacer tú",
+      lista: [
+        ["La memoria", "En C, cada malloc necesita su free y cada OpenLibrary su CloseLibrary, en el orden justo y en cada salida por error. En Dash, los textos, las listas y los structs llevan un contador de referencias y se liberan solos cuando ya nadie los usa, sin recolector de basura y sin pausas. Sus bloques salen de un pool de memoria de exec, que al terminar el programa se devuelve entero. Para buscar fallos, ./dash --memcheck avisa de lo que se libera dos veces, de lo que se usa ya liberado y de lo que queda sin liberar al salir."],
+        ["Textos y listas", "En C, un texto es un char * con un tamaño que decides tú antes, y una lista es un array de tamaño fijo o una tabla que haces crecer a mano con realloc. En Dash, un texto crece lo que haga falta, se une con + y mete cualquier valor con #{...}. Las listas crecen con push, se recortan con [a:b], se ordenan con sort y tienen tipo ([String], [Nodo]), y hay diccionarios {String: T}. Un índice fuera de la lista no escribe en memoria ajena, como pasa en C."],
+        ["El sistema, ya hecho", `${BUILTINS} funciones del Amiga, cada una explicada: ventanas de Intuition, GadTools, MUI y ReAction, gráficos, Blitter, Copper y sprites, sonido y módulos ProTracker, imágenes IFF, PNG y JPEG, red TCP y UDP, TLS con AmiSSL, ARexx, catálogos de idioma y mucho más. No hay que buscar en qué include está cada estructura ni hacer castings, y Dash abre las librerías que hacen falta y las cierra al acabar.`],
+        ["Errores con fichero y línea", "AmigaOS 3 no protege la memoria. En C, leer un campo por un puntero NULL da basura, escribirlo machaca los vectores del procesador, que están en la dirección 0, y una división por cero acaba en un Guru. Un programa de Dash, en cambio, para con un mensaje como Error: campo de nil (en juego.dash:42), cierra sus ventanas y pantallas, libera su memoria y deja el Amiga funcionando. Con una excepción del procesador (dirección impar, instrucción ilegal, división por cero...) dice cuál fue y dónde; con --memcheck, también la línea de Dash. Funciona en cualquier Amiga, también en un 68000 sin MMU, y cuesta poco: el ejecutable de Tachyon, con 30.000 líneas, crece un 0,1 %. Lo que no puede evitar es que tu propio C (@native) escriba por un puntero salvaje."],
+        ["Una orden, un ejecutable", "./dash programa.dash -o programa da el ejecutable de Amiga, en el PC o en el propio Amiga, desde un 68000 con AmigaOS 2.0. No hay que montar un SDK, elegir librerías de enlace ni escribir un Makefile. Con ./dash --gcc, el mismo programa pasa por C y lo compila el GCC de Amiga. El mismo código compila también para DashOS (AArch64). PowerPC, para MorphOS y AmigaOS 4, es el siguiente paso; mientras, los ejecutables de 68k ya funcionan en MorphOS con su emulación."],
+        ["Las herramientas", "La extensión de VS Code marca los errores mientras escribes, compila, lanza el programa en el emulador y depura con F5, y su editor visual de MUI coloca los objetos de la ventana y escribe el código. En el Amiga, Forja, el IDE de Dash, compila y depura, tiene su diseñador de ventanas MUI y trae editores de sprites y de mapas. Y Dash está probado en programas grandes: Tachyon, un navegador web de más de 30.000 líneas; Trasfondo, el escritorio que se dibuja en el fondo del Workbench; y Hangar, unas 12.000 líneas, que busca, instala y pone al día programas del Amiga."],
       ],
     },
     indice: {
       titulo: "En esta página",
       enlace: "Enlace a esta sección",
+      "frente-a-c": "Frente a C",
       lightstorm: "LightStorm 3D",
       novedades: "Novedades",
       tuberia: "De Dash a 68k",
@@ -283,7 +313,7 @@ export const CONTENIDO = {
     requisitos: {
       titulo: "Lo que necesitas",
       amiga: ["Para los programas", "AmigaOS 3.0 o posterior; con un 68000 basta. Para MUI y HTTPS, un 68020. También funcionan en MorphOS, con su emulación de 68k."],
-      instalarAmiga: ["Para compilar en el Amiga", "Un 68000 y AmigaOS 2.0 o posterior. Descarga dash-2.18.1-amiga.lha de las releases de GitHub, descomprímelo y haz doble clic en Instalar: deja el cajón Dash donde elijas y añade el Assign DASH: y el Path a S:User-Startup (si ya tienes Dash, lo pone al día en su sitio). Desde la 2.9.1, Forja trae las versiones nuevas desde su menú Proyecto. Luego, en un Shell: dash DASH:examples/hola.dash -o RAM:hola. Trae también Forja, el IDE de Dash, e Inferencia, la IA que programa en el Amiga (las dos usan MUI: Forja, la 3.8 o la 5; Inferencia, la 5)."],
+      instalarAmiga: ["Para compilar en el Amiga", "Un 68000 y AmigaOS 2.0 o posterior. Descarga dash-2.21.0-amiga.lha de las releases de GitHub, descomprímelo y haz doble clic en Instalar: deja el cajón Dash donde elijas y añade el Assign DASH: y el Path a S:User-Startup (si ya tienes Dash, lo pone al día en su sitio). Desde la 2.9.1, Forja trae las versiones nuevas desde su menú Proyecto. Luego, en un Shell: dash DASH:examples/hola.dash -o RAM:hola. Trae también Forja, el IDE de Dash, e Inferencia, la IA que programa en el Amiga (las dos usan MUI: Forja, la 3.8 o la 5; Inferencia, la 5)."],
       pc: ["Para compilar en el PC", "Linux, macOS o WSL2, con un compilador de C, make y Python 3 para construir el compilador de Dash (en un Mac todavía sin probar). Compilas en el PC y pasas al Amiga un ejecutable listo para usar, o compilas en el propio Amiga. Para --gcc (y los programas con C dentro), además Lark y el compilador cruzado m68k-amigaos-gcc."],
       guia: "Guía para empezar",
     },
@@ -304,7 +334,7 @@ export const CONTENIDO = {
     bola: "The Boing ball, the 1984 Amiga demo, bouncing",
     novedades: {
       titulo: "What's new: Dash 2.2",
-      texto: "The latest version is 2.18.1, from 18 November 2026. It also compiles for DashOS (AArch64), brings what Trasfondo's dock and colours ask for and what dashgit, a git written in Dash, needs, and an installer that updates an earlier installation. Since 2.0, with the same command, dash, a program compiles in two ways: to a native Amiga hunk executable, or to intermediate C that GCC compiles.",
+      texto: "The latest version is 2.21.0, from 25 November 2026. It also compiles for DashOS (AArch64), brings what Trasfondo's dock and colours ask for and what dashgit, a git written in Dash, needs, and an installer that updates an earlier installation. Since 2.0, with the same command, dash, a program compiles in two ways: to a native Amiga hunk executable, or to intermediate C that GCC compiles.",
       lista: [
         {
           estado: "New in 2.2",
@@ -319,7 +349,7 @@ export const CONTENIDO = {
         {
           estado: "For the Amiga",
           titulo: "And it compiles on the Amiga itself",
-          texto: "The dash command runs on Linux and on the Amiga, from a 68000 with OS 2.0. It installs with dash-2.18.1-amiga.lha and its own installer, which also brings Forja, Dash's IDE, with its sprite and map editors, and Inferencia, the AI that programs on the Amiga. A \"hello\" compiles in under a second on an emulated A1200, and in 2 to 3 seconds on an A500. The executable it produces is identical on the PC and on the Amiga.",
+          texto: "The dash command runs on Linux and on the Amiga, from a 68000 with OS 2.0. It installs with dash-2.21.0-amiga.lha and its own installer, which also brings Forja, Dash's IDE, with its sprite and map editors, and Inferencia, the AI that programs on the Amiga. A \"hello\" compiles in under a second on an emulated A1200, and in 2 to 3 seconds on an A500. The executable it produces is identical on the PC and on the Amiga.",
         },
         {
           estado: "Measured",
@@ -328,19 +358,48 @@ export const CONTENIDO = {
         },
         {
           estado: "Done",
-          titulo: "1080 functions, each one explained",
+          titulo: `${BUILTINS} functions, each one explained`,
           texto: "All of them are explained in English and Spanish: what each parameter is, what they return and what happens when they fail, with an introduction and a tested example per group. The new ones in 2.x include JPEG, PNG, WebP and SVG images decoded by the program itself, TrueType and WOFF fonts, background networking, a window manager, a debugger that VS Code uses too and, in 2.2, tile maps. With @link you can link C libraries; QuickJS already works compiled straight to hunk.",
         },
         {
           estado: "Future",
-          titulo: "Intermediate C, the way to PowerPC",
-          texto: "The --gcc mode generates C and bebbo's Amiga GCC compiles it. Today it makes 68000 executables and handles programs with C inside (@native). Those executables already run on MorphOS through its 68k emulation. Since GCC also generates PowerPC code, that is how the native version for MorphOS and AmigaOS 4 will come.",
+          titulo: "PowerPC, without going through C",
+          texto: "The --gcc mode generates C and bebbo's Amiga GCC compiles it. Today it makes 68000 executables and handles programs with C inside (@native). The 68k executables already run on MorphOS through its emulation. The native version for MorphOS and AmigaOS 4 will be generated by Dash's own compiler, as it already does for the 68000 and AArch64, without going through C. That is decided and not started yet.",
         },
+      ],
+    },
+    frenteC: {
+      titulo: "What you do by hand in C, Dash already has",
+      texto:
+        "You can program the whole Amiga in C, but every program starts with the same chores: opening libraries, allocating memory and giving it back, checking every pointer and closing everything in the right order, also when something fails. Dash already does all that, so your code only has what your program does. Here are three tasks written in C with the SDK and in Dash. The C is written as in a real program: it checks every error and frees everything it asks for.",
+      lineas: "lines",
+      menos: "fewer than in C",
+      cuenta:
+        "Lines of code are counted without blank lines or lines that are only a comment. All six programs were compiled (the C with m68k-amigaos-gcc -O2, the AmigaOS includes and the AmiSSL SDK; the Dash with ./dash) and tested in FS-UAE with AmigaOS 3.2: the window and file ones on an A1200, the HTTPS ones on a 68040 with AmiSSL 5.",
+      fuentes: "The six programs, on GitHub",
+      pestanas: { ventana: "A window with a button", lineas: "A file as lines", https: "A page over HTTPS" },
+      notas: {
+        ventana:
+          "Both open a window on the Workbench with a GadTools button and print \"Pulsado\" (pressed) each time it is clicked. In C you have to lock the screen, get its visual info, work out where the inside of the window starts from the border and the font, handle the refresh message and give everything back at the end, in order. In Dash, gt_init, gt_button and gt_attach do all that, and when the program ends the window and its gadgets are freed on their own.",
+        lineas:
+          "Both read S:Startup-Sequence, keep its lines and print them from the last one to the first. The C reads the whole file, cuts it in place and keeps the lines in a table that grows with realloc, so it has no line length limit, just like the Dash one. With a fixed buffer and fgets it would be shorter, but a line longer than the buffer would come out split in two. In Dash, the text and the list are freed on their own.",
+        https:
+          "Both fetch the front page of this site, check that the certificate is valid and belongs to this server, and print the status and the size of the page. The C uses bsdsocket.library and AmiSSL directly: it opens the libraries, looks up the name, connects, sets up TLS, reads the response into a growing buffer and splits off the headers. It also has to ask for more stack, because OpenSSL doesn't fit in what the Shell usually gives; Dash sets it by itself. The Dash one uses lib/red/http.dash, which comes with Dash, and does more: it follows redirects, understands chunked and compressed responses, and doesn't wait forever if the server doesn't answer. In C you can also use someone else's library, but you have to find it, build it and link it.",
+      },
+      listaTitulo: "What you no longer have to do yourself",
+      lista: [
+        ["Memory", "In C, every malloc needs its free and every OpenLibrary its CloseLibrary, in the right order and on every error path. In Dash, strings, lists and structs have a reference count and are freed on their own when nothing uses them, with no garbage collector and no pauses. Their blocks come from an exec memory pool, which is given back whole when the program ends. To find bugs, ./dash --memcheck reports what is freed twice, what is used after being freed and what is left unfreed at exit."],
+        ["Strings and lists", "In C, a string is a char * with a size you choose beforehand, and a list is a fixed-size array or a table you grow by hand with realloc. In Dash, a string grows as much as needed, joins with + and takes any value with #{...}. Lists grow with push, slice with [a:b], sort with sort and have a type ([String], [Nodo]), and there are {String: T} dictionaries. An index outside the list doesn't write over someone else's memory, as it does in C."],
+        ["The system, already done", `${BUILTINS} Amiga functions, each one explained: Intuition windows, GadTools, MUI and ReAction, graphics, Blitter, Copper and sprites, sound and ProTracker modules, IFF, PNG and JPEG images, TCP and UDP networking, TLS with AmiSSL, ARexx, language catalogs and much more. You don't look up which include each structure lives in or write casts, and Dash opens the libraries it needs and closes them at the end.`],
+        ["Errors with file and line", "AmigaOS 3 has no memory protection. In C, reading a field through a NULL pointer gives garbage, writing it overwrites the processor's vectors, which live at address 0, and a division by zero ends in a Guru. A Dash program, instead, stops with a message like Error: campo de nil (en juego.dash:42), closes its windows and screens, frees its memory and leaves the Amiga running. With a processor exception (odd address, illegal instruction, division by zero...) it says which one and where; with --memcheck, also the Dash line. It works on any Amiga, including a 68000 with no MMU, and costs little: Tachyon's executable, with 30,000 lines, grows by 0.1%. What it can't prevent is your own C (@native) writing through a wild pointer."],
+        ["One command, one executable", "./dash program.dash -o program gives you the Amiga executable, on the PC or on the Amiga itself, from a 68000 with AmigaOS 2.0. No SDK to set up, no link libraries to pick and no Makefile to write. With ./dash --gcc, the same program goes through C and the Amiga GCC compiles it. The same code also compiles for DashOS (AArch64). PowerPC, for MorphOS and AmigaOS 4, is the next step; meanwhile, the 68k executables already run on MorphOS through its emulation."],
+        ["The tools", "The VS Code extension marks errors as you type, compiles, runs the program in the emulator and debugs with F5, and its visual MUI editor places the window's objects and writes the code. On the Amiga, Forja, Dash's IDE, compiles and debugs, has its own MUI window designer and comes with sprite and map editors. And Dash is proven in large programs: Tachyon, a web browser of over 30,000 lines; Trasfondo, the desktop drawn on the Workbench backdrop; and Hangar, about 12,000 lines, which finds, installs and updates Amiga programs."],
       ],
     },
     indice: {
       titulo: "On this page",
       enlace: "Link to this section",
+      "frente-a-c": "Dash vs C",
       lightstorm: "LightStorm 3D",
       novedades: "What's new",
       tuberia: "From Dash to 68k",
@@ -502,7 +561,7 @@ export const CONTENIDO = {
     requisitos: {
       titulo: "What you need",
       amiga: ["For the programs", "AmigaOS 3.0 or later; a 68000 is enough. For MUI and HTTPS, a 68020. They also run on MorphOS, through its 68k emulation."],
-      instalarAmiga: ["To compile on the Amiga", "A 68000 and AmigaOS 2.0 or later. Download dash-2.18.1-amiga.lha from the GitHub releases, unpack it and double-click Instalar: it puts the Dash drawer wherever you choose and adds the DASH: assign and the Path to S:User-Startup (if you already have Dash, it updates it where it is). From 2.9.1 on, Forja brings new versions from its Project menu. Then, in a Shell: dash DASH:examples/hola.dash -o RAM:hola. It also brings Forja, Dash's IDE, and Inferencia, the AI that programs on the Amiga (both use MUI: Forja 3.8 or 5, Inferencia 5)."],
+      instalarAmiga: ["To compile on the Amiga", "A 68000 and AmigaOS 2.0 or later. Download dash-2.21.0-amiga.lha from the GitHub releases, unpack it and double-click Instalar: it puts the Dash drawer wherever you choose and adds the DASH: assign and the Path to S:User-Startup (if you already have Dash, it updates it where it is). From 2.9.1 on, Forja brings new versions from its Project menu. Then, in a Shell: dash DASH:examples/hola.dash -o RAM:hola. It also brings Forja, Dash's IDE, and Inferencia, the AI that programs on the Amiga (both use MUI: Forja 3.8 or 5, Inferencia 5)."],
       pc: ["To compile on the PC", "Linux, macOS or WSL2, with a C compiler, make and Python 3 to build Dash's compiler (not tried on a Mac yet). You compile on the PC and copy a ready-to-run executable to the Amiga, or you compile on the Amiga itself. For --gcc (and programs with C inside), also Lark and the m68k-amigaos-gcc cross compiler."],
       guia: "Getting started guide",
     },
