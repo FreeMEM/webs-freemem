@@ -15,7 +15,7 @@ export const BUILTINS = 1116;
 /** Las funciones de Dash por área (docs/BUILTINS.md): nombre en castellano, en inglés y cuántas. */
 export const AREAS = [
   ["MUI", "MUI", 126],
-  ["Tareas, reloj y escritorio", "Tasks, clock and desktop", 94],
+  ["Tareas, reloj y escritorio", "Tasks, clock and desktop", 93],
   ["Gráficos avanzados: sprites, BOBs, mapas", "Advanced graphics: sprites, BOBs, maps", 91],
   ["ReAction", "ReAction", 79],
   ["Intuition: ventanas y gadgets", "Intuition: windows and gadgets", 60],
@@ -85,13 +85,18 @@ export const CONTENIDO = {
     vscode: "Extensión para VS Code",
     bola: "La bola Boing, la demo del Amiga de 1984, botando",
     novedades: {
-      titulo: "Novedades: Dash 2.2",
-      texto: "La última versión es la 2.21.0, del 25 de noviembre de 2026. Compila también para DashOS (AArch64), trae lo que piden el dock y los colores de Trasfondo y lo que necesita dashgit, un git escrito en Dash, y un instalador que pone al día una instalación anterior. Desde la 2.0, con la misma orden, dash, un programa se compila de dos formas: a un ejecutable hunk nativo del Amiga, o a C intermedio que compila GCC.",
+      titulo: "Novedades: Dash 2.21",
+      texto: "La última versión es la 2.21.0, del 25 de noviembre de 2026. Un programa ya puede aceptar un certificado TLS que no se puede comprobar después de avisar al usuario, como hacen los navegadores. La 2.20.0, del día antes, trajo los sistemas de archivos escritos en Dash y un motor 3D en lib/. Desde la 2.0, con la misma orden, dash, un programa se compila de dos formas: a un ejecutable hunk nativo del Amiga, o a C intermedio que compila GCC.",
       lista: [
         {
-          estado: "Nuevo en la 2.2",
-          titulo: "Para hacer juegos",
-          texto: "Mapas de tiles con capas, celdas en espejo y objetos (tilemap_*), en el formato del editor de mapas de Forja; tilemap_draw pinta un trozo del mapa de una vez. Sprites acoplados de 15 colores, bob_paste para pintar un fotograma con máscara, doble búfer de pantalla (screen_double_buffer y screen_flip) y key_down, que dice si una tecla está pulsada ahora. Lo que ya compilaba sigue igual; solo cambia que una ventana sin pantalla propia se abre en la pantalla pública por defecto, que casi siempre es el Workbench.",
+          estado: "Nuevo en la 2.21",
+          titulo: "Certificados que se aceptan avisando",
+          texto: "Si el certificado de un servidor no se puede comprobar (autofirmado, de un emisor desconocido, caducado...), tls_last_cert da sus datos para enseñárselos al usuario: para quién es, quién lo emite, las fechas, la huella SHA-256 y el motivo. Si el usuario lo acepta, tls_trust lo da por bueno desde ese momento, también en la red en segundo plano. Los demás certificados se siguen comprobando. dashgit ya lo usa con los servidores https.",
+        },
+        {
+          estado: "Nuevo en la 2.20",
+          titulo: "Sistemas de archivos en Dash",
+          texto: "Con ./dash --handler, un programa de Dash es un handler de DOS, un sistema de archivos del Amiga, con 19 funciones para paquetes, volúmenes y bloques del dispositivo y un ejemplo, un disco en RAM. Además, MiniGL dibuja listas enteras de vértices de una vez, lib/motor3d.dash es el motor 3D por software de Titan Force para otros juegos, y las aplicaciones MUI se pueden iconificar desde el programa.",
         },
         {
           estado: "Desde la 2.0",
@@ -233,6 +238,10 @@ export const CONTENIDO = {
       veces: "veces más rápido",
       hitosTitulo: "Lo que se hizo",
       hitos: [
+        ["25 nov.", "Dash 2.21.0: aceptar, después de avisar al usuario, un certificado TLS que no se puede comprobar, como hacen los navegadores (tls_last_cert, tls_trust). dashgit lo usa con los servidores https."],
+        ["24 nov.", "Dash 2.20.0: sistemas de archivos escritos en Dash (./dash --handler), MiniGL en bloque, lib/motor3d.dash, el motor 3D de Titan Force, iconificar aplicaciones MUI (lo pidió PerspexSphinx para Tachyon) y el rodeo del fallo del JIT de Emu68 que colgaba Tachyon en una PiStorm (lo contaron David Martínez y BordanBordan). Con la extensión de VS Code 0.6.0."],
+        ["21 nov.", "Dash 2.19.0: net_bg_peer, la dirección a la que llegó de verdad una conexión, para que Tachyon se proteja del DNS rebinding (lo pidió la revisión de seguridad de Rodrigo Sáez), y flake.nix para preparar Dash con Nix (de nihirash)."],
+        ["21 nov.", "Dash 2.18.2: tooltype() mira primero el icono de proyecto con el que se abrió el programa, como hace el Workbench (lo contó Ferrán García)."],
         ["18 nov.", "Dash 2.18.1: con DOpus de escritorio, lo pintado con desktop_canvas (el panel de Trasfondo) ya no se queda en pantalla al quitarse (lo contó Ferrán García)."],
         ["18 nov.", "Dash 2.18.0: wm_screen_front, para saber si la pantalla del Workbench está delante (el dock de Trasfondo ya no sale con DOpus delante, lo contó Ernesto Laura de la Fuente), y arreglos de lo que salió con Fragua y Tachyon: structs sin campos, conversiones con --fpu, x.close(), const W, step y métodos con _."],
         ["17 nov.", "Dash 2.17.1: los arreglos que salieron al grabar el vídeo de Forja 0.8 (Esc, Ctrl+/ con teclado castellano, campos de texto en MUI 3.8, sprites tras Ctrl-C), con Forja 0.8.1."],
@@ -333,13 +342,18 @@ export const CONTENIDO = {
     vscode: "VS Code extension",
     bola: "The Boing ball, the 1984 Amiga demo, bouncing",
     novedades: {
-      titulo: "What's new: Dash 2.2",
-      texto: "The latest version is 2.21.0, from 25 November 2026. It also compiles for DashOS (AArch64), brings what Trasfondo's dock and colours ask for and what dashgit, a git written in Dash, needs, and an installer that updates an earlier installation. Since 2.0, with the same command, dash, a program compiles in two ways: to a native Amiga hunk executable, or to intermediate C that GCC compiles.",
+      titulo: "What's new: Dash 2.21",
+      texto: "The latest version is 2.21.0, from 25 November 2026. A program can now accept a TLS certificate that cannot be verified after warning the user, as browsers do. 2.20.0, from the day before, brought file systems written in Dash and a 3D engine in lib/. Since 2.0, with the same command, dash, a program compiles in two ways: to a native Amiga hunk executable, or to intermediate C that GCC compiles.",
       lista: [
         {
-          estado: "New in 2.2",
-          titulo: "For making games",
-          texto: "Tile maps with layers, mirrored cells and objects (tilemap_*), in the format of Forja's map editor; tilemap_draw draws a piece of the map in one go. Attached 15-colour sprites, bob_paste to draw a frame with its mask, screen double buffering (screen_double_buffer and screen_flip) and key_down, which tells whether a key is held down right now. What compiled before still does; the only change is that a window without its own screen opens on the default public screen, which is nearly always the Workbench.",
+          estado: "New in 2.21",
+          titulo: "Certificates accepted after a warning",
+          texto: "When a server's certificate cannot be verified (self-signed, from an unknown issuer, expired...), tls_last_cert gives its details to show the user: who it is for, who issued it, the dates, the SHA-256 fingerprint and the reason. If the user accepts it, tls_trust takes it as good from then on, also in background networking. Other certificates are still checked. dashgit already uses it with https servers.",
+        },
+        {
+          estado: "New in 2.20",
+          titulo: "File systems in Dash",
+          texto: "With ./dash --handler, a Dash program is a DOS handler, an Amiga file system, with 19 functions for packets, volumes and device blocks and an example, a RAM disk. Also, MiniGL draws whole arrays of vertices at once, lib/motor3d.dash is Titan Force's software 3D engine for other games, and MUI applications can be iconified from the program.",
         },
         {
           estado: "Since 2.0",
@@ -481,6 +495,10 @@ export const CONTENIDO = {
       veces: "times faster",
       hitosTitulo: "What was done",
       hitos: [
+        ["25 Nov", "Dash 2.21.0: accepting, after warning the user, a TLS certificate that cannot be verified, as browsers do (tls_last_cert, tls_trust). dashgit uses it with https servers."],
+        ["24 Nov", "Dash 2.20.0: file systems written in Dash (./dash --handler), batched MiniGL, lib/motor3d.dash, Titan Force's 3D engine, iconifying MUI applications (requested by PerspexSphinx for Tachyon) and the workaround for the Emu68 JIT bug that hung Tachyon on a PiStorm (reported by David Martínez and BordanBordan). With VS Code extension 0.6.0."],
+        ["21 Nov", "Dash 2.19.0: net_bg_peer, the address a connection really reached, so Tachyon can guard against DNS rebinding (requested by Rodrigo Sáez's security review), and flake.nix to set Dash up with Nix (by nihirash)."],
+        ["21 Nov", "Dash 2.18.2: tooltype() looks first at the project icon the program was opened with, as Workbench does (reported by Ferrán García)."],
         ["18 Nov", "Dash 2.18.1: with DOpus as the desktop, what desktop_canvas draws (Trasfondo's panel) no longer stays on screen when it goes away (reported by Ferrán García)."],
         ["18 Nov", "Dash 2.18.0: wm_screen_front, to know whether the Workbench screen is in front (Trasfondo's dock no longer pops up with DOpus in front, reported by Ernesto Laura de la Fuente), and fixes from what came up with Fragua and Tachyon: structs without fields, conversions with --fpu, x.close(), const W, step and methods with _."],
         ["17 Nov", "Dash 2.17.1: the fixes that came up while recording the Forja 0.8 video (Esc, Ctrl+/ with the Spanish keymap, text fields on MUI 3.8, sprites after Ctrl-C), with Forja 0.8.1."],
