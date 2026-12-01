@@ -2,7 +2,7 @@ import type { Idioma } from "retro";
 
 /**
  * Los textos de la web en sus dos idiomas. Cada afirmación, contrastada con el README.md, el PLAN.md y
- * docs/diseño/RESUMEN.md del repositorio de DashOS (10/11/2026) y puesta al día el 13/11/2026 con el estado que dio su sesión. No prometer fechas ni nada que no esté ahí.
+ * docs/diseño/RESUMEN.md del repositorio de DashOS (10/11/2026) y puesta al día el 13/11/2026 con el estado que dio su sesión, y el 1/12/2026 con el README nuevo (x86-64, la caja en Linux y AROS). No prometer fechas ni nada que no esté ahí.
  * Los datos de la arquitectura y del avance están en datos.ts.
  */
 export const BASE = "https://dashos.freemem.space";
@@ -13,20 +13,20 @@ export const pc = (n: number, idioma: Idioma) => (idioma === "es" ? `${n.toLocal
 
 export const CONTENIDO = {
   es: {
-    titulo: "DashOS: un sistema operativo con la API de AmigaOS para ordenadores ARM",
+    titulo: "DashOS: un sistema operativo con la API de AmigaOS para ARM y PC",
     descripcion:
-      "DashOS es un sistema operativo propio para ordenadores ARM, empezando por la Raspberry Pi, con un micronúcleo en Rust y la API de AmigaOS. Está en desarrollo: aquí se ve cómo está hecho y cuánto lleva cada pieza.",
+      "DashOS es un sistema operativo propio para ordenadores ARM, empezando por la Raspberry Pi, y para PC x86-64, con un micronúcleo en Rust y la API de AmigaOS. Está en desarrollo: aquí se ve cómo está hecho y cuánto lleva cada pieza.",
     entradilla: "Moderno por dentro, Amiga por fuera.",
     intro: [
-      "DashOS es un sistema operativo propio para ordenadores ARM: primero la Raspberry Pi 4 y la Pi 5, también la Pi 3, y después otros ordenadores ARM que arranquen por UEFI. El kernel es un micronúcleo en Rust que solo reparte la CPU, la memoria, los mensajes y las interrupciones. Todo lo demás son procesos que se hablan por canales y solo pueden hacer lo que les permiten sus llaves.",
-      "Implementa la API de AmigaOS 3.1 de forma nativa en ARM. Los programas 68k del Amiga corren en una caja: un proceso con el JIT de Emu68, que traduce su código a ARM mientras se ejecuta, y sus llamadas al sistema van a bibliotecas nativas, sin emular un Amiga entero. Para el resto de programas hay una caja Linux: Arch Linux ARM en una máquina virtual, con sus ventanas en el escritorio.",
+      "DashOS es un sistema operativo propio para ordenadores ARM y PC x86-64: primero la Raspberry Pi 4 y la Pi 5, también la Pi 3, los PC de sobremesa y portátiles, y después otros ordenadores ARM que arranquen por UEFI. El kernel es un micronúcleo en Rust que solo reparte la CPU, la memoria, los mensajes y las interrupciones. Todo lo demás son procesos que se hablan por canales y solo pueden hacer lo que les permiten sus llaves.",
+      "Implementa la API de AmigaOS 3.1 de forma nativa. Los programas 68k del Amiga corren en una caja: un proceso con un JIT que traduce su código mientras se ejecuta (Emu68 en ARM y RelevoJIT, el nuestro, en PC), y sus llamadas al sistema van a bibliotecas nativas, sin emular un Amiga entero. Para el resto de programas hay una caja Linux: Arch Linux ARM en una máquina virtual, con sus ventanas en el escritorio.",
     ],
     estado: {
       titulo: "Estado",
       lineas: [
-        "En desarrollo. Todo lo hecho se ha probado en el emulador QEMU; nada todavía en una placa real.",
+        "En desarrollo. Todo lo hecho se ha probado en el emulador QEMU, en ARM y en PC; nada todavía en una máquina real.",
         "Ya hay escritorio, caja Amiga y caja Linux, pero aún no hay ninguna versión que se pueda descargar o instalar.",
-        "Estado al 13 de noviembre de 2026.",
+        "Estado al 1 de diciembre de 2026.",
       ],
     },
     verMarcha: "Ver capturas",
@@ -34,9 +34,10 @@ export const CONTENIDO = {
       titulo: "Qué son las cajas",
       parrafos: [
         "DashOS tiene sus propios programas, nativos para ARM. Los de otros sistemas viven en cajas. Una caja es un proceso aislado de DashOS que hace de casa para esos programas: les da lo que esperan encontrar en su sistema y, por debajo, lo traduce a los servicios de DashOS.",
-        "La caja Amiga ejecuta programas 68k de AmigaOS 3.x. El JIT de Emu68 traduce su código a ARM mientras corre, y sus llamadas al sistema (exec, dos, intuition, gadtools...) van a bibliotecas nativas de DashOS escritas en Rust. No se emula un Amiga entero: sus ventanas son ventanas del escritorio.",
+        "La caja Amiga ejecuta programas 68k de AmigaOS 3.x. Un JIT traduce su código mientras corre (Emu68 a ARM; RelevoJIT, el nuestro, a x86-64), y sus llamadas al sistema (exec, dos, intuition, gadtools...) van a bibliotecas nativas de DashOS escritas en Rust. No se emula un Amiga entero: sus ventanas son ventanas del escritorio.",
         "La caja Linux es una máquina virtual con Arch Linux ARM. Sus programas, como Firefox o los de GTK, salen en el escritorio de DashOS como uno más, con portapapeles, y su red pasa por un cortafuegos.",
         "Estar en una caja tiene dos ventajas. Si un programa de otro sistema falla, cae su caja, no DashOS. Y la caja solo puede hacer lo que le dejan sus llaves: ver los ficheros de su usuario, abrir ventanas, usar la red. Cada ventana lleva una marca con su caja, 68K o LINUX, para que se sepa de dónde viene. Más adelante habrá también una caja PowerPC para programas de WarpOS, MorphOS y AmigaOS 4.",
+        "La caja Amiga también funciona fuera de DashOS, como un programa más de Linux: es el \"WINE de AmigaOS\". Ya van programas como HippoPlayer, pero todavía no está madura: a muchos les faltan funciones. Queremos integrar las cajas también en AROS.",
       ],
     },
     nucleos: {
@@ -100,26 +101,26 @@ export const CONTENIDO = {
     dash: {
       titulo: "Dash, también para DashOS",
       texto:
-        "Los programas de Dash, el lenguaje de FreeMEM para el Amiga, ya corren en la caja Amiga de DashOS, y Dash ya compila programas nativos para ARM, aún sin interfaz gráfica. La idea es que el mismo programa en Dash sirva para AmigaOS 3.x (68k) y para DashOS.",
+        "Los programas de Dash, el lenguaje de FreeMEM para el Amiga, ya corren en la caja Amiga de DashOS, y Dash ya compila programas nativos para ARM, con ventanas del kit de DashOS. La idea es que el mismo programa en Dash sirva para AmigaOS 3.x (68k) y para DashOS.",
       enlace: "Conoce Dash",
     },
     pie: [{ texto: "Código", url: REPO }],
   },
   en: {
-    titulo: "DashOS: an operating system with the AmigaOS API for ARM computers",
+    titulo: "DashOS: an operating system with the AmigaOS API for ARM and PC",
     descripcion:
-      "DashOS is a new operating system for ARM computers, starting with the Raspberry Pi, with a microkernel in Rust and the AmigaOS API. It is in development: this page shows how it is built and how far along each part is.",
+      "DashOS is a new operating system for ARM computers, starting with the Raspberry Pi, and for x86-64 PCs, with a microkernel in Rust and the AmigaOS API. It is in development: this page shows how it is built and how far along each part is.",
     entradilla: "Modern inside, Amiga outside.",
     intro: [
-      "DashOS is a new operating system for ARM computers: the Raspberry Pi 4 and Pi 5 first, the Pi 3 too, and later other ARM computers that boot via UEFI. The kernel is a microkernel in Rust that only shares out the CPU, memory, messages and interrupts. Everything else is a process that talks to the others through channels and can only do what its keys allow.",
-      "It implements the AmigaOS 3.1 API natively on ARM. Amiga 68k programs run in a box: a process with the Emu68 JIT, which translates their code to ARM as it runs, while their system calls go to native libraries, without emulating a whole Amiga. Other programs have a Linux box: Arch Linux ARM in a virtual machine, with its windows on the desktop.",
+      "DashOS is a new operating system for ARM computers and x86-64 PCs: the Raspberry Pi 4 and Pi 5 first, the Pi 3 too, desktop and laptop PCs, and later other ARM computers that boot via UEFI. The kernel is a microkernel in Rust that only shares out the CPU, memory, messages and interrupts. Everything else is a process that talks to the others through channels and can only do what its keys allow.",
+      "It implements the AmigaOS 3.1 API natively. Amiga 68k programs run in a box: a process with a JIT that translates their code as it runs (Emu68 on ARM and RelevoJIT, our own, on PC), while their system calls go to native libraries, without emulating a whole Amiga. Other programs have a Linux box: Arch Linux ARM in a virtual machine, with its windows on the desktop.",
     ],
     estado: {
       titulo: "Status",
       lineas: [
-        "In development. Everything done so far has been tested in the QEMU emulator; nothing on a real board yet.",
+        "In development. Everything done so far has been tested in the QEMU emulator, on ARM and on PC; nothing on a real machine yet.",
         "There is a desktop, an Amiga box and a Linux box, but no release you can download or install yet.",
-        "Status as of 13 November 2026.",
+        "Status as of 1 December 2026.",
       ],
     },
     verMarcha: "See screenshots",
@@ -127,9 +128,10 @@ export const CONTENIDO = {
       titulo: "What the boxes are",
       parrafos: [
         "DashOS has its own programs, native to ARM. Programs from other systems live in boxes. A box is an isolated DashOS process that acts as a home for those programs: it gives them what they expect to find on their own system and, underneath, translates it into DashOS services.",
-        "The Amiga box runs AmigaOS 3.x 68k programs. The Emu68 JIT translates their code to ARM as it runs, and their system calls (exec, dos, intuition, gadtools...) go to native DashOS libraries written in Rust. No whole Amiga is emulated: their windows are desktop windows.",
+        "The Amiga box runs AmigaOS 3.x 68k programs. A JIT translates their code as it runs (Emu68 to ARM; RelevoJIT, our own, to x86-64), and their system calls (exec, dos, intuition, gadtools...) go to native DashOS libraries written in Rust. No whole Amiga is emulated: their windows are desktop windows.",
         "The Linux box is a virtual machine with Arch Linux ARM. Its programs, such as Firefox or GTK apps, appear on the DashOS desktop like any other, with clipboard, and its network goes through a firewall.",
         "Living in a box has two advantages. If a program from another system crashes, its box goes down, not DashOS. And the box can only do what its keys allow: see its user's files, open windows, use the network. Every window carries a badge with its box, 68K or LINUX, so you know where it comes from. Later there will also be a PowerPC box for WarpOS, MorphOS and AmigaOS 4 programs.",
+        "The Amiga box also works outside DashOS, as just another Linux program: it is the \"WINE of AmigaOS\". Programs such as HippoPlayer already work, but it is not mature yet: many still miss functions. We want to bring the boxes to AROS too.",
       ],
     },
     nucleos: {
@@ -193,7 +195,7 @@ export const CONTENIDO = {
     dash: {
       titulo: "Dash, for DashOS too",
       texto:
-        "Programs written in Dash, FreeMEM's language for the Amiga, already run in the DashOS Amiga box, and Dash already builds native ARM programs, without a GUI yet. The idea is that the same Dash program works on AmigaOS 3.x (68k) and on DashOS.",
+        "Programs written in Dash, FreeMEM's language for the Amiga, already run in the DashOS Amiga box, and Dash already builds native ARM programs, with DashOS kit windows. The idea is that the same Dash program works on AmigaOS 3.x (68k) and on DashOS.",
       enlace: "Meet Dash",
     },
     pie: [{ texto: "Code", url: REPO }],

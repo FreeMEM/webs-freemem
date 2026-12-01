@@ -2,7 +2,7 @@ import type { Idioma } from "retro";
 
 /**
  * Las características clave, en grupos (como la portada de redox-os.org), cada una con su estado. Al día del
- * 13/11/2026: el estado que dio la sesión de DashOS sobre la rama revision (y lo hecho en ramas aún sin unir), con
+ * 13/11/2026, puesto al día el 1/12/2026 con el README del repositorio (ARM, x86-64 y la caja en Linux): el estado que dio la sesión de DashOS sobre la rama revision (y lo hecho en ramas aún sin unir), con
  * docs/REVISION_LOOP.md y docs/diseño/RESUMEN.md. Todo lo "hecho" está probado en QEMU, no en una placa real.
  * No publicar: que la Pi 4 o la Pi 5 funcionen en hardware real, cifras que no estén medidas, ni la tienda.
  */
@@ -20,16 +20,20 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
         titulo: "Caja Amiga",
         items: [
           ["hecho", "Programas 68k de AmigaOS 3.x con el JIT de Emu68 y bibliotecas nativas en Rust, sin emular un Amiga entero"],
-          ["hecho", "exec, dos, utility, timer, intuition, gadtools y keymap nativas; graphics y layers, a medias"],
+          ["hecho", "exec, dos, utility, timer, graphics, layers, intuition, gadtools, keymap y commodities, nativas"],
           ["hecho", "GadTools, BOOPSI y ReAction, con dos aspectos: el clásico de 3.x o como DashOS"],
           ["hecho", "Bibliotecas de disco y el AmigaOS del usuario como capa de solo lectura (DashOS no trae ROM ni Workbench)"],
           ["hecho", "Sin discos Amiga falsos: dos.library usa el sistema de archivos de DashOS, con sus volúmenes y asignaciones"],
           ["hecho", "Guardia contra virus: SYS: de solo lectura, papelera, avisos del bloque de arranque y preguntas antes de tocar ficheros vigilados"],
           ["hecho", "La caja corre aislada en su propio proceso, a la vez que el escritorio, la caja Linux y el resto del sistema"],
           ["hecho", "Dentro, las tareas 68k se turnan como en un Amiga: Forbid() solo detiene la caja, no el sistema"],
-          ["curso", "MUI 5 dentro de la caja"],
+          ["hecho", "MUI 5 dentro de la caja"],
+          ["hecho", "Programas de verdad: AMines, AmigaAMP, Directory Opus 5, ProTracker 4.1 y HippoPlayer"],
           ["plan", "Una caja por programa, cada una en su núcleo: comparten los ficheros, y un puente les pasa ARexx, el portapapeles y los puertos"],
-          ["plan", "Red para los programas del Amiga (bsdsocket.library) y chips imitados para juegos y demos"],
+          ["hecho", "Chips imitados (CIA, Blitter, Copper, Paula, Denise y sprites) para los programas que los tocan"],
+          ["curso", "Red para los programas del Amiga (bsdsocket.library)"],
+          ["curso", "La caja Amiga como programa de Linux, el \"WINE de AmigaOS\": va, pero todavía no está madura"],
+          ["plan", "La caja Amiga en AROS (idea, aún sin diseñar)"],
         ],
       },
       {
@@ -50,7 +54,7 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
           ["hecho", "Panel rápido y centro de control: ajustes, permisos, seguridad, discos y apariencia"],
           ["hecho", "Explorador de archivos con barra lateral, pestañas, papelera y arrastrar"],
           ["hecho", "Material 3 con los colores sacados del fondo de pantalla"],
-          ["plan", "Monitor de recursos integrado"],
+          ["hecho", "Monitor de procesos y Trasfondo integrados"],
         ],
       },
       {
@@ -84,11 +88,14 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
         ],
       },
       {
-        titulo: "Hardware y arranque",
+        titulo: "Máquinas y arranque",
         items: [
           ["hecho", "Arranque por UEFI con árbol de dispositivos o ACPI, en QEMU"],
           ["hecho", "Teclado, ratón y tableta USB, disco NVMe e interrupciones MSI-X"],
-          ["curso", "Imágenes para Raspberry Pi 4 y Pi 5, aún sin probar en una placa real"],
+          ["hecho", "PC x86-64 en QEMU: todos los núcleos, xHCI, NVMe, IOMMU y el mismo escritorio que en ARM"],
+          ["hecho", "La caja Amiga en PC con RelevoJIT, nuestro JIT 68k para x86"],
+          ["hecho", "Pendrive en vivo con instalador, que puede hacer sitio encogiendo Windows"],
+          ["curso", "Imágenes para Raspberry Pi 4 y Pi 5 y el pendrive de PC, aún sin probar en una máquina real"],
           ["plan", "Otros ordenadores ARM que arrancan por UEFI: placas y portátiles"],
         ],
       },
@@ -96,7 +103,7 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
         titulo: "Programar y abierto",
         items: [
           ["hecho", "Los programas de Dash compilados para 68k corren en la caja Amiga"],
-          ["hecho", "Dash para AArch64 compila programas nativos de DashOS; aún sin interfaz gráfica"],
+          ["hecho", "Dash para AArch64 compila programas nativos de DashOS, con ventanas del kit"],
           ["hecho", "Motor de interfaz propio para programas nativos, con el modelo de MUI y dibujado en Material 3"],
           ["plan", "Sus caras MUI, ReAction y GadTools, para escribir programas nativos con esas API"],
           ["hecho", "Código abierto con licencia MPL-2.0, con su diseño y sus auditorías publicados"],
@@ -114,16 +121,20 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
         titulo: "Amiga box",
         items: [
           ["hecho", "AmigaOS 3.x 68k programs with the Emu68 JIT and native libraries in Rust, without emulating a whole Amiga"],
-          ["hecho", "Native exec, dos, utility, timer, intuition, gadtools and keymap; graphics and layers, partly"],
+          ["hecho", "Native exec, dos, utility, timer, graphics, layers, intuition, gadtools, keymap and commodities"],
           ["hecho", "GadTools, BOOPSI and ReAction, with two looks: classic 3.x or DashOS style"],
           ["hecho", "Disk libraries and the user's own AmigaOS as a read-only layer (DashOS ships no ROM or Workbench)"],
           ["hecho", "No fake Amiga disks: dos.library uses the DashOS file system, with its volumes and assigns"],
           ["hecho", "Virus guard: read-only SYS:, a trash can, boot block warnings and questions before touching watched files"],
           ["hecho", "The box runs isolated in its own process, alongside the desktop, the Linux box and the rest of the system"],
           ["hecho", "Inside, 68k tasks take turns as on an Amiga: Forbid() only stops the box, not the system"],
-          ["curso", "MUI 5 inside the box"],
+          ["hecho", "MUI 5 inside the box"],
+          ["hecho", "Real programs: AMines, AmigaAMP, Directory Opus 5, ProTracker 4.1 and HippoPlayer"],
           ["plan", "One box per program, each on its own core: they share files, and a bridge carries ARexx, the clipboard and ports"],
-          ["plan", "Networking for Amiga programs (bsdsocket.library) and imitated chips for games and demos"],
+          ["hecho", "Imitated chips (CIA, Blitter, Copper, Paula, Denise and sprites) for programs that drive them"],
+          ["curso", "Networking for Amiga programs (bsdsocket.library)"],
+          ["curso", "The Amiga box as a Linux program, the \"WINE of AmigaOS\": it works, but it is not mature yet"],
+          ["plan", "The Amiga box on AROS (an idea, not designed yet)"],
         ],
       },
       {
@@ -144,7 +155,7 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
           ["hecho", "Quick panel and control centre: settings, permissions, security, disks and appearance"],
           ["hecho", "File manager with a sidebar, tabs, trash and drag and drop"],
           ["hecho", "Material 3 with colours taken from the wallpaper"],
-          ["plan", "Built-in resource monitor"],
+          ["hecho", "Built-in process monitor and Trasfondo"],
         ],
       },
       {
@@ -178,11 +189,14 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
         ],
       },
       {
-        titulo: "Hardware and boot",
+        titulo: "Machines and boot",
         items: [
           ["hecho", "UEFI boot with a device tree or ACPI, on QEMU"],
           ["hecho", "USB keyboard, mouse and tablet, NVMe disk and MSI-X interrupts"],
-          ["curso", "Images for the Raspberry Pi 4 and Pi 5, not yet tested on a real board"],
+          ["hecho", "x86-64 PC on QEMU: all cores, xHCI, NVMe, IOMMU and the same desktop as on ARM"],
+          ["hecho", "The Amiga box on PC with RelevoJIT, our own 68k JIT for x86"],
+          ["hecho", "Live USB stick with an installer that can make room by shrinking Windows"],
+          ["curso", "Images for the Raspberry Pi 4 and Pi 5 and the PC USB stick, not yet tested on a real machine"],
           ["plan", "Other ARM computers that boot via UEFI: boards and laptops"],
         ],
       },
@@ -190,7 +204,7 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
         titulo: "Programming and open",
         items: [
           ["hecho", "Dash programs compiled for 68k run in the Amiga box"],
-          ["hecho", "Dash for AArch64 builds native DashOS programs; no GUI yet"],
+          ["hecho", "Dash for AArch64 builds native DashOS programs, with kit windows"],
           ["hecho", "Its own UI engine for native programs, with MUI's model and drawn in Material 3"],
           ["plan", "Its MUI, ReAction and GadTools faces, to write native programs with those APIs"],
           ["hecho", "Open source under the MPL-2.0 licence, with its design and audits published"],

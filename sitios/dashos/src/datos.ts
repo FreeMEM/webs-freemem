@@ -9,8 +9,8 @@ import type { Idioma } from "retro";
 export type Texto = Record<Idioma, string>;
 
 export const FECHA: Texto = {
-  es: "Estado al 13 de noviembre de 2026",
-  en: "Status as of 13 November 2026",
+  es: "Estado al 1 de diciembre de 2026",
+  en: "Status as of 1 December 2026",
 };
 
 // ---------- Las capas y el avance de cada componente ----------
@@ -65,7 +65,7 @@ export const CAPAS: Capa[] = [
   {
     id: "hw",
     nombre: { es: "Hardware", en: "Hardware" },
-    sub: { es: "Pi 3, Pi 4, Pi 5 y QEMU", en: "Pi 3, Pi 4, Pi 5 and QEMU" },
+    sub: { es: "Pi 3, Pi 4, Pi 5, PC x86-64 y QEMU", en: "Pi 3, Pi 4, Pi 5, x86-64 PC and QEMU" },
     enlace: null,
   },
 ];
@@ -124,17 +124,17 @@ export const COMPONENTES: Componente[] = [
   c("prog", 80,
     f("Explorador de archivos", "Como Nautilus: barra lateral, migas, rejilla y lista, pestañas, papelera, copiar, mover y arrastrar", "juicio: hecho y probado en QEMU; lo que falta son extras de su bitácora", "abrir con otro programa, visores, arrastrar a otros programas, los iconos nuevos, la caja Linux en la barra lateral"),
     f("File manager", "Like Nautilus: sidebar, breadcrumbs, grid and list, tabs, bin, copy, move and drag", "judgement: done and tested in QEMU; what is missing are extras listed in its log", "open with another program, viewers, dragging to other programs, the new icons, the Linux box in the sidebar")),
-  c("prog", 0,
-    f("Monitor del sistema", "El Trasfondo nativo: panel en el fondo, indicadores en la barra y monitor de procesos en el centro de control", "juicio: en marcha desde el 13 de noviembre, sin nada unido aún", "todo lo que no esté unido: el panel, los indicadores, el monitor y la llamada del kernel con el uso de CPU por proceso"),
-    f("System monitor", "The native Trasfondo: panel on the wallpaper, indicators on the bar and a process monitor in the control centre", "judgement: under way since 13 November, nothing merged yet", "everything not merged yet: the panel, the indicators, the monitor and the kernel call with per-process CPU use")),
+  c("prog", 80,
+    f("Monitor del sistema", "El Trasfondo nativo: panel en el fondo, indicadores en la barra y monitor de procesos en el centro de control", "juicio: el Trasfondo nativo y el monitor de procesos, unidos en main", "pulirlo con el uso en una placa real"),
+    f("System monitor", "The native Trasfondo: panel on the wallpaper, indicators on the bar and a process monitor in the control centre", "judgement: the native Trasfondo and the process monitor, merged into main", "polishing it with use on a real board")),
   c("prog", 30,
     f("Escritorios de terceros", "Barras y paneles como clientes de Wayland con poderes (S10b)", "3 de 10 fases (E1 y E2; media E6 y media E8)", "E3, E3b (mosaico y flotantes), E4, E5, E7, E9 y el resto de E6 y E8"),
     f("Third-party desktops", "Bars and panels as Wayland clients with extra powers (S10b)", "3 of 10 phases (E1 and E2; half of E6 and half of E8)", "E3, E3b (tiling and floating), E4, E5, E7, E9 and the rest of E6 and E8")),
 
   // Cajas
-  c("cajas", 80,
-    f("JIT Emu68", "Traduce el código 68k a ARM al vuelo", "juicio: 4 de 5 (llamada nativa, modo little-endian, dentro de un proceso de DashOS y fuera de los 4 GB del 68k)", "el fallo que tumba la caja al cargar MUI 5"),
-    f("Emu68 JIT", "Translates 68k code to ARM on the fly", "judgement: 4 of 5 (native call, little-endian mode, inside a DashOS process and outside the 68k's 4 GB)", "the bug that brings the box down when MUI 5 loads")),
+  c("cajas", 85,
+    f("JIT Emu68", "Traduce el código 68k a ARM al vuelo", "juicio: llamada nativa, modo little-endian, dentro de un proceso de DashOS y fuera de los 4 GB del 68k; MUI 5 ya no lo tumba", "medirlo en una placa; RelevoJIT lo sustituirá cuando le gane en programas reales"),
+    f("Emu68 JIT", "Translates 68k code to ARM on the fly", "judgement: native call, little-endian mode, inside a DashOS process and outside the 68k's 4 GB; MUI 5 no longer brings it down", "measuring it on a board; RelevoJIT will replace it once it beats it on real programs")),
   c("cajas", 75,
     f("exec", "Tareas, señales, puertos, memoria con dueño, semáforos y dispositivos del Amiga, nativos", "juicio: corren programas de m68k-amigaos-gcc y de Dash, con la misma salida que en FS-UAE", "varias tareas 68k a la vez, Supervisor() y el Enforcer que avisa y sigue"),
     f("exec", "Amiga tasks, signals, ports, owned memory, semaphores and devices, native", "judgement: programs from m68k-amigaos-gcc and from Dash run, with the same output as in FS-UAE", "several 68k tasks at once, Supervisor() and the Enforcer that warns and carries on")),
@@ -156,9 +156,9 @@ export const COMPONENTES: Componente[] = [
   c("cajas", 0,
     f("Clases MUI nativas", "Sustituyen a las de 68k en la caja: esos programas también salen en Material 3 (S11)", "sin pasos escritos (S11, \"más adelante\")", "todo"),
     f("Native MUI classes", "They replace the 68k ones in the box, so those programs also come out in Material 3 (S11)", "no steps written (S11, \"later on\")", "everything")),
-  c("cajas", 20,
-    f("MUI de 68k", "El MUI 5 que tenga el usuario, en el JIT; se ve como en el Amiga, con una configuración de MUI parecida a Material 3 (S11)", "juicio: muimaster se carga, pero su arranque tumba la caja por un fallo del JIT", "arreglar el JIT (en curso), los ganchos de layers y la memoria del 68k según el programa (decidido: tope en Ajustes, 256 MB de serie; hoy 4 MB)"),
-    f("68k MUI", "The user's own MUI 5, in the JIT; it looks as on the Amiga, with an MUI configuration close to Material 3 (S11)", "judgement: muimaster loads, but its start-up brings the box down because of a JIT bug", "fixing the JIT (in progress), the layers hooks and 68k memory sized per program (decided: a cap in Settings, 256 MB by default; 4 MB today)")),
+  c("cajas", 80,
+    f("MUI de 68k", "El MUI 5 que tenga el usuario, en el JIT; se ve como en el Amiga, con una configuración de MUI parecida a Material 3 (S11)", "juicio: MUI 5 arranca y sus programas abren en la caja", "las clases MUI nativas, que sustituirán a las de 68k"),
+    f("68k MUI", "The user's own MUI 5, in the JIT; it looks as on the Amiga, with an MUI configuration close to Material 3 (S11)", "judgement: MUI 5 starts and its programs open in the box", "the native MUI classes, which will replace the 68k ones")),
   c("cajas", 75,
     f("Bibliotecas de disco y AmigaOS del usuario", "ramlib carga de LIBS: y Classes: lo que no es nativo; el AmigaOS del usuario va como capa, detrás de lo nativo", "3 de 4 pasos (bitácora de la caja Amiga); de un AmigaOS 3.2 abren 8 de 16 bibliotecas, las del hardware fallan limpias", "el paso 4 (Tachyon 68k, que pide MUI y 30-40 MB); montar un HDF (hoy, solo una carpeta); icon, workbench y asl nativas; mathieeesingbas y mathffp"),
     f("Disk libraries and the user's AmigaOS", "ramlib loads from LIBS: and Classes: whatever is not native; the user's AmigaOS sits as a layer, behind the native code", "3 of 4 steps (Amiga box log); from an AmigaOS 3.2, 8 of 16 libraries open, the hardware ones fail cleanly", "step 4 (Tachyon 68k, which needs MUI and 30-40 MB); mounting an HDF (only a folder today); native icon, workbench and asl; mathieeesingbas and mathffp")),
@@ -168,9 +168,9 @@ export const COMPONENTES: Componente[] = [
   c("cajas", 50,
     f("AHI", "La API de sonido de los Amiga modernos, nativa", "1 de 2 (P2, solo en el PC)", "P3; probarlo en virt"),
     f("AHI", "The sound API of modern Amigas, native", "1 of 2 (P2, on the PC only)", "P3; testing it on virt")),
-  c("cajas", 0,
-    f("Chips del Amiga", "Copper, Blitter, Denise y Paula imitados para juegos y demos (S18)", "0 de 7 fases", "todo"),
-    f("Amiga chips", "Copper, Blitter, Denise and Paula imitated for games and demos (S18)", "0 of 7 phases", "everything")),
+  c("cajas", 30,
+    f("Chips del Amiga", "CIA, Blitter, Copper, Paula, Denise y sprites imitados para los programas que los tocan (S18)", "2 de 7 fases (la 1, los chips; la 2, la máquina entera mínima), más el modo mixto: ProTracker y HippoPlayer tocan por Paula", "las fases 3 a 7: exactitud por línea, AGA, juegos y demos exigentes"),
+    f("Amiga chips", "CIA, Blitter, Copper, Paula, Denise and sprites imitated for programs that drive them (S18)", "2 of 7 phases (1, the chips; 2, the minimal whole machine), plus mixed mode: ProTracker and HippoPlayer play through Paula", "phases 3 to 7: line accuracy, AGA, demanding games and demos")),
   c("cajas", 0,
     f("bsdsocket.library", "La red para los programas del Amiga: la interfaz de AmiTCP y Roadshow sobre el servicio de red de DashOS", "sin código: va tras las bibliotecas de disco (lo decidió el usuario)", "todo; antes, DNS, UDP y escuchar en la red de DashOS"),
     f("bsdsocket.library", "Networking for Amiga programs: the AmiTCP and Roadshow interface on top of the DashOS network service", "no code: it comes after the disk libraries (the user's decision)", "everything; DNS, UDP and listening in the DashOS network come first")),
@@ -183,6 +183,15 @@ export const COMPONENTES: Componente[] = [
   c("cajas", 17,
     f("Caja PowerPC", "Programas de AmigaOS 4 y MorphOS (S17)", "1 de 6 fases (por tamaño, un 8 %)", "F2 a F5; de F1, fres, frsqrte y excepciones de la FPU"),
     f("PowerPC box", "AmigaOS 4 and MorphOS programs (S17)", "1 of 6 phases (by size, 8 %)", "F2 to F5; from F1, fres, frsqrte and FPU exceptions")),
+  c("cajas", 70,
+    f("RelevoJIT", "El JIT 68k propio para x86 (proyecto aparte, MPL-2.0): la caja Amiga del PC (S30)", "juicio: intérprete y JIT dentro de la caja de DashOS en x86 y de la caja de Linux", "ganar a Emu68 en ARM para ser el único motor"),
+    f("RelevoJIT", "Our own 68k JIT for x86 (a separate project, MPL-2.0): the PC's Amiga box (S30)", "judgement: interpreter and JIT inside the DashOS box on x86 and inside the Linux box", "beating Emu68 on ARM to become the only engine")),
+  c("cajas", 50,
+    f("Caja Amiga en Linux", "La caja Amiga como programa de Linux, en x86-64 y AArch64: el \"WINE de AmigaOS\"", "juicio: las 6 tareas de su plan casi hechas; van HippoPlayer, AmigaAMP, Directory Opus 5 y ProTracker, pero todavía no está madura", "muchas funciones que piden los programas, probarla en un ARM de verdad, instrucciones y binarios"),
+    f("Amiga box on Linux", "The Amiga box as a Linux program, on x86-64 and AArch64: the \"WINE of AmigaOS\"", "judgement: the 6 tasks of its plan nearly done; HippoPlayer, AmigaAMP, Directory Opus 5 and ProTracker work, but it is not mature yet", "many functions that programs need, trying it on real ARM, instructions and binaries")),
+  c("cajas", 0,
+    f("Caja Amiga en AROS", "La misma caja como programa de AROS x86-64, con una versión de su capa de plataforma", "sin empezar (decidido el 1 de diciembre de 2026)", "todo"),
+    f("Amiga box on AROS", "The same box as an AROS x86-64 program, with a version of its platform layer", "not started (decided on 1 December 2026)", "everything")),
   c("cajas", 60,
     f("Caja Linux", "Una máquina virtual propia con Arch Linux ARM y varias vCPU; sus programas de Wayland salen en el escritorio (S7)", "juicio: 9 de 15 puntos de S7 (hipervisor, disco, red, consola, vsock, pantalla 2D, ventanas, portapapeles y Arch); abren foot, GTK 4 y Firefox", "virtio-fs y Home: compartido, XWayland, sus programas en el lanzador, globo de memoria, arrancar como servicio; probarla en la Pi"),
     f("Linux box", "Its own virtual machine with Arch Linux ARM and several vCPUs; its Wayland programs show up on the desktop (S7)", "judgement: 9 of 15 items in S7 (hypervisor, disk, network, console, vsock, 2D display, windows, clipboard and Arch); foot, GTK 4 and Firefox open", "virtio-fs and a shared Home:, XWayland, its programs in the launcher, memory balloon, starting as a service; testing it on the Pi")),
@@ -267,9 +276,9 @@ export const COMPONENTES: Componente[] = [
   c("serv", 93,
     f("Usuarios y permisos", "Cuentas, sesiones, entrada y bloqueo, permisos por aplicación, administrador, registro de seguridad y cambio rápido de usuario (S6b)", "6,5 de 7 fases (U0 a U5; de U6, todo salvo la mitad del cambio rápido)", "pasos 3 y 4 del cambio rápido, permisos declarados en el paquete (S8), Prefs de cuentas"),
     f("Users and permissions", "Accounts, sessions, login and lock screen, per-app permissions, administrator, security log and fast user switching (S6b)", "6.5 of 7 phases (U0 to U5; of U6, everything but half of fast user switching)", "steps 3 and 4 of fast user switching, permissions declared in the package (S8), account Prefs")),
-  c("serv", 0,
-    f("Paquetes", "Paq, firmas, actualizaciones A/B (S8)", "sin código", "todo"),
-    f("Packages", "Paq, signatures, A/B updates (S8)", "no code", "everything")),
+  c("serv", 50,
+    f("Paquetes", "Paq, firmas, actualizaciones A/B (S8)", "juicio: Paq hecho (índices firmados, paquetes en su cajón, generaciones y transacciones)", "las actualizaciones A/B del sistema base"),
+    f("Packages", "Paq, signatures, A/B updates (S8)", "judgement: Paq done (signed indexes, packages in their drawer, generations and transactions)", "A/B updates of the base system")),
   c("serv", 15,
     f("Arranque y servicios declarativos", "Gestor de servicios, vigilancia, apagar y reiniciar, A/B (S14)", "juicio: el registro en memoria, vigilar y relanzar (en inicio) y apagar y reiniciar", "el gestor declarativo, la orden servicio, A/B y tryboot"),
     f("Boot and declarative services", "Service manager, watchdog, power off and restart, A/B (S14)", "judgement: the in-memory log, watching and restarting (in inicio) and power off and restart", "the declarative manager, the servicio command, A/B and tryboot")),
@@ -313,6 +322,9 @@ export const COMPONENTES: Componente[] = [
   c("hw", 20,
     f("Otros ordenadores ARM", "CM5, portátiles con Snapdragon y Mac (S24)", "1 de 5 pasos de S24 (arrancar con ACPI, en QEMU)", "todo en máquinas de verdad; U7, el JIT sin big-endian, va en el banco de pruebas y aún no en la caja"),
     f("Other ARM computers", "CM5, Snapdragon laptops and Macs (S24)", "1 of 5 steps in S24 (booting with ACPI, on QEMU)", "everything on real machines; U7, the JIT without big-endian, works in the test bench but not in the box yet")),
+  c("hw", 69,
+    f("PC x86-64", "El kernel y los servicios en PC: UEFI, ACPI, APIC, todos los núcleos, PCIe, xHCI, NVMe, IOMMU y el escritorio (S30)", "9 de 13 tareas (X86_LOOP)", "un PC de verdad (X9), AHCI y sonido HDA (X5c), la gráfica compartida (X10 a X17)"),
+    f("x86-64 PC", "The kernel and services on PC: UEFI, ACPI, APIC, all cores, PCIe, xHCI, NVMe, IOMMU and the desktop (S30)", "9 of 13 tasks (X86_LOOP)", "a real PC (X9), AHCI and HDA sound (X5c), the shared graphics card (X10 to X17)")),
 ];
 
 /** Hecho (80 % o más), en curso o solo diseñado. */
@@ -321,17 +333,17 @@ export const estado = (n: number) => (n >= 80 ? "hecho" : n > 0 ? "curso" : "pla
 export const NOTAS: Record<Idioma, string[]> = {
   es: [
     "Nada se ha probado aún en una placa de verdad. Las imágenes de la Pi 4 y la Pi 5 se generan, pero lo de HVS, V3D, PCIe, EMMC2, el USB de la placa y el apagado es código escrito, no código que funciona.",
-    "La hoja de ruta hacia DashOS 0.1 (S15) va por un 65 %, a juicio: H1 a H4 hechos; H5 a un 60 % (falta MUI); H7 a un 70 % (faltan las caras del kit); H6 y H8 a cero. Fuera de la 0.1, la caja Linux (H9) ya abre Firefox.",
+    "La hoja de ruta hacia DashOS 0.1 (S15) va por un 65 %, a juicio: H1 a H4 hechos; H5 a un 60 % en noviembre (MUI ya va); H7 a un 70 % (faltan las caras del kit); H6 y H8 a cero. Fuera de la 0.1, la caja Linux (H9) ya abre Firefox.",
     "Las cifras marcadas \"juicio\" no tienen pasos contados en su diseño. La de Dash sale de su bitácora, sin volver a ejecutar sus tests.",
-    "La caja Amiga carga bibliotecas de disco y usa el AmigaOS que ponga el usuario como capa (DashOS no trae ROM ni Workbench). MUI 5 aún tumba la caja por un fallo del JIT, en curso.",
-    "Recuento hecho el 13 de noviembre de 2026 con las bitácoras del proyecto (docs/*_LOOP.md y docs/bitacoras/) y sus diseños, sobre la rama revision.",
+    "La caja Amiga carga bibliotecas de disco y usa el AmigaOS que ponga el usuario como capa (DashOS no trae ROM ni Workbench). MUI 5 ya funciona en ella.",
+    "Recuento hecho el 13 de noviembre de 2026 con las bitácoras del proyecto (docs/*_LOOP.md y docs/bitacoras/) y sus diseños, sobre la rama revision. El 1 de diciembre se pusieron al día las filas que más habían cambiado (JIT, MUI, chips, monitor y paquetes) y se añadieron el PC, RelevoJIT y la caja Amiga en Linux y en AROS; el resto sigue con el recuento de noviembre.",
   ],
   en: [
     "Nothing has been tested on a real board yet. The Pi 4 and Pi 5 images are built, but the HVS, V3D, PCIe, EMMC2, on-board USB and power-off code is written code, not working code.",
-    "The roadmap towards DashOS 0.1 (S15) is at about 65 %, by judgement: H1 to H4 done; H5 at 60 % (MUI is missing); H7 at 70 % (the kit faces are missing); H6 and H8 at zero. Outside 0.1, the Linux box (H9) already opens Firefox.",
+    "The roadmap towards DashOS 0.1 (S15) is at about 65 %, by judgement: H1 to H4 done; H5 at 60 % in November (MUI works now); H7 at 70 % (the kit faces are missing); H6 and H8 at zero. Outside 0.1, the Linux box (H9) already opens Firefox.",
     "Figures marked \"judgement\" have no counted steps in their design. The Dash figure comes from its work log, without running its tests again.",
-    "The Amiga box loads disk libraries and uses the AmigaOS the user provides as a layer (DashOS ships no ROM or Workbench). MUI 5 still brings the box down because of a JIT bug, being worked on.",
-    "Count made on 13 November 2026 from the project's work logs (docs/*_LOOP.md and docs/bitacoras/) and its designs, on the revision branch.",
+    "The Amiga box loads disk libraries and uses the AmigaOS the user provides as a layer (DashOS ships no ROM or Workbench). MUI 5 now works in it.",
+    "Count made on 13 November 2026 from the project's work logs (docs/*_LOOP.md and docs/bitacoras/) and its designs, on the revision branch. On 1 December the rows that had changed most were updated (JIT, MUI, chips, monitor and packages) and the PC, RelevoJIT and the Amiga box on Linux and on AROS were added; the rest still has the November count.",
   ],
 };
 
