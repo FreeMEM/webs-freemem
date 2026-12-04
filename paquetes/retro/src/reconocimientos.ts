@@ -26,6 +26,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "2.11.5", es: "Arreglo: en un PiStorm con Emu68, TrasfondoPrefs se colgaba al 100 % de CPU o tardaba mucho en abrir la página Ventanas.", en: "Fix: on a PiStorm with Emu68, TrasfondoPrefs hung at 100 % CPU or took a long time to open the Windows page." },
         { version: "2.11.4", es: "Arreglo: tras actualizar, TrasfondoPrefs seguía diciendo \"vuelve a arrancar\" con Trasfondo ya en marcha.", en: "Fix: after updating, TrasfondoPrefs kept saying \"starting again\" with Trasfondo already running." },
         { version: "2.11.3", es: "Arreglo: al cerrar o iconificar una ventana con DOpus de escritorio, los espacios se liaban y saltaban solos de uno a otro.", en: "Fix: closing or iconifying a window with DOpus as the desktop mixed up the spaces, which jumped from one to another by themselves." },
         { version: "2.11.1", es: "Arreglo: pulsar el cajón Prefs del dock con su ventana abierta abría otra en vez de traerla delante.", en: "Fix: clicking the Prefs drawer in the dock with its window open opened another one instead of bringing it to the front." },
@@ -66,6 +67,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Oskis R.P",
       aportes: [
+        { version: "2.11.5", es: "Arreglo: en un PiStorm con Emu68, TrasfondoPrefs se colgaba al 100 % de CPU o tardaba mucho en abrir la página Ventanas.", en: "Fix: on a PiStorm with Emu68, TrasfondoPrefs hung at 100 % CPU or took a long time to open the Windows page." },
         { version: "2.8", es: "Avisó de que el fondo perdía memoria poco a poco.", en: "Reported that the backdrop slowly lost memory." },
       ],
     },
