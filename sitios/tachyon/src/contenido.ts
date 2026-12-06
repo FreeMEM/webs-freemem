@@ -29,28 +29,43 @@ export const CONTENIDO = {
     coffinAlt: "Tachyon en el Workbench de Coffin, con Trasfondo en la esquina",
     novedades: {
       titulo: "Novedades",
-      texto: "Esto es lo que se ha hecho desde la 0.7.4-alfa para la próxima versión, a 29 de octubre de 2026. Todavía no se puede descargar.",
+      texto: "Lo que ha llegado de la 0.11 a la 0.13.4, entre el 18 de noviembre y el 6 de diciembre de 2026. Si ya tienes Tachyon, se actualiza solo desde el icono verde.",
       boton: "Novedades",
       lista: [
         {
-          estado: "En desarrollo",
-          titulo: "La web completa de YouTube",
-          texto: "La web de YouTube carga entera, con todo su JavaScript, en un 68040 emulado con 128 MB. Se ven la portada y el aviso de cookies, y el botón \"Reject all\" funciona. No da ningún error de JavaScript al cargar, aunque todavía hay detalles que no se dibujan.",
+          estado: "Más seguro",
+          titulo: "Cada web, en lo suyo",
+          texto: "Una página ya no puede leer las cookies ni los datos guardados de otra web, ni tocar tu router, tu NAS o los ficheros de tu Amiga. Y Tachyon solo instala actualizaciones firmadas, así que nadie puede colarte una falsa. Lo revisó Rodrigo Sáez.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Te avisa de los certificados raros",
+          texto: "Si una página https tiene un certificado caducado, autofirmado o de otro nombre, Tachyon te enseña por qué y los datos del certificado. Tú decides si vuelves atrás o sigues, y lo que aceptes queda guardado en Herramientas, Certificados.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Inspeccionar, como en Chrome",
+          texto: "Con Amiga-U la ventana se parte en dos: la página arriba y, debajo, el árbol de elementos, la consola de JavaScript, la red, los datos guardados y los tiempos. Con la flecha de Select eliges cualquier cosa de la página con el ratón.",
+        },
+        {
+          estado: "Más compatible",
+          titulo: "Más web de hoy",
+          texto: "html5test pasa de 277 a 376 puntos (Amelinium saca 334): WebSocket, IndexedDB, avisos del servidor y un lienzo que mezcla los colores de verdad. Y se ven bien partes de la página que antes faltaban, como el texto de los posts de Ko-fi.",
+        },
+        {
+          estado: "Arreglado",
+          titulo: "YouTube y Menéame",
+          texto: "La página de un canal de YouTube ya se ve en orden, y con un vídeo abierto Tachyon ya no se queda trabajando sin parar. Menéame ya no se queda cargando para siempre.",
+        },
+        {
+          estado: "Más cómodo",
+          titulo: "Pestañas, letra e icono",
+          texto: "Abrir un enlace en pestaña nueva con el botón derecho, y las direcciones que llegan de otros programas van a una pestaña propia (lo pidió Ferrán García). Tamaño del texto con Amiga +, - y 0, e iconificar con Amiga-I (lo pidió PerspexSphinx).",
         },
         {
           estado: "Más rápido",
-          titulo: "Scripts enormes en la mitad de tiempo",
-          texto: "QuickJS compila el script principal de YouTube, que ocupa 10,8 MB, en 66 segundos. Antes tardaba 138. Su hoja de estilo, de 3,8 MB, se lee ahora en unos 7 segundos, cuando antes tardaba 184.",
-        },
-        {
-          estado: "Menos memoria",
-          titulo: "Solo se lee lo que se usa",
-          texto: "Las declaraciones de cada regla de CSS se leen solo cuando algún elemento las necesita. Así, la hoja de estilo de YouTube ocupa 15,8 MB de memoria en vez de 22. Además, un cambio con :has() casi nunca obliga ya a recalcular el estilo de toda la página: al cargar YouTube pasa 4 veces, cuando antes pasaba 18.",
-        },
-        {
-          estado: "Camino de Dash 2.0",
-          titulo: "Menos C, más Dash",
-          texto: "Tachyon se está pasando a Dash 2.0, el compilador nuevo de Dash que no necesita C. La red en segundo plano, el gzip, las imágenes, las fuentes web, el vídeo y el actualizador ya usan funciones del propio Dash y pasan sus pruebas. Falta el código que une Tachyon con QuickJS y con el analizador de HTML5, que seguirán enlazados como librerías.",
+          titulo: "Wikipedia, antes en pantalla",
+          texto: "Tachyon rehace solo lo que cambia en la página. En el emulador, Wikipedia carga entera en 20,9 s; con la 0.12 tardaba 23,2 s.",
         },
       ],
     },
@@ -130,28 +145,43 @@ export const CONTENIDO = {
     coffinAlt: "Tachyon on the Coffin Workbench, with Trasfondo in the corner",
     novedades: {
       titulo: "What's new",
-      texto: "This is what has been done since 0.7.4-alpha for the next version, as of 29 October 2026. It can't be downloaded yet.",
+      texto: "What arrived from 0.11 to 0.13.4, between 18 November and 6 December 2026. If you already have Tachyon, it updates itself from the green icon.",
       boton: "What's new",
       lista: [
         {
-          estado: "In development",
-          titulo: "The full YouTube website",
-          texto: "The YouTube website loads completely, with all its JavaScript, on an emulated 68040 with 128 MB. The home page and the cookie notice show up, and the \"Reject all\" button works. There are no JavaScript errors while loading, although some details still don't draw.",
+          estado: "Safer",
+          titulo: "Each site minds its own",
+          texto: "A page can no longer read another site's cookies or stored data, or reach your router, your NAS or the files on your Amiga. And Tachyon only installs signed updates, so nobody can slip you a fake one. Reviewed by Rodrigo Sáez.",
+        },
+        {
+          estado: "New",
+          titulo: "It tells you about odd certificates",
+          texto: "If an https page has an expired, self-signed or wrong-name certificate, Tachyon shows you why, with the certificate's details. You choose whether to go back or carry on, and what you accept is kept in Tools, Certificates.",
+        },
+        {
+          estado: "New",
+          titulo: "Inspect, like in Chrome",
+          texto: "Amiga-U splits the window: the page on top and, below, the element tree, the JavaScript console, network, stored data and timings. With the Select arrow you pick anything on the page with the mouse.",
+        },
+        {
+          estado: "More compatible",
+          titulo: "More of today's web",
+          texto: "html5test goes from 277 to 376 points (Amelinium scores 334): WebSocket, IndexedDB, server-sent events and a canvas that really blends colours. Parts of pages that used to be missing now show up, like the text of Ko-fi posts.",
+        },
+        {
+          estado: "Fixed",
+          titulo: "YouTube and Menéame",
+          texto: "A YouTube channel page now shows in order, and with a video open Tachyon no longer keeps working nonstop. Menéame no longer stays loading forever.",
+        },
+        {
+          estado: "Handier",
+          titulo: "Tabs, text size and icon",
+          texto: "Open a link in a new tab from the right-click menu, and addresses from other programs go to a tab of their own (asked for by Ferrán García). Text size with Amiga +, - and 0, and iconify with Amiga-I (asked for by PerspexSphinx).",
         },
         {
           estado: "Faster",
-          titulo: "Huge scripts in half the time",
-          texto: "QuickJS compiles YouTube's main script, which is 10.8 MB, in 66 seconds. It used to take 138. Its 3.8 MB style sheet is now read in about 7 seconds, where it used to take 184.",
-        },
-        {
-          estado: "Less memory",
-          titulo: "Only what's used gets read",
-          texto: "The declarations of each CSS rule are read only when an element needs them. That way, YouTube's style sheet takes 15.8 MB of memory instead of 22. Also, a change involving :has() now hardly ever means restyling the whole page: loading YouTube, it happens 4 times, where it used to happen 18.",
-        },
-        {
-          estado: "On to Dash 2.0",
-          titulo: "Less C, more Dash",
-          texto: "Tachyon is moving to Dash 2.0, the new Dash compiler that needs no C. Background networking, gzip, images, web fonts, video and the updater already use Dash's own functions and pass their tests. What's left is the code that connects Tachyon to QuickJS and to the HTML5 parser, which will stay linked in as libraries.",
+          titulo: "Wikipedia on screen sooner",
+          texto: "Tachyon only redoes what changes on the page. In the emulator, Wikipedia loads fully in 20.9 s; 0.12 took 23.2 s.",
         },
       ],
     },
