@@ -141,6 +141,12 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
   ],
   dash: [
     {
+      persona: "SantiDarkG",
+      aportes: [
+        { version: "3.0.0", es: "Dash 3.0: el mismo programa compila también para Linux, Windows y DashOS. Quería llevar su 3D del Amiga al PC.", en: "Dash 3.0: the same program also compiles for Linux, Windows and DashOS. He wanted to take his Amiga 3D to the PC." },
+      ],
+    },
+    {
       persona: "Jose",
       aportes: [
         { version: "2.20.0", es: "Extensión de VS Code 0.6.0: doble clic en un objeto del editor de ventanas lleva al código de su evento.", en: "VS Code extension 0.6.0: a double click on an object in the window editor goes to its event's code." },
