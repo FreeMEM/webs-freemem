@@ -22,7 +22,7 @@ export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<I
 
 /** Los vídeos cortos (verticales), en public/videos. */
 export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
-  { video: "/videos/tachyon-0138-en.mp4", portada: "/videos/tachyon-0138-en.jpg", idiomas: ["es", "en"] },
+  { video: "/videos/tachyon-0138-v3-en.mp4", portada: "/videos/tachyon-0138-v3-en.jpg", idiomas: ["es", "en"] },
 ];
 
 export const CONTENIDO = {
@@ -59,11 +59,13 @@ export const CONTENIDO = {
         {
           titulo: "Volver a tus foros",
           texto:
-            "amigaworld.net, el English Amiga Board o pouet.net se ven como deben, con sus imágenes y sus acentos. Probé una a una las webs que más se comparten en los grupos de Amiga.",
+            "amigaworld.net, amiga-news.de o pouet.net se ven como deben, con sus imágenes y sus acentos. Probé una a una las webs que más se comparten en los grupos de Amiga.",
           imagen: "/imagenes/amigaworld.webp",
-          ancho: 1400,
-          alto: 992,
-          alt: "amigaworld.net en Tachyon",
+          ancho: 1280,
+          alto: 1024,
+          alt: "amigaworld.net en Tachyon, en un Amiga con CoffinOS",
+          imagen2: "/imagenes/amiganews.webp",
+          alt2: "amiga-news.de en Tachyon, en un Amiga con CoffinOS",
         },
         {
           titulo: "Bajar cosas de Aminet",
@@ -238,11 +240,13 @@ export const CONTENIDO = {
         {
           titulo: "Get back to your forums",
           texto:
-            "amigaworld.net, the English Amiga Board or pouet.net look the way they should, with their pictures and their accents. I went through the sites people share most in the Amiga groups, one by one.",
+            "amigaworld.net, amiga-news.de or pouet.net look the way they should, with their pictures and their accents. I went through the sites people share most in the Amiga groups, one by one.",
           imagen: "/imagenes/amigaworld.webp",
-          ancho: 1400,
-          alto: 992,
-          alt: "amigaworld.net in Tachyon",
+          ancho: 1280,
+          alto: 1024,
+          alt: "amigaworld.net in Tachyon, on an Amiga with CoffinOS",
+          imagen2: "/imagenes/amiganews.webp",
+          alt2: "amiga-news.de in Tachyon, on an Amiga with CoffinOS",
         },
         {
           titulo: "Grab things from Aminet",

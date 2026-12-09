@@ -75,7 +75,14 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
                 <h3>{u.titulo}</h3>
                 <p>{u.texto}</p>
               </div>
-              <img src={u.imagen} width={u.ancho} height={u.alto} alt={u.alt} loading="lazy" />
+              {"imagen2" in u ? (
+                <div className="uso-pareja">
+                  <img src={u.imagen2} width={u.ancho} height={u.alto} alt={u.alt2} loading="lazy" />
+                  <img src={u.imagen} width={u.ancho} height={u.alto} alt={u.alt} loading="lazy" />
+                </div>
+              ) : (
+                <img src={u.imagen} width={u.ancho} height={u.alto} alt={u.alt} loading="lazy" />
+              )}
             </article>
           ))}
           <div className="ademas">

@@ -393,6 +393,25 @@ h3 {
   box-shadow: 10px 10px 0 var(--wb-azul);
 }
 
+/* Dos webs, una sobre otra: la de detrás asoma arriba a la derecha */
+.uso-pareja {
+  position: relative;
+}
+
+.uso-pareja img:first-child {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80%;
+  box-shadow: 10px 10px 0 var(--naranja);
+}
+
+.uso-pareja img:last-child {
+  position: relative;
+  margin-top: 14%;
+  width: 80%;
+}
+
 .ademas {
   border-top: 2px solid var(--negro);
   padding-top: 2rem;
