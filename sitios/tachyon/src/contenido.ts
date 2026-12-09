@@ -8,6 +8,14 @@ export const VERSION = version.version;
 export const REPO = "https://github.com/FreeMEM/tachyon";
 export const RELEASE = version.notas;
 export const DESCARGA = version.descarga;
+/** Las descargas de Linux y Windows de la misma versión (herramientas/versiones.py). */
+export const OTRAS = (
+  [
+    { fichero: "Tachyon-linux-x64.tar.gz", es: "Linux (PC)", en: "Linux (PC)" },
+    { fichero: "Tachyon-linux-arm64.tar.gz", es: "Linux ARM64 (Raspberry Pi)", en: "Linux ARM64 (Raspberry Pi)" },
+    { fichero: "Tachyon-windows-x64.zip", es: "Windows", en: "Windows" },
+  ] as const
+).map((o) => ({ ...o, ...version.otros[o.fichero] }));
 export const BASE = "https://tachyon.freemem.space";
 /** El vídeo de YouTube, uno por idioma (el mismo montaje, con sus subtítulos y rótulos en cada uno). */
 export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<Idioma, string>;
@@ -16,11 +24,12 @@ export const CONTENIDO = {
   es: {
     titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3.x)",
     descripcion:
-      "Navegador web para el Amiga clásico (AmigaOS 3.x, MUI): HTML5, CSS moderno, JavaScript ES2023 y HTTPS con AmiSSL. Libre y escrito en Dash. En alfa.",
+      "Navegador web para el Amiga clásico (AmigaOS 3.x, MUI), y también para Linux y Windows: HTML5, CSS moderno, JavaScript ES2023 y HTTPS. Libre y escrito en Dash. En alfa.",
     lema: "La web de hoy, en tu Amiga.",
     texto:
-      "Tachyon es un navegador web para el Amiga clásico. Entiende HTML5, el CSS actual y JavaScript, abre webs por HTTPS y funciona en una ventana MUI normal, con sus menús y su icono.",
+      "Tachyon es un navegador web para el Amiga clásico. Entiende HTML5, el CSS actual y JavaScript, abre webs por HTTPS y funciona en una ventana MUI normal, con sus menús y su icono. Y el mismo navegador funciona también en tu PC con Linux o Windows, y en una Raspberry Pi.",
     descargar: "Bajar la alfa",
+    otras: "También para",
     peso: `${version.fichero} · versión ${VERSION} · ${tamano(version.bytes, "es")}`,
     codigo: "El código en GitHub",
     verVideo: "Verlo en vídeo",
@@ -29,43 +38,40 @@ export const CONTENIDO = {
     coffinAlt: "Tachyon en el Workbench de Coffin, con Trasfondo en la esquina",
     novedades: {
       titulo: "Novedades",
-      texto: "Lo que ha llegado de la 0.11 a la 0.13.4, entre el 18 de noviembre y el 6 de diciembre de 2026. Si ya tienes Tachyon, se actualiza solo desde el icono verde.",
+      texto: "Lo que ha llegado de la 0.13.5 a la 0.13.8, entre el 7 y el 10 de diciembre de 2026. Si ya tienes Tachyon, se actualiza solo desde el icono verde.",
       boton: "Novedades",
+      capturaHD: "Tachyon en Linux: YouTube en 720p a 60 imágenes por segundo, con su barra para pausar, saltar y ver a pantalla completa",
+      capturaAmiga: "Tachyon en un Amiga con CoffinOS: la versión ligera de YouTube",
       lista: [
         {
-          estado: "Más seguro",
-          titulo: "Cada web, en lo suyo",
-          texto: "Una página ya no puede leer las cookies ni los datos guardados de otra web, ni tocar tu router, tu NAS o los ficheros de tu Amiga. Y Tachyon solo instala actualizaciones firmadas, así que nadie puede colarte una falsa. Lo revisó Rodrigo Sáez.",
-        },
-        {
           estado: "Nuevo",
-          titulo: "Te avisa de los certificados raros",
-          texto: "Si una página https tiene un certificado caducado, autofirmado o de otro nombre, Tachyon te enseña por qué y los datos del certificado. Tú decides si vuelves atrás o sigues, y lo que aceptes queda guardado en Herramientas, Certificados.",
-        },
-        {
-          estado: "Nuevo",
-          titulo: "Inspeccionar, como en Chrome",
-          texto: "Con Amiga-U la ventana se parte en dos: la página arriba y, debajo, el árbol de elementos, la consola de JavaScript, la red, los datos guardados y los tiempos. Con la flecha de Select eliges cualquier cosa de la página con el ratón.",
-        },
-        {
-          estado: "Más compatible",
-          titulo: "Más web de hoy",
-          texto: "html5test pasa de 277 a 376 puntos (Amelinium saca 334): WebSocket, IndexedDB, avisos del servidor y un lienzo que mezcla los colores de verdad. Y se ven bien partes de la página que antes faltaban, como el texto de los posts de Ko-fi.",
+          titulo: "También en Linux y Windows",
+          texto: "El mismo navegador, con las mismas páginas, ahora también en un PC con Linux, en una Raspberry Pi y en Windows. Se baja, se descomprime y se abre, sin instalar nada. Es posible gracias a Dash 3.0, que compila el mismo código para el Amiga y para el escritorio.",
         },
         {
           estado: "Arreglado",
-          titulo: "YouTube y Menéame",
-          texto: "La página de un canal de YouTube ya se ve en orden, y con un vídeo abierto Tachyon ya no se queda trabajando sin parar. Menéame ya no se queda cargando para siempre.",
+          titulo: "YouTube, por fin",
+          texto: "Los canales y los vídeos de YouTube ya se ven y los vídeos se reproducen, con sonido. En un PC con Linux o Windows, en HD, hasta 720p y 60 imágenes por segundo. En el Amiga, a 360p, y Tachyon pide la versión ligera de YouTube, que necesita cinco veces menos memoria; la de siempre se elige en el menú Herramientas.",
         },
         {
-          estado: "Más cómodo",
-          titulo: "Pestañas, letra e icono",
-          texto: "Abrir un enlace en pestaña nueva con el botón derecho, y las direcciones que llegan de otros programas van a una pestaña propia (lo pidió Ferrán García). Tamaño del texto con Amiga +, - y 0, e iconificar con Amiga-I (lo pidió PerspexSphinx).",
+          estado: "Más compatible",
+          titulo: "Más cerca de Chrome",
+          texto: "En las pruebas oficiales de la web (Web Platform Tests) que medimos, Tachyon pasa el 82,6 %, frente al 79,6 % de antes. Chrome pasa el 96,1 %, Firefox el 96,8 % y Safari el 93,8 %. Son las de CSS (flujo normal y tablas), DOM, direcciones, codificaciones, almacenamiento y XMLHttpRequest. Medido en Linux, con el mismo código que en el Amiga.",
         },
         {
-          estado: "Más rápido",
-          titulo: "Wikipedia, antes en pantalla",
-          texto: "Tachyon rehace solo lo que cambia en la página. En el emulador, Wikipedia carga entera en 20,9 s; con la 0.12 tardaba 23,2 s.",
+          estado: "Para curiosos",
+          titulo: "Inspeccionar, como en Chrome",
+          texto: "Con el botón derecho, Inspeccionar (o Amiga-U; Ctrl-U en Windows), la ventana se parte en dos: la página arriba y, debajo, el árbol de elementos con su estilo, la consola de JavaScript, la red, los datos guardados y los tiempos. Con la flecha de Select eliges cualquier cosa de la página con el ratón. Está en las tres versiones.",
+        },
+        {
+          estado: "Arreglado",
+          titulo: "Las webs del mundo Amiga",
+          texto: "Probamos las 20 webs que más se comparten en los grupos de Amiga de Telegram. GitHub ya enseña sus repositorios, el English Amiga Board deja entrar, itch.io pone sus miniaturas, y morph.zone, pouet.net, retromagazine.net, obligement y amiga-news.de ya se ven en orden y con sus acentos.",
+        },
+        {
+          estado: "Más ligero",
+          titulo: "Cabe en un A1200 con 8 MB",
+          texto: "En un Amiga con poca memoria, abrir y cerrar páginas con JavaScript acababa sin memoria. Ahora Tachyon reserva lo que necesita al empezar y suelta lo que sobra. Si aun así no cabe, abre la página sin JavaScript y te lo dice.",
         },
       ],
     },
@@ -86,7 +92,7 @@ export const CONTENIDO = {
         ["Red", "HTTP/1.1 con gzip y HTTPS con AmiSSL 5, que reaprovecha la sesión TLS entre conexiones. Los rastreadores conocidos no se descargan."],
         ["Imágenes", "JPEG, PNG, GIF, BMP, WebP y SVG. Se decodifican en otro proceso, así la ventana no se queda congelada mientras llegan."],
       ],
-      acid: "¿Y las pruebas de estándares? Acid2 tiene 11 comprobaciones y Tachyon pasa 10. De las 100 primeras pruebas de CSS 2.1 de las Web Platform Tests (las del flujo normal), pasa 76, en el propio Amiga.",
+      acid: "Acid3: 100/100 de puntuación. Acid2: pasan sus 11 comprobaciones. En los dos, el dibujo aún no es idéntico al de referencia.",
     },
     navegador: {
       titulo: "Todo lo que esperas de un navegador",
@@ -100,9 +106,9 @@ export const CONTENIDO = {
       lista: [
         "Las páginas grandes, como Wikipedia o los periódicos, tardan decenas de segundos en maquetarse en un Amiga lento.",
         "Google muestra primero su aviso de cookies.",
-        "La web de YouTube ya carga entera, pero todavía no se dibuja bien.",
+        "En YouTube, los vídeos van a 360p en el Amiga y a 720p en un PC, con los botones de Tachyon: reproducir, pausa, la línea de tiempo, saltos con las flechas y pantalla completa. Todavía no se puede elegir la calidad, el idioma del audio ni los subtítulos.",
         "Las traducciones, salvo la castellana, no las ha revisado nadie que hable el idioma. Si ves algo raro en el tuyo, avísame.",
-        "No se ha probado en un Amiga real, solo en emuladores (FS-UAE y Amiberry).",
+        "No se ha probado en un Amiga real, solo en emuladores (FS-UAE y Amiberry). La versión de Windows solo se ha probado en una máquina virtual, y la de Raspberry Pi en un emulador.",
       ],
       informe: "Si algo va mal, en el menú Proyecto está \"Enviar informe de depuración...\". Te enseña lo que Tachyon ha anotado (las versiones, la memoria, las páginas abiertas y los mensajes de su JavaScript, pero no las cookies ni lo escrito en formularios) y, si quieres, lo envía. Después te da un código para ponerlo en la incidencia.",
       avisos: "Si una web no se ve bien, cuéntamelo en GitHub",
@@ -114,13 +120,14 @@ export const CONTENIDO = {
         "Un 68020 con FPU, o un 68040 o 68060. Con tarjeta gráfica (Picasso96 o CyberGraphX) se ve mucho mejor.",
         "Memoria Fast: las webs actuales necesitan decenas de megas.",
         "MUI 3.8 o 5, una pila TCP/IP (Roadshow, AmiTCP, Genesis, Miami) y AmiSSL 5.1 o posterior.",
+        "En el escritorio: Linux de 64 bits con X11 o Wayland (en un PC o en una Raspberry Pi), o Windows 10 u 11 de 64 bits. No necesita nada más.",
       ],
-      instalar: `Descomprime ${version.fichero} y haz doble clic en Instalar, o copia el cajón Tachyon donde quieras. Si ya lo tenías, respeta tus marcadores, preferencias y cookies.`,
+      instalar: `Descomprime ${version.fichero} y haz doble clic en Instalar, o copia el cajón Tachyon donde quieras. Si ya lo tenías, respeta tus marcadores, preferencias y cookies. En Linux y Windows, descomprime la carpeta Tachyon y abre tachyon o Tachyon.exe.`,
       notas: "Qué trae esta versión",
     },
     dash: {
       titulo: "Hecho en Dash",
-      texto: "Tachyon está escrito en Dash, un lenguaje para el Amiga que compila a 68k nativo, y tiene más de 33.000 líneas. Es el programa más grande hecho con Dash. Todo lo que el navegador necesitaba y el lenguaje no tenía (red, TLS, fuentes, imágenes) se añadió a Dash, así que ahora cualquier programa puede usarlo.",
+      texto: "Tachyon está escrito en Dash, un lenguaje para el Amiga que compila a 68k nativo y, desde Dash 3.0, también para Linux y Windows. Tiene más de 41.000 líneas y es el programa más grande hecho con Dash. Todo lo que el navegador necesitaba y el lenguaje no tenía (red, TLS, fuentes, imágenes, vídeo) se añadió a Dash, así que ahora cualquier programa puede usarlo.",
       enlace: "Descubre Dash",
     },
     pie: [
@@ -132,11 +139,12 @@ export const CONTENIDO = {
   en: {
     titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3.x)",
     descripcion:
-      "Web browser for the classic Amiga (AmigaOS 3.x, MUI): HTML5, modern CSS, JavaScript ES2023 and HTTPS with AmiSSL. Free, written in Dash. In alpha.",
+      "Web browser for the classic Amiga (AmigaOS 3.x, MUI), and for Linux and Windows too: HTML5, modern CSS, JavaScript ES2023 and HTTPS. Free, written in Dash. In alpha.",
     lema: "Today's web, on your Amiga.",
     texto:
-      "Tachyon is a web browser for the classic Amiga. It understands HTML5, current CSS and JavaScript, opens sites over HTTPS and runs in a normal MUI window, with its menus and its icon.",
+      "Tachyon is a web browser for the classic Amiga. It understands HTML5, current CSS and JavaScript, opens sites over HTTPS and runs in a normal MUI window, with its menus and its icon. And the same browser also runs on your Linux or Windows PC, and on a Raspberry Pi.",
     descargar: "Download the alpha",
+    otras: "Also for",
     peso: `${version.fichero} · version ${VERSION} · ${tamano(version.bytes, "en")}`,
     codigo: "Source on GitHub",
     verVideo: "Watch it in action",
@@ -145,43 +153,40 @@ export const CONTENIDO = {
     coffinAlt: "Tachyon on the Coffin Workbench, with Trasfondo in the corner",
     novedades: {
       titulo: "What's new",
-      texto: "What arrived from 0.11 to 0.13.4, between 18 November and 6 December 2026. If you already have Tachyon, it updates itself from the green icon.",
+      texto: "What arrived from 0.13.5 to 0.13.8, between 7 and 10 December 2026. If you already have Tachyon, it updates itself from the green icon.",
       boton: "What's new",
+      capturaHD: "Tachyon on Linux: YouTube at 720p and 60 frames per second, with its bar to pause, jump and go full screen",
+      capturaAmiga: "Tachyon on an Amiga with CoffinOS: YouTube's light version",
       lista: [
         {
-          estado: "Safer",
-          titulo: "Each site minds its own",
-          texto: "A page can no longer read another site's cookies or stored data, or reach your router, your NAS or the files on your Amiga. And Tachyon only installs signed updates, so nobody can slip you a fake one. Reviewed by Rodrigo Sáez.",
-        },
-        {
           estado: "New",
-          titulo: "It tells you about odd certificates",
-          texto: "If an https page has an expired, self-signed or wrong-name certificate, Tachyon shows you why, with the certificate's details. You choose whether to go back or carry on, and what you accept is kept in Tools, Certificates.",
-        },
-        {
-          estado: "New",
-          titulo: "Inspect, like in Chrome",
-          texto: "Amiga-U splits the window: the page on top and, below, the element tree, the JavaScript console, network, stored data and timings. With the Select arrow you pick anything on the page with the mouse.",
-        },
-        {
-          estado: "More compatible",
-          titulo: "More of today's web",
-          texto: "html5test goes from 277 to 376 points (Amelinium scores 334): WebSocket, IndexedDB, server-sent events and a canvas that really blends colours. Parts of pages that used to be missing now show up, like the text of Ko-fi posts.",
+          titulo: "On Linux and Windows too",
+          texto: "The same browser, showing the same pages, now also on a Linux PC, on a Raspberry Pi and on Windows. Download it, unpack it and open it, nothing to install. Dash 3.0 makes it possible: it compiles the same code for the Amiga and for the desktop.",
         },
         {
           estado: "Fixed",
-          titulo: "YouTube and Menéame",
-          texto: "A YouTube channel page now shows in order, and with a video open Tachyon no longer keeps working nonstop. Menéame no longer stays loading forever.",
+          titulo: "YouTube, at last",
+          texto: "YouTube channels and videos now show, and videos play, with sound. On a PC with Linux or Windows, in HD, up to 720p and 60 frames per second. On the Amiga, at 360p, and Tachyon asks for YouTube's light version, which needs five times less memory; the usual one can be chosen in the Tools menu.",
         },
         {
-          estado: "Handier",
-          titulo: "Tabs, text size and icon",
-          texto: "Open a link in a new tab from the right-click menu, and addresses from other programs go to a tab of their own (asked for by Ferrán García). Text size with Amiga +, - and 0, and iconify with Amiga-I (asked for by PerspexSphinx).",
+          estado: "More compatible",
+          titulo: "Closer to Chrome",
+          texto: "In the official web tests (Web Platform Tests) we measure, Tachyon passes 82.6 %, up from 79.6 %. Chrome passes 96.1 %, Firefox 96.8 % and Safari 93.8 %. They cover CSS (normal flow and tables), DOM, URLs, encodings, storage and XMLHttpRequest. Measured on Linux, with the same code as on the Amiga.",
         },
         {
-          estado: "Faster",
-          titulo: "Wikipedia on screen sooner",
-          texto: "Tachyon only redoes what changes on the page. In the emulator, Wikipedia loads fully in 20.9 s; 0.12 took 23.2 s.",
+          estado: "For the curious",
+          titulo: "Inspect, like in Chrome",
+          texto: "Right-click, Inspect (or Amiga-U; Ctrl-U on Windows) splits the window: the page on top and, below, the element tree with its styles, the JavaScript console, network, stored data and timings. With the Select arrow you pick anything on the page with the mouse. It's in all three versions.",
+        },
+        {
+          estado: "Fixed",
+          titulo: "Amiga community sites",
+          texto: "We tried the 20 sites most shared in the Amiga groups on Telegram. GitHub now shows its repositories, the English Amiga Board lets you in, itch.io shows its thumbnails, and morph.zone, pouet.net, retromagazine.net, obligement and amiga-news.de now show in order and with their accents.",
+        },
+        {
+          estado: "Lighter",
+          titulo: "Fits in an A1200 with 8 MB",
+          texto: "On an Amiga with little memory, opening and closing pages with JavaScript ended up out of memory. Now Tachyon reserves what it needs at the start and lets go of what's left over. If it still doesn't fit, it opens the page without JavaScript and tells you.",
         },
       ],
     },
@@ -202,7 +207,7 @@ export const CONTENIDO = {
         ["Network", "HTTP/1.1 with gzip and HTTPS with AmiSSL 5, which reuses the TLS session between connections. Known trackers are not downloaded."],
         ["Images", "JPEG, PNG, GIF, BMP, WebP and SVG. They're decoded in another process, so the window doesn't freeze while they arrive."],
       ],
-      acid: "And the standards tests? Acid2 has 11 checks and Tachyon passes 10. Of the first 100 CSS 2.1 tests in the Web Platform Tests (the normal-flow ones), it passes 76, on the Amiga itself.",
+      acid: "Acid3: a score of 100/100. Acid2: all 11 checks pass. In both, the drawing is not yet identical to the reference.",
     },
     navegador: {
       titulo: "Everything you expect from a browser",
@@ -216,9 +221,9 @@ export const CONTENIDO = {
       lista: [
         "Big pages, like Wikipedia or newspapers, take tens of seconds to lay out on a slow Amiga.",
         "Google shows its cookie notice first.",
-        "The YouTube website now loads completely, but it doesn't draw properly yet.",
+        "On YouTube, videos play at 360p on the Amiga and 720p on a PC, with Tachyon's own buttons: play, pause, the timeline, jumps with the arrow keys and full screen. You can't choose the quality, the audio language or subtitles yet.",
         "The translations, except the Spanish one, haven't been checked by anyone who speaks the language. If something reads oddly in yours, let me know.",
-        "It hasn't been tested on a real Amiga, only on emulators (FS-UAE and Amiberry).",
+        "It hasn't been tested on a real Amiga, only on emulators (FS-UAE and Amiberry). The Windows version has only been tested in a virtual machine, and the Raspberry Pi one in an emulator.",
       ],
       informe: "If something goes wrong, the Project menu has \"Send debug report...\". It shows you what Tachyon has noted down (versions, memory, the pages you opened and their JavaScript messages, but not cookies or anything typed in forms) and, if you want, sends it. Then it gives you a code to put in the issue.",
       avisos: "If a site doesn't look right, tell me on GitHub",
@@ -230,13 +235,14 @@ export const CONTENIDO = {
         "A 68020 with an FPU, or a 68040 or 68060. It looks much better with a graphics card (Picasso96 or CyberGraphX).",
         "Fast memory: today's sites need tens of megabytes.",
         "MUI 3.8 or 5, a TCP/IP stack (Roadshow, AmiTCP, Genesis, Miami) and AmiSSL 5.1 or later.",
+        "On the desktop: 64-bit Linux with X11 or Wayland (on a PC or a Raspberry Pi), or 64-bit Windows 10 or 11. Nothing else needed.",
       ],
-      instalar: `Unpack ${version.fichero} and double-click Instalar (the installer), or copy the Tachyon drawer anywhere you like. If you already had it, your bookmarks, settings and cookies are kept.`,
+      instalar: `Unpack ${version.fichero} and double-click Instalar (the installer), or copy the Tachyon drawer anywhere you like. If you already had it, your bookmarks, settings and cookies are kept. On Linux and Windows, unpack the Tachyon folder and open tachyon or Tachyon.exe.`,
       notas: "What's in this version",
     },
     dash: {
       titulo: "Made in Dash",
-      texto: "Tachyon is written in Dash, an Amiga language that compiles to native 68k, and has over 33,000 lines. It's the biggest program made with Dash. Everything the browser needed that the language lacked (networking, TLS, fonts, images) was added to Dash, so now any program can use it.",
+      texto: "Tachyon is written in Dash, an Amiga language that compiles to native 68k and, since Dash 3.0, for Linux and Windows too. It has over 41,000 lines and is the biggest program made with Dash. Everything the browser needed that the language lacked (networking, TLS, fonts, images, video) was added to Dash, so now any program can use it.",
       enlace: "Discover Dash",
     },
     pie: [

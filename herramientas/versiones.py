@@ -21,6 +21,11 @@ RAIZ = Path(__file__).resolve().parent.parent
 # Inferencia aún no tiene release propia: va dentro del paquete de Dash para el Amiga. Forja tiene la suya (v0.1,
 # prerrelease, solo Forja), pero lo normal es bajarla con Dash, que la instala lista: sus botones siguen con Dash
 # (su versión propia está en FORJA_VERSION de sitios/forja/src/contenido.ts).
+# Otras descargas de la misma release que la web enseña (además de la principal): su nombre, con su dirección y tamaño
+OTROS = {
+    "tachyon": ["Tachyon-linux-x64.tar.gz", "Tachyon-linux-arm64.tar.gz", "Tachyon-windows-x64.zip"],
+}
+
 FUENTES = {
     "trasfondo": ("FreeMEM/trasfondo", "*.lha", False, "v"),
     "tachyon": ("FreeMEM/tachyon", "*.lha", True, "v"),
@@ -38,14 +43,16 @@ def api(ruta):
         return json.load(r)
 
 
-def ultima(repo, patron, pre, prefijo):
+def ultima(repo, patron, pre, prefijo, otros=()):
     for rel in api(f"repos/{repo}/releases?per_page=30"):
         if rel["draft"] or (rel["prerelease"] and not pre) or not rel["tag_name"].startswith(prefijo):
             continue
         fichero = next((a for a in rel["assets"] if fnmatch.fnmatch(a["name"], patron)), None)
         if not fichero:
             continue
-        return {
+        if any(not any(a["name"] == o for a in rel["assets"]) for o in otros):
+            continue
+        r = {
             "version": rel["tag_name"][len(prefijo):],
             "etiqueta": rel["tag_name"],
             "fecha": rel["published_at"][:10],
@@ -54,13 +61,16 @@ def ultima(repo, patron, pre, prefijo):
             "fichero": fichero["name"],
             "bytes": fichero["size"],
         }
+        if otros:
+            r["otros"] = {a["name"]: {"descarga": a["browser_download_url"], "bytes": a["size"]} for a in rel["assets"] if a["name"] in otros}
+        return r
     raise SystemExit(f"{repo}: no hay ninguna release con un {patron}")
 
 
 def main():
     webs = sys.argv[1:] or list(FUENTES)
     for web in webs:
-        nueva = ultima(*FUENTES[web])
+        nueva = ultima(*FUENTES[web], otros=OTROS.get(web, ()))
         destino = RAIZ / "sitios" / web / "src" / "version.json"
         vieja = json.loads(destino.read_text()) if destino.exists() else {}
         if vieja != nueva:

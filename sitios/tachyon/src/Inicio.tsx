@@ -1,6 +1,6 @@
-import { Gracias, Cabecera, Novedades, Pie, VideoYouTube, datosPrograma, type Idioma } from "retro";
+import { Gracias, Cabecera, Novedades, Pie, VideoYouTube, datosPrograma, tamano, type Idioma } from "retro";
 
-import { BASE, CONTENIDO, DESCARGA, RELEASE, REPO, VERSION, VIDEO } from "./contenido";
+import { BASE, CONTENIDO, DESCARGA, OTRAS, RELEASE, REPO, VERSION, VIDEO } from "./contenido";
 import { Comparativa } from "./Comparativa";
 import { Estrellas } from "./Estrellas";
 
@@ -13,7 +13,7 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
     url: `${BASE}${raiz}`,
     descarga: DESCARGA,
     version: VERSION,
-    requisitos: "AmigaOS 3.2 (3.5/3.9), 68020+FPU, MUI 3.8/5, TCP/IP, AmiSSL 5.1+",
+    requisitos: "AmigaOS 3.2 (3.5/3.9), 68020+FPU, MUI 3.8/5, TCP/IP, AmiSSL 5.1+; Linux x86-64/ARM64; Windows 10/11 x64",
     imagen: `${BASE}/og.png`,
     idioma,
     codigo: REPO,
@@ -47,6 +47,15 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
               </a>
             </div>
             <p className="peso">{t.peso}</p>
+            <p className="peso otras-descargas">
+              {t.otras}:{" "}
+              {OTRAS.map((o, i) => (
+                <span key={o.fichero}>
+                  {i > 0 ? " · " : ""}
+                  <a href={o.descarga}>{o[idioma]}</a> ({tamano(o.bytes, idioma)})
+                </span>
+              ))}
+            </p>
             <p className="aviso-alfa">{t.alfa}</p>
           </div>
           <figure className="portada-captura">
@@ -58,6 +67,16 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
           <h2 id="novedades">{t.novedades.titulo}</h2>
           <p className="medida">{t.novedades.texto}</p>
           <Novedades lista={t.novedades.lista} />
+          <div className="pareja">
+            <figure>
+              <img src="/imagenes/youtube-hd-linux.webp" width={983} height={691} alt={t.novedades.capturaHD} loading="lazy" />
+              <figcaption>{t.novedades.capturaHD}</figcaption>
+            </figure>
+            <figure>
+              <img src="/imagenes/youtube-amiga.webp" width={1280} height={1024} alt={t.novedades.capturaAmiga} loading="lazy" />
+              <figcaption>{t.novedades.capturaAmiga}</figcaption>
+            </figure>
+          </div>
         </section>
 
         <section className="seccion" id="video" aria-labelledby="titulo-video">
