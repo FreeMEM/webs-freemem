@@ -22,7 +22,7 @@ export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<I
 
 /** Los vídeos cortos (verticales), en public/videos. */
 export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
-  { video: "/videos/tachyon-0138-v3-en.mp4", portada: "/videos/tachyon-0138-v3-en.jpg", idiomas: ["es", "en"] },
+  { video: "/videos/tachyon-0138-v4-en.mp4", portada: "/videos/tachyon-0138-v4-en.jpg", idiomas: ["es", "en"] },
 ];
 
 export const CONTENIDO = {
@@ -152,7 +152,7 @@ export const CONTENIDO = {
         {
           estado: "Arreglado",
           titulo: "Las webs de la comunidad",
-          texto: "GitHub enseña sus repositorios, el English Amiga Board deja entrar y amiga-news.de ya sale en orden.",
+          texto: "GitHub enseña sus repositorios, y amigaworld.net y amiga-news.de ya salen en orden.",
         },
         {
           estado: "Más ligero",
@@ -331,7 +331,7 @@ export const CONTENIDO = {
         {
           estado: "Fixed",
           titulo: "Community sites",
-          texto: "GitHub shows its repositories, the English Amiga Board lets you in and amiga-news.de shows in order.",
+          texto: "GitHub shows its repositories, and amigaworld.net and amiga-news.de now show in order.",
         },
         {
           estado: "Lighter",
