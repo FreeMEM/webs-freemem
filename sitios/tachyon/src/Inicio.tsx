@@ -1,8 +1,17 @@
 import { Gracias, Cabecera, Novedades, Pie, VideoYouTube, datosPrograma, tamano, type Idioma } from "retro";
 
-import { BASE, CONTENIDO, DESCARGA, OTRAS, RELEASE, REPO, VERSION, VIDEO } from "./contenido";
+import { BASE, CONTENIDO, CORTOS, DESCARGA, OTRAS, RELEASE, REPO, VERSION, VIDEO } from "./contenido";
 import { Comparativa } from "./Comparativa";
-import { Estrellas } from "./Estrellas";
+import { Escenario, type Pantalla } from "./Escenario";
+
+/** Las barras de colores de las demos del Amiga (el copper), detrás del titular. */
+const BARRAS = [28, 205, 35, 320, 190, 45, 260];
+
+const ESCENAS: Omit<Pantalla, "nombre" | "pie">[] = [
+  { id: "amiga", imagen: "/imagenes/escena-amiga.webp", ancho: 1280, alto: 1024 },
+  { id: "linux", imagen: "/imagenes/escena-linux.webp", ancho: 983, alto: 691 },
+  { id: "windows", imagen: "/imagenes/escena-windows.webp", ancho: 1280, alto: 675 },
+];
 
 export function Inicio({ idioma }: { idioma: Idioma }) {
   const t = CONTENIDO[idioma];
@@ -19,142 +28,187 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
     codigo: REPO,
     categoria: "BrowserApplication",
   });
+  const pantallas: Pantalla[] = ESCENAS.map((e) => ({ ...e, ...t.portada.pantallas[e.id] }));
+  const cortos = CORTOS.filter((c) => c.idiomas.includes(idioma));
+  const linux = OTRAS.filter((o) => o.fichero.startsWith("Tachyon-linux"));
+  const windows = OTRAS.filter((o) => o.fichero.startsWith("Tachyon-windows"));
 
   return (
     <>
       <Cabecera actual="tachyon" idioma={idioma} rutaOtroIdioma={idioma === "es" ? "/en/" : "/"} />
       <main>
-        <section className="portada">
-          <Estrellas />
+        <section className="portada" aria-labelledby="titular">
+          <div className="copper" aria-hidden="true">
+            {BARRAS.map((tono, i) => (
+              <span key={i} className="barra" style={{ "--tono": tono, "--i": i } as React.CSSProperties} />
+            ))}
+          </div>
           <div className="portada-texto">
-            <h1>
-              <img src="/logo.svg" width={580} height={128} alt="Tachyon" />
-            </h1>
-            <p className="lema">{t.lema}</p>
-            <p className="portada-entrada">{t.texto}</p>
+            <img className="portada-logo" src="/logo.svg" width={580} height={128} alt="Tachyon" />
+            <h1 id="titular">{t.portada.titulo}</h1>
+            <p className="portada-entrada">{t.portada.texto}</p>
             <div className="acciones">
               <a className="boton" href={DESCARGA}>
-                {t.descargar}
-              </a>
-              <a className="boton boton-suave" href={REPO}>
-                {t.codigo}
-              </a>
-              <a className="boton boton-suave" href="#video">
-                {t.verVideo}
-              </a>
-              <a className="boton boton-suave" href="#novedades">
-                {t.novedades.boton}
+                {t.portada.descargar}
               </a>
             </div>
-            <p className="peso">{t.peso}</p>
-            <p className="peso otras-descargas">
-              {t.otras}:{" "}
+            <p className="peso">
+              {t.portada.peso}. {t.portada.otras}{" "}
               {OTRAS.map((o, i) => (
                 <span key={o.fichero}>
-                  {i > 0 ? " · " : ""}
-                  <a href={o.descarga}>{o[idioma]}</a> ({tamano(o.bytes, idioma)})
+                  {i > 0 ? (i === OTRAS.length - 1 ? (idioma === "es" ? " y " : " and ") : ", ") : ""}
+                  <a href={o.descarga}>{o[idioma]}</a>
                 </span>
               ))}
+              .
             </p>
-            <p className="aviso-alfa">{t.alfa}</p>
+            <p className="aviso-alfa">{t.portada.alfa}</p>
           </div>
-          <figure className="portada-captura">
-            <img src="/imagenes/tachyon-05.webp" width={1024} height={768} alt={t.portadaAlt} fetchPriority="high" />
-          </figure>
+          <Escenario pantallas={pantallas} etiqueta={t.portada.maquinas} />
+        </section>
+
+        <section className="usos" aria-labelledby="usos">
+          <h2 id="usos">{t.usos.titulo}</h2>
+          {t.usos.lista.map((u) => (
+            <article className="uso" key={u.titulo}>
+              <div className="uso-texto">
+                <h3>{u.titulo}</h3>
+                <p>{u.texto}</p>
+              </div>
+              <img src={u.imagen} width={u.ancho} height={u.alto} alt={u.alt} loading="lazy" />
+            </article>
+          ))}
+          <div className="ademas">
+            <h3>{t.usos.ademas}</h3>
+            <ul>
+              {t.usos.lista2.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {cortos.length > 0 && (
+          <section className="cortos" aria-labelledby="cortos">
+            <h2 id="cortos">{t.cortos.titulo}</h2>
+            <p>{t.cortos.texto}</p>
+            <div className="cortos-fila">
+              {cortos.map((c) => (
+                <video key={c.video} className="corto" src={c.video} poster={c.portada} controls playsInline preload="none" width={1080} height={1920} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="tres" aria-labelledby="tres">
+          <div className="tres-texto">
+            <h2 id="tres">{t.tres.titulo}</h2>
+            {t.tres.texto.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <a href={`https://dash.freemem.space${raiz}`}>{t.tres.enlace}</a>
+          </div>
+          <div className="tres-dibujo" aria-hidden="true">
+            <span className="tres-origen">Dash 3.0</span>
+            <span className="tres-linea l-amiga" />
+            <span className="tres-linea l-linux" />
+            <span className="tres-linea l-windows" />
+            <span className="tres-destino d-amiga">Amiga</span>
+            <span className="tres-destino d-linux">Linux</span>
+            <span className="tres-destino d-windows">Windows</span>
+          </div>
+        </section>
+
+        <section className="descarga" id="descarga" aria-labelledby="titulo-descarga">
+          <h2 id="titulo-descarga">{t.descarga.titulo}</h2>
+          <div className="descarga-sistemas">
+            <div className="sistema sistema-amiga">
+              <h3>{t.descarga.amiga.titulo}</h3>
+              <ul>
+                {t.descarga.amiga.lista.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+              <p>{t.descarga.amiga.instalar}</p>
+              <a className="boton" href={DESCARGA}>
+                {t.portada.descargar}
+              </a>
+            </div>
+            <div className="sistema">
+              <h3>{t.descarga.linux.titulo}</h3>
+              <p>{t.descarga.linux.texto}</p>
+              {linux.map((o) => (
+                <a key={o.fichero} className="boton boton-suave" href={o.descarga}>
+                  {o[idioma]} <span className="boton-peso">{tamano(o.bytes, idioma)}</span>
+                </a>
+              ))}
+            </div>
+            <div className="sistema">
+              <h3>{t.descarga.windows.titulo}</h3>
+              <p>{t.descarga.windows.texto}</p>
+              {windows.map((o) => (
+                <a key={o.fichero} className="boton boton-suave" href={o.descarga}>
+                  {o[idioma]} <span className="boton-peso">{tamano(o.bytes, idioma)}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <p className="descarga-enlaces">
+            <a href={RELEASE}>{t.descarga.notas}</a>
+            <a href={REPO}>{t.descarga.codigo}</a>
+          </p>
         </section>
 
         <section className="seccion seccion-novedades" aria-labelledby="novedades">
           <h2 id="novedades">{t.novedades.titulo}</h2>
           <p className="medida">{t.novedades.texto}</p>
           <Novedades lista={t.novedades.lista} />
-          <div className="pareja">
-            <figure>
-              <img src="/imagenes/youtube-hd-linux.webp" width={983} height={691} alt={t.novedades.capturaHD} loading="lazy" />
-              <figcaption>{t.novedades.capturaHD}</figcaption>
-            </figure>
-            <figure>
-              <img src="/imagenes/youtube-amiga.webp" width={1280} height={1024} alt={t.novedades.capturaAmiga} loading="lazy" />
-              <figcaption>{t.novedades.capturaAmiga}</figcaption>
-            </figure>
+        </section>
+
+        <section className="curiosos" aria-labelledby="curiosos">
+          <div className="seccion">
+            <h2 id="curiosos">{t.curiosos.titulo}</h2>
+            <p className="medida">{t.curiosos.texto}</p>
+            <dl className="motor">
+              {t.curiosos.motor.map(([que, como]) => (
+                <div key={que}>
+                  <dt>{que}</dt>
+                  <dd>{como}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3>{t.curiosos.wpt.titulo}</h3>
+            <p className="medida">{t.curiosos.wpt.texto}</p>
+            <ul className="wpt">
+              {t.curiosos.wpt.filas.map(([nombre, cifra]) => (
+                <li key={nombre} className={nombre === "Tachyon" ? "wpt-tachyon" : undefined}>
+                  <span className="wpt-nombre">{nombre}</span>
+                  <span className="wpt-barra" style={{ "--cifra": cifra } as React.CSSProperties} />
+                  <span className="wpt-cifra">{cifra.toLocaleString(idioma === "es" ? "es-ES" : "en-GB")} %</span>
+                </li>
+              ))}
+            </ul>
+            <p className="medida">{t.curiosos.wpt.acid}</p>
           </div>
-        </section>
-
-        <section className="seccion" id="video" aria-labelledby="titulo-video">
-          <h2 id="titulo-video">{t.video.titulo}</h2>
-          <p className="medida">{t.video.texto}</p>
-          <VideoYouTube id={VIDEO[idioma]} titulo={t.video.titulo_video} portada={`/imagenes/video-${idioma}.jpg`} textoBoton={t.video.boton} />
-        </section>
-
-        <section className="seccion seccion-motor" aria-labelledby="motor">
-          <h2 id="motor">{t.motor.titulo}</h2>
-          <p className="medida">{t.motor.texto}</p>
-          <dl className="motor">
-            {t.motor.lista.map(([que, como]) => (
-              <div key={que}>
-                <dt>{que}</dt>
-                <dd>{como}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="acid">{t.motor.acid}</p>
-        </section>
-
-        <section className="seccion" aria-labelledby="navegador">
-          <h2 id="navegador">{t.navegador.titulo}</h2>
-          <p className="medida">{t.navegador.texto}</p>
-          <p className="medida">{t.navegador.actualiza}</p>
-          <div className="pareja">
-            <figure>
-              <img src="/imagenes/amigaworld.webp" width={1400} height={992} alt={t.navegador.amigaworld} loading="lazy" />
-              <figcaption>{t.navegador.amigaworld}</figcaption>
-            </figure>
-            <figure>
-              <img src="/imagenes/coffin-freemem.webp" width={1600} height={1207} alt={t.coffinAlt} loading="lazy" />
-              <figcaption>{t.coffinAlt}</figcaption>
-            </figure>
+          <Comparativa idioma={idioma} />
+          <div className="seccion" id="video">
+            <h3>{t.curiosos.video.titulo}</h3>
+            <p className="medida">{t.curiosos.video.texto}</p>
+            <VideoYouTube id={VIDEO[idioma]} titulo={t.curiosos.video.titulo_video} portada={`/imagenes/video-${idioma}.jpg`} textoBoton={t.curiosos.video.boton} />
           </div>
-        </section>
-
-        <Comparativa idioma={idioma} />
-
-        <section className="seccion seccion-doble" aria-labelledby="alfa">
-          <div>
-            <h2 id="alfa">{t.alfaSeccion.titulo}</h2>
-            <p>{t.alfaSeccion.texto}</p>
+          <div className="seccion">
+            <h3>{t.curiosos.falta.titulo}</h3>
             <ul className="lista">
-              {t.alfaSeccion.lista.map((l) => (
+              {t.curiosos.falta.lista.map((l) => (
                 <li key={l}>{l}</li>
               ))}
             </ul>
-            <p>{t.alfaSeccion.informe}</p>
-            <a href={`${REPO}/issues`}>{t.alfaSeccion.avisos}</a>
-          </div>
-          <div>
-            <h2 id="requisitos">{t.requisitos.titulo}</h2>
-            <ul className="lista">
-              {t.requisitos.lista.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-            <p>{t.requisitos.instalar}</p>
-            <div className="acciones">
-              <a className="boton" href={DESCARGA}>
-                {t.descargar}
-              </a>
-              <a className="boton boton-suave" href={RELEASE}>
-                {t.requisitos.notas}
-              </a>
-            </div>
+            <p className="medida">{t.curiosos.falta.informe}</p>
+            <a href={`${REPO}/issues`}>{t.curiosos.falta.avisos}</a>
           </div>
         </section>
 
         <Gracias programa="tachyon" idioma={idioma} />
-
-        <section className="seccion seccion-dash" aria-labelledby="dash">
-          <h2 id="dash">{t.dash.titulo}</h2>
-          <p className="medida">{t.dash.texto}</p>
-          <a href={`https://dash.freemem.space${raiz}`}>{t.dash.enlace}</a>
-        </section>
       </main>
       <Pie idioma={idioma} enlaces={t.pie} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos) }} />
