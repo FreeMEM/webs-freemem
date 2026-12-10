@@ -22,7 +22,7 @@ export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<I
 
 /** Los vídeos cortos (verticales), en public/videos. */
 export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
-  { video: "/videos/tachyon-0138-v4-en.mp4", portada: "/videos/tachyon-0138-v4-en.jpg", idiomas: ["es", "en"] },
+  { video: "/videos/tachyon-0138-v5-en.mp4", portada: "/videos/tachyon-0138-v5-en.jpg", idiomas: ["es", "en"] },
 ];
 
 export const CONTENIDO = {
