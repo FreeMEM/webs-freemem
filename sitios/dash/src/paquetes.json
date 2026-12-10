@@ -1,0 +1,23 @@
+{
+ "version": "3.0.1",
+ "etiqueta": "v3.0.1",
+ "fecha": "2026-12-10",
+ "notas": "https://github.com/FreeMEM/dash/releases/tag/v3.0.1",
+ "descarga": "https://github.com/FreeMEM/dash/releases/download/v3.0.1/dash-3.0.1-amiga.lha",
+ "fichero": "dash-3.0.1-amiga.lha",
+ "bytes": 6976954,
+ "otros": {
+  "dash-3.0.1-linux-arm64.tar.gz": {
+   "descarga": "https://github.com/FreeMEM/dash/releases/download/v3.0.1/dash-3.0.1-linux-arm64.tar.gz",
+   "bytes": 37916681
+  },
+  "dash-3.0.1-linux-x64.tar.gz": {
+   "descarga": "https://github.com/FreeMEM/dash/releases/download/v3.0.1/dash-3.0.1-linux-x64.tar.gz",
+   "bytes": 67692618
+  },
+  "dash-3.0.1-windows-x64.zip": {
+   "descarga": "https://github.com/FreeMEM/dash/releases/download/v3.0.1/dash-3.0.1-windows-x64.zip",
+   "bytes": 230367228
+  }
+ }
+}

@@ -21,9 +21,20 @@ RAIZ = Path(__file__).resolve().parent.parent
 # Inferencia aún no tiene release propia: va dentro del paquete de Dash para el Amiga. Forja tiene la suya (v0.1,
 # prerrelease, solo Forja), pero lo normal es bajarla con Dash, que la instala lista: sus botones siguen con Dash
 # (su versión propia está en FORJA_VERSION de sitios/forja/src/contenido.ts).
-# Otras descargas de la misma release que la web enseña (además de la principal): su nombre, con su dirección y tamaño
+# Otras descargas de la misma release que la web enseña (además de la principal): su nombre (o un patrón, si lleva la
+# versión), con su dirección y tamaño
 OTROS = {
     "tachyon": ["Tachyon-linux-x64.tar.gz", "Tachyon-linux-arm64.tar.gz", "Tachyon-windows-x64.zip"],
+}
+
+# Una segunda release que enseña una web, en otro fichero de su src/: la web de Dash da a bajar la extensión de VS Code
+# (version.json) y Dash para cada sistema (paquetes.json)
+SEGUNDAS = {
+    "dash": (
+        "paquetes.json",
+        ("FreeMEM/dash", "dash-*-amiga.lha", False, "v"),
+        ["dash-*-linux-x64.tar.gz", "dash-*-linux-arm64.tar.gz", "dash-*-windows-x64.zip"],
+    ),
 }
 
 FUENTES = {
@@ -50,7 +61,7 @@ def ultima(repo, patron, pre, prefijo, otros=()):
         fichero = next((a for a in rel["assets"] if fnmatch.fnmatch(a["name"], patron)), None)
         if not fichero:
             continue
-        if any(not any(a["name"] == o for a in rel["assets"]) for o in otros):
+        if any(not any(fnmatch.fnmatch(a["name"], o) for a in rel["assets"]) for o in otros):
             continue
         r = {
             "version": rel["tag_name"][len(prefijo):],
@@ -62,7 +73,11 @@ def ultima(repo, patron, pre, prefijo, otros=()):
             "bytes": fichero["size"],
         }
         if otros:
-            r["otros"] = {a["name"]: {"descarga": a["browser_download_url"], "bytes": a["size"]} for a in rel["assets"] if a["name"] in otros}
+            r["otros"] = {
+                a["name"]: {"descarga": a["browser_download_url"], "bytes": a["size"]}
+                for a in rel["assets"]
+                if any(fnmatch.fnmatch(a["name"], o) for o in otros)
+            }
         return r
     raise SystemExit(f"{repo}: no hay ninguna release con un {patron}")
 
@@ -70,12 +85,16 @@ def ultima(repo, patron, pre, prefijo, otros=()):
 def main():
     webs = sys.argv[1:] or list(FUENTES)
     for web in webs:
-        nueva = ultima(*FUENTES[web], otros=OTROS.get(web, ()))
-        destino = RAIZ / "sitios" / web / "src" / "version.json"
-        vieja = json.loads(destino.read_text()) if destino.exists() else {}
-        if vieja != nueva:
-            destino.write_text(json.dumps(nueva, ensure_ascii=False, indent=1) + "\n")
-            print(f"{web}: {vieja.get('etiqueta', 'nada')} -> {nueva['etiqueta']}")
+        pedidos = [("version.json", FUENTES[web], OTROS.get(web, ()))]
+        if web in SEGUNDAS:
+            pedidos.append(SEGUNDAS[web])
+        for nombre, fuente, otros in pedidos:
+            nueva = ultima(*fuente, otros=otros)
+            destino = RAIZ / "sitios" / web / "src" / nombre
+            vieja = json.loads(destino.read_text()) if destino.exists() else {}
+            if vieja != nueva:
+                destino.write_text(json.dumps(nueva, ensure_ascii=False, indent=1) + "\n")
+                print(f"{web} ({nombre}): {vieja.get('etiqueta', 'nada')} -> {nueva['etiqueta']}")
 
 
 if __name__ == "__main__":

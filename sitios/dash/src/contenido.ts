@@ -1,40 +1,58 @@
 import type { Idioma } from "retro";
 
+import paquetes from "./paquetes.json";
 import extension from "./version.json";
 
 /** Los textos de la web de Dash. Cifras de docs/BUILTINS.md, el README y el ROADMAP del repositorio. */
 export const REPO = "https://github.com/FreeMEM/dash";
 /** La última versión de la extensión de VS Code: la pone herramientas/versiones.py antes de construir. */
 export const EXTENSION = extension.notas;
+/** La última versión de Dash y sus paquetes para cada sistema (herramientas/versiones.py, paquetes.json). */
+export const VERSION = paquetes.version;
+export const RELEASE = paquetes.notas;
+export const DESCARGA = paquetes.descarga;
+export const BYTES_AMIGA = paquetes.bytes;
+/** Los paquetes de Linux y Windows de la misma versión: su nombre lleva la versión, así que se buscan por el final. */
+function paquete(final: string) {
+  const [, p] = Object.entries(paquetes.otros).find(([nombre]) => nombre.endsWith(final)) ?? [];
+  if (!p) throw new Error(`paquetes.json: falta el paquete ${final}`);
+  return p;
+}
+export const PAQUETES = {
+  linux: paquete("-linux-x64.tar.gz"),
+  pi: paquete("-linux-arm64.tar.gz"),
+  windows: paquete("-windows-x64.zip"),
+};
 export const VIDEO = "_UTJ_0s3xLc";
 /** El vídeo sobre LightStorm 3D de SantiDarkG (hecho con Dash), uno por idioma; publicado con su permiso. */
 export const VIDEO_LIGHTSTORM = { es: "EX7Y2g-nRDk", en: "ZPfov4_nNpo" };
 export const BASE = "https://dash.freemem.space";
-export const BUILTINS = 1116;
+export const BUILTINS = 1151;
 
-/** Las funciones de Dash por área (docs/BUILTINS.md): nombre en castellano, en inglés y cuántas. */
+/** Las funciones de Dash por área (los grupos de docs/BUILTINS.md de la 3.0.1, juntos): nombre en castellano, en
+ *  inglés y cuántas. Suman BUILTINS. */
 export const AREAS = [
   ["MUI", "MUI", 126],
-  ["Tareas, reloj y escritorio", "Tasks, clock and desktop", 93],
-  ["Gráficos avanzados: sprites, BOBs, mapas", "Advanced graphics: sprites, BOBs, maps", 91],
-  ["ReAction", "ReAction", 79],
-  ["Intuition: ventanas y gadgets", "Intuition: windows and gadgets", 60],
+  ["Gráficos avanzados: sprites, BOBs, mapas", "Advanced graphics: sprites, BOBs, maps", 113],
+  ["Tareas, reloj y escritorio", "Tasks, clock and desktop", 94],
+  ["ReAction", "ReAction", 80],
+  ["Intuition: ventanas y gadgets", "Intuition: windows and gadgets", 61],
   ["Red: TCP, UDP, TLS y en segundo plano", "Network: TCP, UDP, TLS and in the background", 53],
-  ["Sistema y programa", "System and program", 49],
+  ["Sistema y programa", "System and program", 50],
+  ["3D con MiniGL", "3D with MiniGL", 48],
   ["Texto, UTF-8 y búferes", "Text, UTF-8 and buffers", 43],
+  ["Ficheros", "Files", 43],
+  ["Entrada: teclado, ratón y joystick", "Input: keyboard, mouse and joystick", 40],
   ["Imágenes y fuentes", "Pictures and fonts", 39],
-  ["Entrada y pantallas", "Input and screens", 37],
+  ["Gestor de ventanas", "Window manager", 39],
   ["Sistema y memoria", "System and memory", 32],
   ["DashOS", "DashOS", 32],
   ["Depurador", "Debugger", 32],
   ["Gráficos", "Graphics", 30],
-  ["Gestor de ventanas", "Window manager", 39],
-  ["Ficheros", "Files", 42],
   ["GadTools y menús", "GadTools and menus", 29],
+  ["Audio", "Audio", 27],
   ["Matemáticas", "Maths", 22],
   ["RTG", "RTG", 21],
-  ["Audio", "Audio", 26],
-  ["3D con MiniGL", "3D with MiniGL", 44],
   ["Sistemas de archivos (handlers)", "File systems (handlers)", 19],
   ["Compresión, portapapeles, JSON y más", "Compression, clipboard, JSON and more", 78],
 ] as const;
@@ -75,15 +93,127 @@ export const DIVISION_CERO = [
 
 export const CONTENIDO = {
   es: {
-    titulo: "Dash: un lenguaje moderno para el Amiga, a 68k nativo",
+    titulo: "Dash: programa tu Amiga y lleva el mismo código a Linux, Windows y DashOS",
     descripcion:
-      "Lenguaje de alto nivel para el Commodore Amiga: se escribe como Ruby o Python y compila a un ejecutable 68k nativo. MUI, gráficos, red y HTTPS. Libre.",
-    lema: "Escribe código limpio, sintetiza ejecutables nativos.",
-    texto:
-      "Dash es un lenguaje para programar el Amiga sin pelearse con punteros, estructuras de Intuition ni castings. Se escribe parecido a Ruby o Python y se compila a un ejecutable nativo de 68k, sin intérprete ni máquina virtual.",
-    empezar: "Empieza en GitHub",
-    vscode: "Extensión para VS Code",
-    bola: "La bola Boing, la demo del Amiga de 1984, botando",
+      "Lenguaje para el Amiga clásico que se escribe como Python y compila a 68k nativo. Desde la 3.0, el mismo programa sale también para Linux, Windows, la Raspberry Pi y DashOS. Libre.",
+    portada: {
+      titulo: "Programa tu Amiga. Y llévalo a tu PC.",
+      texto:
+        "Dash es el lenguaje que hice para programar el Amiga sin pelearme con C. Se escribe parecido a Python y sale un ejecutable de 68k de verdad. Desde la 3.0, el mismo programa funciona también en Linux, en Windows, en la Raspberry Pi y en DashOS.",
+      descargar: "Descarga Dash",
+      vscode: "Extensión para VS Code",
+      version: `Versión ${VERSION}, libre y gratis.`,
+      taller: "El mismo programa en cuatro sistemas",
+      codigo: "El programa, en Dash",
+      orden: "La orden para compilarlo",
+      dashos: "Y para DashOS, con dash --dashos.",
+      pantallas: {
+        amiga: { nombre: "Amiga", pie: "En un A1200 emulado, con AmigaOS 3.1." },
+        linux: { nombre: "Linux", pie: "En Linux, en un PC, después de pulsar tres veces." },
+        windows: { nombre: "Windows", pie: "En Windows. La captura es de Wine." },
+        pi: { nombre: "Raspberry Pi", pie: "La versión ARM64, la de la Raspberry Pi. La captura es de un emulador." },
+      },
+    },
+    usos: {
+      titulo: "Qué puedes hacer con Dash",
+      lista: [
+        {
+          id: "hola",
+          titulo: "Tu primera ventana en el Amiga",
+          texto:
+            "Con estas líneas se abre una ventana en el Workbench, y espera a que la cierres. Se compila con una orden, en el PC o en el propio Amiga. En un A1200 emulado tarda menos de un segundo.",
+          alt: "La ventana Hola Dash en el Workbench",
+        },
+        {
+          id: "mui",
+          titulo: "Una ventana con botones",
+          texto:
+            "Con MUI pones botones, listas y textos sin calcular ni una coordenada. Si prefieres colocarlos a mano, el editor visual de VS Code los dibuja contigo y escribe el código.",
+          alt: "El diseñador visual de ventanas MUI en VS Code",
+          alt2: "Una ventana MUI con dos botones, hecha con Dash",
+        },
+        {
+          id: "juego",
+          titulo: "Tu propio juego",
+          texto:
+            "Sprites, mapas de tiles, el Copper, música de ProTracker y 3D. Yo estoy haciendo Titán Kaizark: pilotas un robot de 20 metros por una ciudad. Los modelos de los robots son de SantiDarkG.",
+          alt: "Titán Kaizark: un robot gigante en una calle, en un Amiga emulado",
+        },
+        {
+          id: "pc",
+          titulo: "Del Amiga a tu PC",
+          texto:
+            "Ventanas, gráficos, el sonido de Paula, la red y el 3D de MiniGL funcionan también en Linux, en Windows y en DashOS, sin tocar el programa. La idea fue de SantiDarkG, que quería llevar su 3D del Amiga al PC.",
+          alt: "Un cubo con luz y un triángulo de colores, dibujados con MiniGL en Linux",
+        },
+      ],
+      ademas: "Y además",
+      lista2: [
+        "Si algo falla, el Amiga sigue en pie. El programa dice qué pasó y en qué línea.",
+        "Compila en el propio Amiga, desde un 68000.",
+        "Tus programas salen en el idioma de quien los usa.",
+        "Red, HTTPS e imágenes PNG y JPEG ya vienen hechas.",
+      ],
+    },
+    hechos: {
+      titulo: "Hecho con Dash",
+      texto: "Estos programas están escritos en Dash. Lo que les faltaba al lenguaje lo añadí a Dash, así que ahora cualquier programa puede usarlo.",
+      ver: "Su web",
+      lista: [
+        {
+          id: "tachyon",
+          nombre: "Tachyon",
+          texto: "Un navegador web para el Amiga, con HTTPS y JavaScript. Tiene más de 30.000 líneas de Dash y ahora también funciona en Linux y en Windows.",
+          alt: "Tachyon mostrando un artículo de freemem.space en AmigaOS",
+        },
+        {
+          id: "trasfondo",
+          nombre: "Trasfondo",
+          texto: "El escritorio que se dibuja en el fondo del Workbench, sin tapar nada: barra, dock y monitor del sistema.",
+          alt: "El panel de Trasfondo en el escritorio de Coffin",
+        },
+        {
+          id: "forja",
+          nombre: "Forja",
+          texto: "El IDE de Dash, en el propio Amiga. Compila, depura y trae editores de sprites y de mapas.",
+          alt: "El editor de sprites de Forja dibujando una nave",
+        },
+        {
+          id: "inferencia",
+          nombre: "Inferencia",
+          texto: "La IA que programa en el Amiga. También es el copiloto de Forja.",
+          alt: "",
+        },
+      ],
+    },
+    descarga: {
+      titulo: "Instala Dash",
+      texto: "La orden dash funciona en el Amiga, en Linux y en Windows. Desde cualquiera de ellos compilas para el Amiga.",
+      amiga: {
+        titulo: "En tu Amiga",
+        lista: [
+          "Para compilar, un 68000 y AmigaOS 2.0 o posterior.",
+          "Los programas funcionan desde AmigaOS 3.0. Para MUI y HTTPS, un 68020.",
+          "Trae Forja, el IDE de Dash, e Inferencia, la IA que programa en el Amiga.",
+        ],
+        instalar: "Descomprímelo y haz doble clic en Instalar. Si ya tienes Dash, lo pone al día.",
+        boton: "Descargar para Amiga",
+      },
+      linux: {
+        titulo: "En Linux",
+        texto: "Un PC de 64 bits o una Raspberry Pi con un sistema de 64 bits. Descomprímelo y ejecuta instalar.sh. Necesita python3, clang, lld y llvm.",
+        pc: "Linux (PC)",
+        pi: "Linux ARM64 (Raspberry Pi)",
+      },
+      windows: {
+        titulo: "En Windows",
+        texto: "Windows 10 u 11 de 64 bits. Descomprímelo y ejecuta instalar.cmd. Trae dentro todo lo que necesita.",
+        boton: "Windows",
+      },
+      notas: "Qué trae esta versión",
+      guia: "Guía de instalación, paso a paso",
+      codigo: "El código, en GitHub",
+    },
     novedades: {
       titulo: "Novedades: Dash 3.0",
       texto: "La última versión es la 3.0.1, del 10 de diciembre de 2026. Tu programa de Dash ya no se queda en el Amiga: el mismo código compila también para Linux, en un PC o en un ARM como la Raspberry Pi, para Windows y para DashOS. La idea fue de SantiDarkG, que quería llevar su 3D del Amiga al PC. Desde la 2.0, con la misma orden, dash, un programa se compila de dos formas: a un ejecutable hunk nativo del Amiga, o a C intermedio que compila GCC.",
@@ -153,21 +283,19 @@ export const CONTENIDO = {
         ["Las herramientas", "La extensión de VS Code marca los errores mientras escribes, compila, lanza el programa en el emulador y depura con F5, y su editor visual de MUI coloca los objetos de la ventana y escribe el código. En el Amiga, Forja, el IDE de Dash, compila y depura, tiene su diseñador de ventanas MUI y trae editores de sprites y de mapas. Y Dash está probado en programas grandes: Tachyon, un navegador web de más de 30.000 líneas; Trasfondo, el escritorio que se dibuja en el fondo del Workbench; y Hangar, unas 12.000 líneas, que busca, instala y pone al día programas del Amiga."],
       ],
     },
-    indice: {
-      titulo: "En esta página",
-      enlace: "Enlace a esta sección",
-      "frente-a-c": "Frente a C",
-      lightstorm: "LightStorm 3D",
-      novedades: "Novedades",
-      tuberia: "De Dash a 68k",
-      todo: "Funciones",
-      tecnica: "Bajo el capó",
-      comparativa: "Frente a Blitz y AMOS",
-      historia: "Cada vez más rápido",
-      editor: "VS Code",
-      hecho: "Hecho con Dash",
-      documentacion: "Documentación",
-      requisitos: "Lo que necesitas",
+    curiosos: {
+      titulo: "Para curiosos",
+      texto: "Cómo es Dash por dentro, cuánto corre frente a C, Blitz y AMOS, y toda la documentación. Cada parte se abre por separado.",
+      enlace: "Enlace a esta parte",
+      bloques: {
+        "frente-a-c": ["Frente a C", "La misma tarea en C y en Dash, línea a línea. Dash necesita de un {min} % a un {max} % menos de líneas."],
+        tuberia: ["De Dash a 68k", "Tres ejemplos con su código en Dash, el C que genera y cómo quedan en el Amiga."],
+        todo: [`Las ${BUILTINS} funciones`, "Ventanas, gráficos, sonido, red y el resto del sistema, contadas por área."],
+        tecnica: ["Bajo el capó", "Los tipos, los números, la memoria y cómo se prueba."],
+        comparativa: ["Frente a Blitz y AMOS", "Seis pruebas de velocidad en un A1200 y un A500 emulados, con el código de cada lenguaje."],
+        historia: ["Cada vez más rápido", "Lo que ha mejorado desde la primera medida, y cada versión con lo que trajo."],
+        requisitos: ["Lo que necesitas, al detalle", "Para los programas, para compilar en el Amiga y para compilar en el PC."],
+      },
     },
     tuberia: {
       titulo: "De tus líneas a un ejecutable de 68k",
@@ -298,7 +426,7 @@ export const CONTENIDO = {
       ],
     },
     lightstorm: {
-      titulo: "Hecho con Dash: LightStorm 3D, de SantiDarkG",
+      titulo: "LightStorm 3D, de SantiDarkG",
       texto: "Santi (SantiDarkG) empezó dándole al LightWave del Amiga coordenadas UV, texturas y formatos de hoy, y ha acabado escribiendo un programa de 3D nuevo: LightStorm 3D, con módulo de animación, editor NLA y editor de UVs. Su interfaz está hecha con Dash. También pasó a Dash su CloudSync: en un A1200 a 14 MHz, la ventana se abre en 0,7 s en vez de los 50,1 s que tardaba con Hollywood.",
       rust: "Ahora usa Dash para llevar al 68k programas escritos en Rust: compila para el 68k el motor del programa original, lo envuelve en C y monta encima el programa de Amiga con Dash. La primera prueba es WordCraft, un procesador de textos.",
       verVideo: "Reproducir",
@@ -313,14 +441,6 @@ export const CONTENIDO = {
       tituloVideo: "Dash para Amiga en VS Code: tutorial de la extensión (6 min)",
       editorMui: "El diseñador visual de ventanas MUI",
     },
-    hecho: {
-      titulo: "Hecho con Dash",
-      texto: "Tachyon y Trasfondo están escritos en Dash, y también Forja, el IDE de Dash, e Inferencia, la IA para el Amiga. Lo que necesitaban y el lenguaje no tenía se añadió a Dash, así que ahora cualquier programa puede usarlo.",
-      tachyon: ["Tachyon", "Un navegador web para AmigaOS 3.x con HTML5, CSS actual, JavaScript ES2023 y HTTPS. Tiene más de 30.000 líneas de Dash y está en alfa."],
-      trasfondo: ["Trasfondo", "Un monitor de recursos que se dibuja en el fondo del Workbench, sin tapar nada. Son unas 2.200 líneas de Dash, sin nada de C escrito a mano."],
-      tachyonAlt: "Tachyon mostrando un artículo de freemem.space en AmigaOS",
-      trasfondoAlt: "El panel de Trasfondo en el escritorio de Coffin",
-    },
     requisitos: {
       titulo: "Lo que necesitas",
       amiga: ["Para los programas", "AmigaOS 3.0 o posterior; con un 68000 basta. Para MUI y HTTPS, un 68020. También funcionan en MorphOS, con su emulación de 68k."],
@@ -334,15 +454,127 @@ export const CONTENIDO = {
     ],
   },
   en: {
-    titulo: "Dash: a modern Amiga language that compiles to native 68k",
+    titulo: "Dash: program your Amiga and take the same code to Linux, Windows and DashOS",
     descripcion:
-      "A high-level language for the Commodore Amiga: reads like Ruby or Python, compiles to a native 68k executable. MUI, graphics, networking, HTTPS. Free.",
-    lema: "Write clean code, synthesize native executables.",
-    texto:
-      "Dash is a language for programming the Amiga without fighting pointers, Intuition structures or casts. It reads a lot like Ruby or Python and compiles to a native 68k executable, with no interpreter or virtual machine.",
-    empezar: "Get started on GitHub",
-    vscode: "VS Code extension",
-    bola: "The Boing ball, the 1984 Amiga demo, bouncing",
+      "A language for the classic Amiga that reads like Python and compiles to native 68k. Since 3.0, the same program also runs on Linux, Windows, the Raspberry Pi and DashOS. Free.",
+    portada: {
+      titulo: "Program your Amiga. Then take it to your PC.",
+      texto:
+        "Dash is the language I made to program the Amiga without fighting C. It reads a lot like Python and gives you a real 68k executable. Since 3.0, the same program also runs on Linux, Windows, the Raspberry Pi and DashOS.",
+      descargar: "Download Dash",
+      vscode: "VS Code extension",
+      version: `Version ${VERSION}, free and open source.`,
+      taller: "The same program on four systems",
+      codigo: "The program, in Dash",
+      orden: "The command that compiles it",
+      dashos: "And for DashOS, with dash --dashos.",
+      pantallas: {
+        amiga: { nombre: "Amiga", pie: "On an emulated A1200 with AmigaOS 3.1." },
+        linux: { nombre: "Linux", pie: "On Linux, on a PC, after three clicks." },
+        windows: { nombre: "Windows", pie: "On Windows. The screenshot is from Wine." },
+        pi: { nombre: "Raspberry Pi", pie: "The ARM64 build, the Raspberry Pi one. The screenshot is from an emulator." },
+      },
+    },
+    usos: {
+      titulo: "What you can do with Dash",
+      lista: [
+        {
+          id: "hola",
+          titulo: "Your first window on the Amiga",
+          texto:
+            "These lines open a window on the Workbench and wait for you to close it. It compiles with one command, on the PC or on the Amiga itself. On an emulated A1200 it takes under a second.",
+          alt: "The Hola Dash window on the Workbench",
+        },
+        {
+          id: "mui",
+          titulo: "A window with buttons",
+          texto:
+            "With MUI you place buttons, lists and text without working out a single coordinate. If you'd rather place them by hand, the visual editor in VS Code draws them with you and writes the code.",
+          alt: "The visual MUI window designer in VS Code",
+          alt2: "An MUI window with two buttons, made with Dash",
+        },
+        {
+          id: "juego",
+          titulo: "Your own game",
+          texto:
+            "Sprites, tile maps, the Copper, ProTracker music and 3D. I'm making Titán Kaizark: you drive a 20-metre robot through a city. The robot models are by SantiDarkG.",
+          alt: "Titán Kaizark: a giant robot in a street, on an emulated Amiga",
+        },
+        {
+          id: "pc",
+          titulo: "From the Amiga to your PC",
+          texto:
+            "Windows, graphics, Paula sound, networking and MiniGL 3D also work on Linux, Windows and DashOS, without touching the program. The idea came from SantiDarkG, who wanted to take his Amiga 3D to the PC.",
+          alt: "A lit cube and a coloured triangle, drawn with MiniGL on Linux",
+        },
+      ],
+      ademas: "And also",
+      lista2: [
+        "If something fails, the Amiga stays up. The program tells you what happened and on which line.",
+        "It compiles on the Amiga itself, from a 68000.",
+        "Your programs speak their user's language.",
+        "Networking, HTTPS and PNG and JPEG images come ready to use.",
+      ],
+    },
+    hechos: {
+      titulo: "Made with Dash",
+      texto: "These programs are written in Dash. Whatever they needed that the language didn't have, I added to Dash, so now any program can use it.",
+      ver: "Its website",
+      lista: [
+        {
+          id: "tachyon",
+          nombre: "Tachyon",
+          texto: "A web browser for the Amiga, with HTTPS and JavaScript. It has over 30,000 lines of Dash and now also runs on Linux and Windows.",
+          alt: "Tachyon showing a freemem.space article on AmigaOS",
+        },
+        {
+          id: "trasfondo",
+          nombre: "Trasfondo",
+          texto: "The desktop drawn on the Workbench backdrop, without covering anything: a bar, a dock and a system monitor.",
+          alt: "The Trasfondo panel on the Coffin desktop",
+        },
+        {
+          id: "forja",
+          nombre: "Forja",
+          texto: "Dash's IDE, on the Amiga itself. It compiles, debugs and comes with sprite and map editors.",
+          alt: "Forja's sprite editor drawing a ship",
+        },
+        {
+          id: "inferencia",
+          nombre: "Inferencia",
+          texto: "The AI that programs on the Amiga. It is also Forja's copilot.",
+          alt: "",
+        },
+      ],
+    },
+    descarga: {
+      titulo: "Install Dash",
+      texto: "The dash command runs on the Amiga, on Linux and on Windows. From any of them you compile for the Amiga.",
+      amiga: {
+        titulo: "On your Amiga",
+        lista: [
+          "To compile, a 68000 and AmigaOS 2.0 or later.",
+          "Programs run from AmigaOS 3.0. For MUI and HTTPS, a 68020.",
+          "It brings Forja, Dash's IDE, and Inferencia, the AI that programs on the Amiga.",
+        ],
+        instalar: "Unpack it and double-click Instalar. If you already have Dash, it updates it.",
+        boton: "Download for Amiga",
+      },
+      linux: {
+        titulo: "On Linux",
+        texto: "A 64-bit PC or a Raspberry Pi with a 64-bit system. Unpack it and run instalar.sh. It needs python3, clang, lld and llvm.",
+        pc: "Linux (PC)",
+        pi: "Linux ARM64 (Raspberry Pi)",
+      },
+      windows: {
+        titulo: "On Windows",
+        texto: "64-bit Windows 10 or 11. Unpack it and run instalar.cmd. It brings everything it needs inside.",
+        boton: "Windows",
+      },
+      notas: "What's in this version",
+      guia: "Step-by-step installation guide",
+      codigo: "The code, on GitHub",
+    },
     novedades: {
       titulo: "What's new: Dash 3.0",
       texto: "The latest version is 3.0.1, from 10 December 2026. Your Dash program no longer stays on the Amiga: the same code also compiles for Linux, on a PC or on an ARM board like the Raspberry Pi, for Windows and for DashOS. The idea came from SantiDarkG, who wanted to take his Amiga 3D to the PC. Since 2.0, with the same command, dash, a program compiles in two ways: to a native Amiga hunk executable, or to intermediate C that GCC compiles.",
@@ -412,21 +644,19 @@ export const CONTENIDO = {
         ["The tools", "The VS Code extension marks errors as you type, compiles, runs the program in the emulator and debugs with F5, and its visual MUI editor places the window's objects and writes the code. On the Amiga, Forja, Dash's IDE, compiles and debugs, has its own MUI window designer and comes with sprite and map editors. And Dash is proven in large programs: Tachyon, a web browser of over 30,000 lines; Trasfondo, the desktop drawn on the Workbench backdrop; and Hangar, about 12,000 lines, which finds, installs and updates Amiga programs."],
       ],
     },
-    indice: {
-      titulo: "On this page",
-      enlace: "Link to this section",
-      "frente-a-c": "Dash vs C",
-      lightstorm: "LightStorm 3D",
-      novedades: "What's new",
-      tuberia: "From Dash to 68k",
-      todo: "Functions",
-      tecnica: "Under the hood",
-      comparativa: "Against Blitz and AMOS",
-      historia: "Faster and faster",
-      editor: "VS Code",
-      hecho: "Made with Dash",
-      documentacion: "Documentation",
-      requisitos: "What you need",
+    curiosos: {
+      titulo: "For the curious",
+      texto: "What Dash looks like inside, how fast it runs against C, Blitz and AMOS, and all the documentation. Each part opens on its own.",
+      enlace: "Link to this part",
+      bloques: {
+        "frente-a-c": ["Dash vs C", "The same task in C and in Dash, line by line. Dash needs {min}% to {max}% fewer lines."],
+        tuberia: ["From Dash to 68k", "Three examples with their Dash code, the C it generates and how they look on the Amiga."],
+        todo: [`The ${BUILTINS} functions`, "Windows, graphics, sound, networking and the rest of the system, counted by area."],
+        tecnica: ["Under the hood", "The types, the numbers, memory and how it is tested."],
+        comparativa: ["Against Blitz and AMOS", "Six speed tests on an emulated A1200 and A500, with each language's code."],
+        historia: ["Faster and faster", "What has improved since the first measurement, and each version with what it brought."],
+        requisitos: ["What you need, in detail", "For the programs, for compiling on the Amiga and for compiling on the PC."],
+      },
     },
     tuberia: {
       titulo: "From your lines to a 68k executable",
@@ -557,7 +787,7 @@ export const CONTENIDO = {
       ],
     },
     lightstorm: {
-      titulo: "Made with Dash: LightStorm 3D, by SantiDarkG",
+      titulo: "LightStorm 3D, by SantiDarkG",
       texto: "Santi (SantiDarkG) started by giving Amiga LightWave UV coordinates, textures and today's formats, and he has ended up writing a brand-new 3D program: LightStorm 3D, with an animation module, an NLA editor and a UV editor. Its interface is built with Dash. He also moved his CloudSync to Dash: on a 14 MHz A1200 the window opens in 0.7 s instead of the 50.1 s it took with Hollywood.",
       rust: "Now he uses Dash to bring programs written in Rust to the 68k: he compiles the original program's engine for the 68k, wraps it in C and builds the Amiga program on top with Dash. The first test is WordCraft, a word processor.",
       verVideo: "Play",
@@ -571,14 +801,6 @@ export const CONTENIDO = {
       verVideo: "Play",
       tituloVideo: "Dash for Amiga in VS Code: extension tutorial (6 min, Spanish)",
       editorMui: "The visual MUI window designer",
-    },
-    hecho: {
-      titulo: "Made with Dash",
-      texto: "Tachyon and Trasfondo are written in Dash, and so are Forja, Dash's IDE, and Inferencia, the AI for the Amiga. Whatever they needed that the language didn't have was added to Dash, so now any program can use it.",
-      tachyon: ["Tachyon", "A web browser for AmigaOS 3.x with HTML5, current CSS, JavaScript ES2023 and HTTPS. It has over 30,000 lines of Dash and is in alpha."],
-      trasfondo: ["Trasfondo", "A resource monitor drawn on the Workbench backdrop, without covering anything. About 2,200 lines of Dash, with no hand-written C."],
-      tachyonAlt: "Tachyon showing a freemem.space article on AmigaOS",
-      trasfondoAlt: "The Trasfondo panel on the Coffin desktop",
     },
     requisitos: {
       titulo: "What you need",

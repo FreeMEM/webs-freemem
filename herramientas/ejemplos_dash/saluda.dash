@@ -1,0 +1,22 @@
+Window Saludo
+    title "Hola desde Dash"
+    width 300
+    height 110
+end
+
+Main
+    Saludo.open
+    gt_init()
+    texto = gt_text(20, 15, 260, 16, "", "Pulsa el botón")
+    boton = gt_button(90, 50, 120, 20, "Saluda")
+    gt_attach()
+    veces = 0
+    ev = gt_wait_event()
+    while ev != -2
+        if ev == boton
+            veces = veces + 1
+            gt_set_text(texto, "Has pulsado #{veces} veces")
+        end
+        ev = gt_wait_event()
+    end
+end

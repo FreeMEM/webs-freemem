@@ -12,26 +12,34 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
-/* Dash: los colores del Workbench 1.3 (azul, blanco, naranja y negro), el de la pantalla en la que empezó
-   todo. Topaz para el código y lo que es de la máquina; Atkinson Hyperlegible para leer. */
+/* Dash: los colores del Workbench 1.3 (azul, blanco, naranja y negro), el de la pantalla en la que empezó todo.
+   Topaz para los títulos y el código; Atkinson Hyperlegible para leer. Lo propio de Dash es el código: la portada
+   enseña un programa y lo que sale en cada sistema, y la orden que lo compila cambia con el sistema. Debajo, cada
+   sección con su fondo: blanco para lo que puedes hacer, negro para lo hecho con Dash, gris claro para bajarlo, y
+   el azul de noche de la consola para lo técnico. */
 :root {
   --azul: #0055aa;
   --azul-hondo: #003c7a;
   --azul-codigo: #002a57;
+  --noche: #001a36;
   --blanco: #ffffff;
   --blanco-suave: #c9dcf2;
   --naranja: #ff8800;
   --negro: #000000;
   --gris-wb: #aaaaaa;
+  --tinta: #0d1b2e;
+  --papel: #e9eef5;
   --medida: 38rem;
-  color-scheme: dark;
+  --ancho: 78rem;
+  --margen: max(1.25rem, calc((100vw - var(--ancho)) / 2));
 }
 
 html {
-  background: var(--azul);
+  background: var(--noche);
   color: var(--blanco);
   font-family: var(--fuente-texto), system-ui, sans-serif;
   font-size: 112.5%;
@@ -41,32 +49,45 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--azul);
 }
 
 a {
-  color: var(--blanco);
+  color: inherit;
   text-decoration-color: var(--naranja);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--naranja);
   outline-offset: 3px;
 }
 
 h1,
-h2 {
+h2,
+h3,
+h4 {
   font-family: var(--fuente-topaz), monospace;
   font-weight: 400;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 h2 {
-  font-size: 2rem;
-  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  margin: 0 0 1.25rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
 }
 
 main p,
@@ -74,25 +95,57 @@ main dd {
   max-width: var(--medida);
 }
 
-/* ---------- Portada: el nombre enorme y la bola Boing ---------- */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.familia {
+  background: var(--azul-hondo);
+  border-bottom: 2px solid var(--negro);
+}
+
+/* ---------- Portada: el titular, y el programa con lo que sale en cada sistema ---------- */
 
 .portada {
+  padding: 3rem var(--margen) 4.5rem;
+  background: var(--azul);
+}
+
+.portada-texto {
   display: grid;
-  grid-template-columns: minmax(18rem, 26rem) 1fr;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "marca marca"
+    "titulo entrada"
+    "titulo acciones"
+    "titulo version";
+  column-gap: 3.5rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+.marca {
+  grid-area: marca;
+  display: flex;
   align-items: center;
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem 4rem;
+  gap: 1rem;
+  margin: 0 0 1.75rem;
+  font-family: var(--fuente-topaz), monospace;
+  font-size: 2rem;
+  max-width: none;
 }
 
 /* El logo, con el cursor del Shell parpadeando como en el Amiga */
 .logo-dash {
   display: block;
-  margin-bottom: 1.5rem;
   box-sizing: content-box; /* el dibujo, a su tamaño exacto: nítido */
   border: 2px solid var(--negro);
-  box-shadow: 6px 6px 0 var(--negro);
+  box-shadow: 4px 4px 0 var(--negro);
   background: #0055aa;
 }
 
@@ -102,12 +155,6 @@ main dd {
   animation: cursor-dash 1s steps(1) 6;
 }
 
-/* La flecha de "antes -> ahora" (Historia), en CSS y no en el texto: el DOM de Tachyon guarda el texto en Latin-1, donde
-   no cabe, y React veía un texto distinto del suyo (error #418) y rehacía la página entera */
-.historia-flecha::before {
-  content: "\2192";
-}
-
 @keyframes cursor-dash {
   50% {
     opacity: 0;
@@ -115,76 +162,726 @@ main dd {
 }
 
 .portada h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(4.5rem, 11vw, 8.5rem);
-  letter-spacing: -0.03em;
-  color: var(--blanco);
-  text-shadow: 6px 6px 0 var(--negro);
+  grid-area: titulo;
+  margin: 0;
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-shadow: 5px 5px 0 var(--negro);
 }
 
-.lema {
-  margin: 0 0 1rem;
-  font-family: var(--fuente-topaz), monospace;
-  font-size: 1.35rem;
-  line-height: 1.35;
-  color: var(--naranja);
-}
-
-.portada-texto > p:not(.lema) {
-  color: var(--blanco-suave);
-}
-
-.portada-bola {
-  border: 2px solid var(--negro);
-  box-shadow: 8px 8px 0 var(--negro);
-}
-
-.bola-boing {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+.portada-entrada {
+  grid-area: entrada;
+  margin: 0 0 1.5rem;
+  font-size: 1.15rem;
 }
 
 .acciones {
+  grid-area: acciones;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 1.75rem 0 0.75rem;
+}
+
+.portada-version {
+  grid-area: version;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--blanco-suave);
+}
+
+.portada-dashos {
+  margin: 1.25rem 0 0;
+  font-family: var(--fuente-topaz), monospace;
+  letter-spacing: 0.06em;
+  color: var(--blanco-suave);
+  max-width: none;
 }
 
 .boton {
-  display: inline-block;
-  padding: 0.65rem 1.1rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.75rem 1.2rem;
   font-family: var(--fuente-topaz), monospace;
-  font-size: 1rem;
+  font-size: 1.05rem;
   text-decoration: none;
   color: var(--negro);
   background: var(--naranja);
   border: 2px solid var(--negro);
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.55), inset -2px -2px 0 rgba(0, 0, 0, 0.3), 3px 3px 0 var(--negro);
+  box-shadow: 4px 4px 0 var(--negro);
+  transition: transform 0.08s, box-shadow 0.08s;
 }
 
 .boton:hover {
-  background: #ffa640;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--negro);
 }
 
 .boton:active {
-  transform: translate(2px, 2px);
-  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.3), 1px 1px 0 var(--negro);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--negro);
 }
 
 .boton-suave {
   background: var(--blanco);
 }
 
-.boton-suave:hover {
-  background: var(--blanco-suave);
+.boton-peso {
+  white-space: nowrap;
+  font-family: var(--fuente-texto), sans-serif;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* El taller: el código a la izquierda, la pantalla de cada sistema a la derecha */
+.taller {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.fuente {
+  display: flex;
+  flex-direction: column;
+  background: var(--azul-codigo);
+  border: 2px solid var(--negro);
+  box-shadow: 8px 8px 0 var(--negro);
+  /* (alineado con la pantalla, que va debajo de sus pestañas) */
+  margin-top: 3.2rem;
+}
+
+.fuente-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--blanco);
+  color: var(--azul);
+  border-bottom: 2px solid var(--negro);
+  font-family: var(--fuente-topaz), monospace;
+}
+
+.fuente-barra::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--naranja);
+  border: 2px solid var(--negro);
+}
+
+.fuente .codigo {
+  border: 0;
+  max-height: none;
+  font-size: 0.82rem;
+  padding: 1rem 1.2rem;
+}
+
+.consola {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  max-width: none;
+  padding: 0.75rem 1.2rem;
+  background: var(--negro);
+  font-family: var(--fuente-topaz), monospace;
+  font-size: 0.85rem;
+}
+
+.consola-indicador {
+  color: var(--naranja);
+}
+
+.consola code {
+  font-family: inherit;
+  /* (en Topaz, dos guiones seguidos se juntan en una raya: --linux parecería —linux) */
+  letter-spacing: 0.06em;
+  color: var(--blanco);
+}
+
+.consola-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  translate: 0 0.15em;
+  background: var(--naranja);
+  animation: cursor-dash 1s steps(1) 6;
+}
+
+.escenario {
+  margin: 0;
+}
+
+.escenario-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+}
+
+.escenario-pestana {
+  font: inherit;
+  font-family: var(--fuente-topaz), monospace;
+  font-size: 1rem;
+  padding: 0.4rem 0.9rem;
+  color: var(--blanco);
+  background: var(--azul-hondo);
+  border: 2px solid var(--negro);
+  cursor: pointer;
+}
+
+.escenario-pestana:hover {
+  background: var(--azul-codigo);
+}
+
+.escenario-pestana[aria-selected="true"] {
+  color: var(--negro);
+  background: var(--blanco);
+  box-shadow: 3px 3px 0 var(--negro);
+}
+
+/* La pantalla de cada sistema, siempre del mismo tamaño: la del Amiga es su captura entera; en las demás, la ventana
+   del programa sobre un escritorio de su color, con la barra de su sistema */
+.pantalla {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 10 / 9;
+  overflow: hidden;
+  border: 2px solid var(--negro);
+  box-shadow: 8px 8px 0 var(--negro);
+  animation: aparece 0.3s ease-out;
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+.pantalla-amiga img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.pantalla-linux {
+  background: radial-gradient(circle at 70% 20%, #4a5a73, #1d2533 70%);
+}
+
+.pantalla-windows {
+  background: radial-gradient(ellipse at 60% 110%, #9cc3f5, #2a6bd1 45%, #0b2f73 90%);
+}
+
+.pantalla-pi {
+  background: radial-gradient(circle at 30% 30%, #5b2335, #22141b 75%);
+}
+
+.marco {
+  width: 88%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.marco img {
+  width: 100%;
+}
+
+.marco-linux img,
+.marco-pi img {
+  image-rendering: pixelated;
+}
+
+.marco-barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.6rem;
+  font-size: 0.85rem;
+}
+
+.marco-botones {
+  display: flex;
+}
+
+/* Linux: barra oscura y redondeada, con el título en el centro y tres botones redondos a la derecha */
+.marco-linux {
+  border-radius: 0.6rem 0.6rem 0 0;
+  overflow: hidden;
+}
+
+.marco-linux .marco-barra {
+  justify-content: center;
+  background: #2b2d31;
+  color: #e6e6e6;
+}
+
+.marco-linux .marco-botones,
+.marco-pi .marco-botones {
+  position: absolute;
+  right: 0.6rem;
+  gap: 0.4rem;
+}
+
+.marco-linux .marco-botones span,
+.marco-pi .marco-botones span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #5c5f66;
+}
+
+.marco-linux .marco-botones span:last-child {
+  background: #e95420;
+}
+
+/* Raspberry Pi OS: barra clara, con el cierre del color de la frambuesa */
+.marco-pi .marco-barra {
+  justify-content: center;
+  background: #ececec;
+  color: #222;
+}
+
+.marco-pi .marco-botones span {
+  background: #b9b9b9;
+}
+
+.marco-pi .marco-botones span:last-child {
+  background: #c51a4a;
+}
+
+/* Windows: barra clara, título a la izquierda y los tres botones cuadrados a la derecha */
+.marco-windows {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.marco-windows .marco-barra {
+  background: #f3f3f3;
+  color: #1b1b1b;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.marco-windows .marco-botones {
+  margin-left: auto;
+}
+
+.marco-windows .marco-botones span {
+  width: 2.4rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.escenario figcaption {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--blanco-suave);
+}
+
+/* ---------- Qué puedes hacer: cada cosa con su código o su captura ---------- */
+
+.usos {
+  padding: 6rem var(--margen);
+  background: var(--blanco);
+  color: var(--tinta);
+}
+
+.usos a {
+  color: var(--azul);
+}
+
+.usos :focus-visible {
+  outline-color: var(--azul);
+}
+
+.usos > h2 {
+  margin-bottom: 3.5rem;
+}
+
+.uso {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 3rem;
+  align-items: center;
+  margin: 0 0 5.5rem;
+}
+
+.uso:nth-of-type(even) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.uso:nth-of-type(even) .uso-texto {
+  order: 2;
+}
+
+.uso h3 {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  color: var(--azul);
+}
+
+.uso p {
+  font-size: 1.15rem;
+  max-width: 28rem;
+}
+
+.uso-imagen,
+.uso-pareja img {
+  border: 2px solid var(--negro);
+  box-shadow: 10px 10px 0 var(--azul);
+}
+
+.uso-imagen {
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.uso-pc .uso-imagen {
+  max-width: 36rem;
+}
+
+/* El primer programa: su código, y la ventana que abre asomando por debajo */
+.uso-hola {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.uso-hola .codigo {
+  font-size: 0.9rem;
+  max-width: 30rem;
+  border-color: var(--negro);
+  box-shadow: 10px 10px 0 var(--azul);
+}
+
+.uso-hola img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  border: 2px solid var(--negro);
+  box-shadow: 8px 8px 0 var(--naranja);
+  image-rendering: pixelated;
+}
+
+/* MUI: el editor visual, y la ventana que sale delante */
+.uso-pareja {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.uso-pareja img:first-child {
+  width: 88%;
+}
+
+.uso-pareja img:last-child {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  box-shadow: 8px 8px 0 var(--naranja);
+  image-rendering: pixelated;
+}
+
+.ademas {
+  border-top: 2px solid var(--negro);
+  padding-top: 2rem;
+}
+
+.ademas ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ademas li {
+  font-size: 1.05rem;
+  padding-left: 1.4rem;
+  position: relative;
+}
+
+.ademas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--naranja);
+  border: 2px solid var(--negro);
+}
+
+/* ---------- Hecho con Dash: sobre negro, LightStorm 3D primero ---------- */
+
+.hechos-seccion {
+  padding: 6rem var(--margen);
+  background: var(--negro);
+}
+
+.lightstorm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin: 2.5rem 0 3.5rem;
+  padding: 2rem;
+  background: var(--azul-codigo);
+  border: 3px solid var(--naranja);
+}
+
+.lightstorm h3 {
+  color: var(--naranja);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.lightstorm .video {
+  border: 2px solid var(--blanco);
+}
+
+.hechos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hecho img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 0 0;
+  border: 2px solid var(--blanco);
+  margin-bottom: 1rem;
+}
+
+.hecho h3,
+.hecho-sin-imagen h3 {
+  margin-bottom: 0.4rem;
+}
+
+.hecho p {
+  margin: 0;
+  color: var(--blanco-suave);
+}
+
+/* Inferencia, sin captura: su icono del Workbench y el texto, a lo ancho de la fila */
+.hecho-sin-imagen {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.hecho-sin-imagen .hecho-icono {
+  grid-row: span 2;
+  width: 80px;
+  aspect-ratio: auto;
+  border: 0;
+  margin: 0;
+  image-rendering: pixelated;
+}
+
+/* ---------- Descarga: un sitio para cada sistema ---------- */
+
+.descarga {
+  padding: 6rem var(--margen);
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.descarga a:not(.boton) {
+  color: var(--azul);
+}
+
+.descarga :focus-visible {
+  outline-color: var(--azul);
+}
+
+.descarga-sistemas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.75rem;
+  background: var(--blanco);
+  border: 2px solid var(--negro);
+}
+
+.sistema-amiga {
+  background: var(--azul);
+  color: var(--blanco);
+  box-shadow: 8px 8px 0 var(--negro);
+}
+
+.sistema-amiga :focus-visible {
+  outline-color: var(--naranja);
+}
+
+.sistema ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.1rem;
+}
+
+.sistema p {
+  margin: 0 0 0.5rem;
+}
+
+.sistema .boton {
+  align-self: stretch;
+  justify-content: space-between;
+}
+
+.sistema .boton:first-of-type {
+  margin-top: auto;
+}
+
+.sistema .boton + .boton {
+  margin-top: 0.4rem;
+}
+
+.descarga-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 2rem 0 0;
+  max-width: none !important;
+}
+
+/* VS Code: el texto y el vídeo del tutorial */
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 4.5rem;
+  padding-top: 3rem;
+  border-top: 2px solid var(--negro);
+}
+
+.editor h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: var(--azul);
+}
+
+.editor .nota {
+  color: #3a4a60;
+}
+
+.editor .video {
+  border: 2px solid var(--negro);
+  box-shadow: 8px 8px 0 var(--azul);
+}
+
+/* ---------- Novedades, sobre el azul ---------- */
+
+.seccion-novedades {
+  padding-top: 5rem;
+  background: var(--azul);
+  box-shadow: 0 0 0 100vmax var(--azul);
+  clip-path: inset(0 -100vmax);
+}
+
+/* ---------- Para curiosos: el azul de noche de la consola, todo plegado ---------- */
+
+.curiosos {
+  background: var(--noche);
+  border-top: 2px solid var(--negro);
+}
+
+.curiosos > .seccion {
+  padding-top: 5rem;
+}
+
+.pliegue {
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.pliegue:last-of-type {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.pliegue > summary {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pliegue > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* el triángulo de abrir y cerrar, en un cuadro como un gadget del Workbench */
+.pliegue > summary::before {
+  content: "";
+  grid-row: span 2;
+  align-self: start;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+  border: 2px solid var(--blanco);
+  background:
+    linear-gradient(135deg, transparent 50%, var(--naranja) 50%) center / 0.55rem 0.55rem no-repeat;
+  rotate: -45deg;
+  transition: rotate 0.15s;
+}
+
+.pliegue[open] > summary::before {
+  rotate: 45deg;
+}
+
+.pliegue > summary h3 {
+  margin: 0 0 0.3rem;
+  color: var(--blanco);
+}
+
+.pliegue > summary:hover h3 {
+  color: var(--naranja);
+}
+
+.pliegue-resumen {
+  color: var(--blanco-suave);
+}
+
+.pliegue-cuerpo {
+  padding: 0.5rem 0 3rem;
+}
+
+.pliegue-titular {
+  font-size: 1.6rem;
+  color: var(--naranja);
+}
+
+.documentacion {
+  margin-top: 4rem;
+}
+
+.documentacion h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
 }
 
 /* ---------- Secciones ---------- */
 
 .seccion {
-  max-width: 76rem;
+  max-width: calc(var(--ancho) + 2.5rem);
   margin: 0 auto;
   padding: 4rem 1.25rem;
 }
@@ -196,50 +893,6 @@ main dd {
 .nota {
   font-size: 0.9rem;
   color: var(--blanco-suave);
-}
-
-/* ---------- Índice y anclas de las secciones ---------- */
-
-.indice {
-  padding-block: 0 1rem;
-}
-
-.indice ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.indice a {
-  display: inline-block;
-  padding: 0.3rem 0.7rem;
-  border: 2px solid var(--blanco);
-  font-family: var(--fuente-topaz), monospace;
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.indice a:hover {
-  background: var(--blanco);
-  color: var(--azul);
-}
-
-.titulo-ancla {
-  scroll-margin-top: 1.5rem;
-}
-
-.ancla {
-  color: var(--naranja);
-  text-decoration: none;
-  opacity: 0.45;
-}
-
-.titulo-ancla:hover .ancla,
-.ancla:focus-visible {
-  opacity: 1;
 }
 
 /* ---------- Frente a Blitz y AMOS: la tabla de la comparativa ---------- */
@@ -698,8 +1351,7 @@ main dd {
 
 /* ---------- Todo el Amiga: la lista y las funciones por área ---------- */
 
-.seccion-todo,
-.seccion-editor {
+.seccion-todo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
@@ -798,89 +1450,6 @@ main dd {
   text-align: right;
 }
 
-/* ---------- VS Code ---------- */
-
-.editor-mui {
-  grid-column: 1 / -1;
-  max-width: 1000px;
-  margin: 0;
-}
-
-.editor-mui img {
-  width: 100%;
-  height: auto;
-  border: 2px solid var(--negro);
-  box-shadow: 8px 8px 0 var(--negro);
-}
-
-.editor-mui figcaption {
-  margin-top: 0.9rem;
-  font-size: 0.9rem;
-  color: var(--blanco-suave);
-}
-
-.editor-video .video {
-  border: 2px solid var(--negro);
-  box-shadow: 8px 8px 0 var(--negro);
-}
-
-/* ---------- LightStorm 3D de SantiDarkG: lo primero tras la portada, enmarcado para que destaque ---------- */
-
-.seccion-lightstorm {
-  align-items: center;
-  margin-block: 1rem 2rem;
-  padding: 2.5rem;
-  background: var(--azul-hondo);
-  border: 3px solid var(--naranja);
-  box-shadow: 10px 10px 0 var(--negro);
-}
-
-.seccion-lightstorm h2 {
-  color: var(--naranja);
-}
-
-/* ---------- Hecho con Dash ---------- */
-
-.hechos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.hecho {
-  display: grid;
-  gap: 0.4rem;
-  text-decoration: none;
-}
-
-.hecho img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: 0 0;
-  border: 2px solid var(--negro);
-  margin-bottom: 0.6rem;
-}
-
-.hecho strong {
-  font-family: var(--fuente-topaz), monospace;
-  font-weight: 400;
-  font-size: 1.4rem;
-  text-decoration: underline;
-  text-decoration-color: var(--naranja);
-  text-underline-offset: 4px;
-}
-
-.hecho span {
-  color: var(--blanco-suave);
-}
-
-.hecho:hover img {
-  border-color: var(--naranja);
-}
-
 .familia {
   background: var(--azul-hondo);
   border-bottom: 2px solid var(--negro);
@@ -902,9 +1471,7 @@ main dd {
 }
 
 @media (max-width: 62rem) {
-  .portada,
   .seccion-todo,
-  .seccion-editor,
   .tuberia,
   .frente {
     grid-template-columns: 1fr;
@@ -916,7 +1483,6 @@ main dd {
 }
 
 @media (max-width: 40rem) {
-  .hechos,
   .lista-todo > div,
   .lista-todo.lista-frente > div,
   .hitos > div {
@@ -942,15 +1508,124 @@ main dd {
   html {
     scroll-behavior: auto;
   }
-  .logo-dash-cursor {
+  .logo-dash-cursor,
+  .consola-cursor {
     animation: none;
   }
 }
 
+/* La flecha de "antes -> ahora" (Historia), en CSS y no en el texto: el DOM de Tachyon guarda el texto en Latin-1, donde
+   no cabe, y React veía un texto distinto del suyo (error #418) y rehacía la página entera */
+.historia-flecha::before {
+  content: "\2192";
+}
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 66rem) {
+  .hechos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ademas ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .descarga-sistemas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .sistema-amiga {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 62rem) {
+  .portada-texto {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "marca"
+      "titulo"
+      "entrada"
+      "acciones"
+      "version";
+  }
+  .portada h1 {
+    margin-bottom: 1.5rem;
+  }
+  .taller,
+  .uso,
+  .lightstorm,
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .fuente {
+    margin-top: 0;
+  }
+  /* en una columna, primero lo que sale en cada sistema y después el código */
+  .escenario {
+    order: -1;
+  }
+  .uso:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .uso:nth-of-type(even) .uso-texto {
+    order: 0;
+  }
+  .uso {
+    margin-bottom: 4rem;
+  }
+}
+
 @media (max-width: 40rem) {
-  .seccion-lightstorm {
-    margin-inline: 0.75rem 1.25rem;
+  .portada {
+    padding-top: 2rem;
+  }
+  .marca {
+    font-size: 1.6rem;
+  }
+  .portada h1 {
+    text-shadow: 3px 3px 0 var(--negro);
+  }
+  .fuente .codigo {
+    font-size: 0.72rem;
+    padding: 0.8rem;
+  }
+  .fuente,
+  .pantalla {
+    box-shadow: 5px 5px 0 var(--negro);
+  }
+  .consola {
+    font-size: 0.75rem;
+    padding: 0.6rem 0.8rem;
+  }
+  .escenario-pestana {
+    font-size: 0.9rem;
+    padding: 0.35rem 0.6rem;
+  }
+  .marco {
+    width: 94%;
+  }
+  .usos,
+  .hechos-seccion,
+  .descarga {
+    padding-block: 4rem;
+  }
+  .uso-hola .codigo {
+    font-size: 0.78rem;
+  }
+  .uso-imagen,
+  .uso-pareja img,
+  .uso-hola .codigo {
+    box-shadow: 6px 6px 0 var(--azul);
+  }
+  .hechos,
+  .ademas ul,
+  .descarga-sistemas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lightstorm {
     padding: 1.25rem;
-    box-shadow: 6px 6px 0 var(--negro);
+  }
+  .pliegue > summary {
+    grid-template-columns: 2rem minmax(0, 1fr);
   }
 }
