@@ -22,50 +22,42 @@ export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<I
 
 /** Los vídeos cortos (verticales), en public/videos. */
 export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
-  { video: "/videos/tachyon-0138-v5-en.mp4", portada: "/videos/tachyon-0138-v5-en.jpg", idiomas: ["es", "en"] },
+  { video: "/videos/tachyon-0138-v6-en.mp4", portada: "/videos/tachyon-0138-v6-en.jpg", idiomas: ["es", "en"] },
 ];
 
 export const CONTENIDO = {
   es: {
     titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3.x), Linux y Windows",
     descripcion:
-      "Navegador web para el Amiga clásico, y también para Linux y Windows. Abre YouTube, GitHub y las webs de la comunidad Amiga. Libre y escrito en Dash. En alfa.",
+      "Navegador web para el Amiga clásico, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En alfa.",
     portada: {
       titulo: "La web de hoy, en tu Amiga.",
       texto:
-        "Tachyon es un navegador para el Amiga clásico. Abre YouTube, GitHub y los foros de siempre. Y ahora también funciona en Linux y en Windows.",
+        "Tachyon es un navegador para el Amiga clásico. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Y ahora también funciona en Linux y en Windows.",
       descargar: "Descargar para Amiga",
       otras: "También para",
       peso: `Versión ${VERSION}, ${tamano(version.bytes, "es")}`,
       alfa: "Todavía es una alfa. Algunas páginas se ven mal o tardan.",
       maquinas: "Tachyon en tres sistemas",
       pantallas: {
-        amiga: { nombre: "Amiga", pie: "YouTube en un Amiga con CoffinOS" },
-        linux: { nombre: "Linux", pie: "El mismo vídeo en Linux, en HD" },
-        windows: { nombre: "Windows", pie: "Y en Windows" },
+        amiga: { nombre: "Amiga", pie: "amigaworld.net en un Amiga con CoffinOS" },
+        linux: { nombre: "Linux", pie: "morph.zone en Linux" },
+        windows: { nombre: "Windows", pie: "Aminet en Windows" },
       },
     },
     usos: {
       titulo: "Qué puedes hacer con él",
       lista: [
         {
-          titulo: "Ver YouTube",
-          texto: "Entra en un canal, elige un vídeo y dale al play. En el Amiga se ve a 360p. En el PC, en HD.",
-          imagen: "/imagenes/youtube-amiga-ventana.webp",
-          ancho: 962,
-          alto: 754,
-          alt: "Un vídeo de YouTube en Tachyon, en un Amiga con CoffinOS",
-        },
-        {
           titulo: "Volver a tus foros",
           texto:
             "amigaworld.net, amiga-news.de o pouet.net se ven como deben, con sus imágenes y sus acentos. Probé una a una las webs que más se comparten en los grupos de Amiga.",
-          imagen: "/imagenes/amigaworld.webp",
+          imagen: "/imagenes/amiganews.webp",
           ancho: 1280,
           alto: 1024,
-          alt: "amigaworld.net en Tachyon, en un Amiga con CoffinOS",
-          imagen2: "/imagenes/amiganews.webp",
-          alt2: "amiga-news.de en Tachyon, en un Amiga con CoffinOS",
+          alt: "amiga-news.de en Tachyon, en un Amiga con CoffinOS",
+          imagen2: "/imagenes/pouet-amiga.webp",
+          alt2: "pouet.net en Tachyon, en un Amiga con CoffinOS",
         },
         {
           titulo: "Bajar cosas de Aminet",
@@ -140,11 +132,6 @@ export const CONTENIDO = {
           texto: "El mismo navegador, con las mismas páginas, en un PC o en una Raspberry Pi. Se descomprime y se abre, sin instalar nada.",
         },
         {
-          estado: "Arreglado",
-          titulo: "YouTube, por fin",
-          texto: "Los vídeos se reproducen con sonido. En el Amiga, Tachyon pide la versión ligera de YouTube, que gasta mucha menos memoria. En el PC se ven en HD.",
-        },
-        {
           estado: "Nuevo",
           titulo: "Inspeccionar",
           texto: "Con el botón derecho ves por dentro cualquier página, como en Chrome. Está en el Amiga y en el PC.",
@@ -192,7 +179,7 @@ export const CONTENIDO = {
         titulo: "Lo que todavía no hace",
         lista: [
           "Las páginas grandes, como Wikipedia, tardan bastante en un Amiga lento.",
-          "En YouTube aún no se puede elegir la calidad, el idioma ni los subtítulos.",
+          "YouTube abre, pero en un Amiga va muy lento.",
           "Solo lo he probado en emuladores, no en un Amiga de verdad.",
           "Las traducciones, salvo la castellana, no las ha repasado nadie que hable el idioma.",
         ],
@@ -210,43 +197,35 @@ export const CONTENIDO = {
   en: {
     titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3.x), Linux and Windows",
     descripcion:
-      "A web browser for the classic Amiga, and for Linux and Windows too. It opens YouTube, GitHub and the Amiga community sites. Free and written in Dash. In alpha.",
+      "A web browser for the classic Amiga, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In alpha.",
     portada: {
       titulo: "Today's web, on your Amiga.",
       texto:
-        "Tachyon is a web browser for the classic Amiga. It opens YouTube, GitHub and your old forums. And now it runs on Linux and Windows too.",
+        "Tachyon is a web browser for the classic Amiga. It opens your old forums, Aminet and GitHub, with HTTPS and JavaScript. And now it runs on Linux and Windows too.",
       descargar: "Download for Amiga",
       otras: "Also for",
       peso: `Version ${VERSION}, ${tamano(version.bytes, "en")}`,
       alfa: "It's still an alpha. Some pages look wrong or are slow.",
       maquinas: "Tachyon on three systems",
       pantallas: {
-        amiga: { nombre: "Amiga", pie: "YouTube on an Amiga with CoffinOS" },
-        linux: { nombre: "Linux", pie: "The same video on Linux, in HD" },
-        windows: { nombre: "Windows", pie: "And on Windows" },
+        amiga: { nombre: "Amiga", pie: "amigaworld.net on an Amiga with CoffinOS" },
+        linux: { nombre: "Linux", pie: "morph.zone on Linux" },
+        windows: { nombre: "Windows", pie: "Aminet on Windows" },
       },
     },
     usos: {
       titulo: "What you can do with it",
       lista: [
         {
-          titulo: "Watch YouTube",
-          texto: "Open a channel, pick a video and press play. On the Amiga it plays at 360p. On a PC, in HD.",
-          imagen: "/imagenes/youtube-amiga-ventana.webp",
-          ancho: 962,
-          alto: 754,
-          alt: "A YouTube video in Tachyon, on an Amiga with CoffinOS",
-        },
-        {
           titulo: "Get back to your forums",
           texto:
             "amigaworld.net, amiga-news.de or pouet.net look the way they should, with their pictures and their accents. I went through the sites people share most in the Amiga groups, one by one.",
-          imagen: "/imagenes/amigaworld.webp",
+          imagen: "/imagenes/amiganews.webp",
           ancho: 1280,
           alto: 1024,
-          alt: "amigaworld.net in Tachyon, on an Amiga with CoffinOS",
-          imagen2: "/imagenes/amiganews.webp",
-          alt2: "amiga-news.de in Tachyon, on an Amiga with CoffinOS",
+          alt: "amiga-news.de in Tachyon, on an Amiga with CoffinOS",
+          imagen2: "/imagenes/pouet-amiga.webp",
+          alt2: "pouet.net in Tachyon, on an Amiga with CoffinOS",
         },
         {
           titulo: "Grab things from Aminet",
@@ -319,11 +298,6 @@ export const CONTENIDO = {
           texto: "The same browser, showing the same pages, on a PC or a Raspberry Pi. Unpack it and open it, nothing to install.",
         },
         {
-          estado: "Fixed",
-          titulo: "YouTube, at last",
-          texto: "Videos play with sound. On the Amiga, Tachyon asks for YouTube's light version, which uses far less memory. On a PC they play in HD.",
-        },
-        {
           estado: "New",
           titulo: "Inspect",
           texto: "Right-click any page to see inside it, like in Chrome. On the Amiga and on the PC.",
@@ -371,7 +345,7 @@ export const CONTENIDO = {
         titulo: "What it can't do yet",
         lista: [
           "Big pages, like Wikipedia, take a while on a slow Amiga.",
-          "On YouTube you can't pick the quality, the language or subtitles yet.",
+          "YouTube opens, but on an Amiga it's very slow.",
           "I've only tried it on emulators, not on a real Amiga.",
           "Apart from Spanish, nobody who speaks the language has checked the translations.",
         ],
