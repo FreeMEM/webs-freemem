@@ -86,7 +86,7 @@ export const CONTENIDO = {
     bola: "La bola Boing, la demo del Amiga de 1984, botando",
     novedades: {
       titulo: "Novedades: Dash 3.0",
-      texto: "La última versión es la 3.0.0, del 8 de diciembre de 2026. Tu programa de Dash ya no se queda en el Amiga: el mismo código compila también para Linux, en un PC o en un ARM como la Raspberry Pi, para Windows y para DashOS. La idea fue de SantiDarkG, que quería llevar su 3D del Amiga al PC. Desde la 2.0, con la misma orden, dash, un programa se compila de dos formas: a un ejecutable hunk nativo del Amiga, o a C intermedio que compila GCC.",
+      texto: "La última versión es la 3.0.1, del 10 de diciembre de 2026. Tu programa de Dash ya no se queda en el Amiga: el mismo código compila también para Linux, en un PC o en un ARM como la Raspberry Pi, para Windows y para DashOS. La idea fue de SantiDarkG, que quería llevar su 3D del Amiga al PC. Desde la 2.0, con la misma orden, dash, un programa se compila de dos formas: a un ejecutable hunk nativo del Amiga, o a C intermedio que compila GCC.",
       lista: [
         {
           estado: "Nuevo en la 3.0",
@@ -106,7 +106,7 @@ export const CONTENIDO = {
         {
           estado: "Para el Amiga",
           titulo: "Y compila en el propio Amiga",
-          texto: "La orden dash funciona en Linux, en Windows y en el Amiga, desde un 68000 con OS 2.0. En el Amiga se instala con dash-3.0.0-amiga.lha y su propio instalador, que trae también Forja, el IDE de Dash, con sus editores de sprites y de mapas, e Inferencia, la IA que programa en el Amiga. Un \"hola\" se compila en menos de un segundo en un A1200 emulado, y en 2 o 3 segundos en un A500. El ejecutable que sale es idéntico en el PC y en el Amiga.",
+          texto: "La orden dash funciona en Linux, en Windows y en el Amiga, desde un 68000 con OS 2.0. En el Amiga se instala con dash-3.0.1-amiga.lha y su propio instalador, que trae también Forja, el IDE de Dash, con sus editores de sprites y de mapas, e Inferencia, la IA que programa en el Amiga. Un \"hola\" se compila en menos de un segundo en un A1200 emulado, y en 2 o 3 segundos en un A500. El ejecutable que sale es idéntico en el PC y en el Amiga.",
         },
         {
           estado: "Medido",
@@ -238,6 +238,7 @@ export const CONTENIDO = {
       veces: "veces más rápido",
       hitosTitulo: "Lo que se hizo",
       hitos: [
+        ["10 dic.", "Dash 3.0.1: arreglos para Windows (sin consola negra en los programas con ventanas, iconos y catálogos desde un acceso directo, más pila) y Print con console_write en orden, que contó Ferrán García."],
         ["8 dic.", "Dash 3.0.0: el mismo programa compila para Linux (x86-64 y ARM64), Windows y DashOS, con un paquete para instalar Dash en cada sistema; tareas con memoria propia y canales. La idea fue de SantiDarkG."],
         ["25 nov.", "Dash 2.21.0: aceptar, después de avisar al usuario, un certificado TLS que no se puede comprobar, como hacen los navegadores (tls_last_cert, tls_trust). dashgit lo usa con los servidores https."],
         ["24 nov.", "Dash 2.20.0: sistemas de archivos escritos en Dash (./dash --handler), MiniGL en bloque, lib/motor3d.dash, el motor 3D de Titan Force, iconificar aplicaciones MUI (lo pidió PerspexSphinx para Tachyon) y el rodeo del fallo del JIT de Emu68 que colgaba Tachyon en una PiStorm (lo contaron David Martínez y BordanBordan). Con la extensión de VS Code 0.6.0."],
@@ -323,8 +324,8 @@ export const CONTENIDO = {
     requisitos: {
       titulo: "Lo que necesitas",
       amiga: ["Para los programas", "AmigaOS 3.0 o posterior; con un 68000 basta. Para MUI y HTTPS, un 68020. También funcionan en MorphOS, con su emulación de 68k."],
-      instalarAmiga: ["Para compilar en el Amiga", "Un 68000 y AmigaOS 2.0 o posterior. Descarga dash-3.0.0-amiga.lha de las releases de GitHub, descomprímelo y haz doble clic en Instalar: deja el cajón Dash donde elijas y añade el Assign DASH: y el Path a S:User-Startup (si ya tienes Dash, lo pone al día en su sitio). Desde la 2.9.1, Forja trae las versiones nuevas desde su menú Proyecto. Luego, en un Shell: dash DASH:examples/hola.dash -o RAM:hola. Trae también Forja, el IDE de Dash, e Inferencia, la IA que programa en el Amiga (las dos usan MUI: Forja, la 3.8 o la 5; Inferencia, la 5)."],
-      pc: ["Para compilar en el PC", "Linux (x86-64 o ARM64) o Windows: descarga su paquete de las releases de GitHub (dash-3.0.0-linux-x64.tar.gz, dash-3.0.0-linux-arm64.tar.gz o dash-3.0.0-windows-x64.zip) y ejecuta instalar.sh o instalar.cmd; en Linux, con clang y lld del sistema. Compilas en el PC y pasas al Amiga un ejecutable listo para usar, o compilas en el propio Amiga. Para --gcc (y los programas con C dentro), además Lark y el compilador cruzado m68k-amigaos-gcc."],
+      instalarAmiga: ["Para compilar en el Amiga", "Un 68000 y AmigaOS 2.0 o posterior. Descarga dash-3.0.1-amiga.lha de las releases de GitHub, descomprímelo y haz doble clic en Instalar: deja el cajón Dash donde elijas y añade el Assign DASH: y el Path a S:User-Startup (si ya tienes Dash, lo pone al día en su sitio). Desde la 2.9.1, Forja trae las versiones nuevas desde su menú Proyecto. Luego, en un Shell: dash DASH:examples/hola.dash -o RAM:hola. Trae también Forja, el IDE de Dash, e Inferencia, la IA que programa en el Amiga (las dos usan MUI: Forja, la 3.8 o la 5; Inferencia, la 5)."],
+      pc: ["Para compilar en el PC", "Linux (x86-64 o ARM64) o Windows: descarga su paquete de las releases de GitHub (dash-3.0.1-linux-x64.tar.gz, dash-3.0.1-linux-arm64.tar.gz o dash-3.0.1-windows-x64.zip) y ejecuta instalar.sh o instalar.cmd; en Linux, con clang y lld del sistema. Compilas en el PC y pasas al Amiga un ejecutable listo para usar, o compilas en el propio Amiga. Para --gcc (y los programas con C dentro), además Lark y el compilador cruzado m68k-amigaos-gcc."],
       guia: "Guía para empezar",
     },
     pie: [
@@ -344,7 +345,7 @@ export const CONTENIDO = {
     bola: "The Boing ball, the 1984 Amiga demo, bouncing",
     novedades: {
       titulo: "What's new: Dash 3.0",
-      texto: "The latest version is 3.0.0, from 8 December 2026. Your Dash program no longer stays on the Amiga: the same code also compiles for Linux, on a PC or on an ARM board like the Raspberry Pi, for Windows and for DashOS. The idea came from SantiDarkG, who wanted to take his Amiga 3D to the PC. Since 2.0, with the same command, dash, a program compiles in two ways: to a native Amiga hunk executable, or to intermediate C that GCC compiles.",
+      texto: "The latest version is 3.0.1, from 10 December 2026. Your Dash program no longer stays on the Amiga: the same code also compiles for Linux, on a PC or on an ARM board like the Raspberry Pi, for Windows and for DashOS. The idea came from SantiDarkG, who wanted to take his Amiga 3D to the PC. Since 2.0, with the same command, dash, a program compiles in two ways: to a native Amiga hunk executable, or to intermediate C that GCC compiles.",
       lista: [
         {
           estado: "New in 3.0",
@@ -364,7 +365,7 @@ export const CONTENIDO = {
         {
           estado: "For the Amiga",
           titulo: "And it compiles on the Amiga itself",
-          texto: "The dash command runs on Linux, on Windows and on the Amiga, from a 68000 with OS 2.0. On the Amiga it installs with dash-3.0.0-amiga.lha and its own installer, which also brings Forja, Dash's IDE, with its sprite and map editors, and Inferencia, the AI that programs on the Amiga. A \"hello\" compiles in under a second on an emulated A1200, and in 2 to 3 seconds on an A500. The executable it produces is identical on the PC and on the Amiga.",
+          texto: "The dash command runs on Linux, on Windows and on the Amiga, from a 68000 with OS 2.0. On the Amiga it installs with dash-3.0.1-amiga.lha and its own installer, which also brings Forja, Dash's IDE, with its sprite and map editors, and Inferencia, the AI that programs on the Amiga. A \"hello\" compiles in under a second on an emulated A1200, and in 2 to 3 seconds on an A500. The executable it produces is identical on the PC and on the Amiga.",
         },
         {
           estado: "Measured",
@@ -496,6 +497,7 @@ export const CONTENIDO = {
       veces: "times faster",
       hitosTitulo: "What was done",
       hitos: [
+        ["10 Dec", "Dash 3.0.1: Windows fixes (no black console behind windowed programs, icons and catalogs from a shortcut, a bigger stack) and Print with console_write in order, reported by Ferrán García."],
         ["8 Dec", "Dash 3.0.0: the same program compiles for Linux (x86-64 and ARM64), Windows and DashOS, with a package to install Dash on each system; tasks with their own memory, and channels. The idea came from SantiDarkG."],
         ["25 Nov", "Dash 2.21.0: accepting, after warning the user, a TLS certificate that cannot be verified, as browsers do (tls_last_cert, tls_trust). dashgit uses it with https servers."],
         ["24 Nov", "Dash 2.20.0: file systems written in Dash (./dash --handler), batched MiniGL, lib/motor3d.dash, Titan Force's 3D engine, iconifying MUI applications (requested by PerspexSphinx for Tachyon) and the workaround for the Emu68 JIT bug that hung Tachyon on a PiStorm (reported by David Martínez and BordanBordan). With VS Code extension 0.6.0."],
@@ -581,8 +583,8 @@ export const CONTENIDO = {
     requisitos: {
       titulo: "What you need",
       amiga: ["For the programs", "AmigaOS 3.0 or later; a 68000 is enough. For MUI and HTTPS, a 68020. They also run on MorphOS, through its 68k emulation."],
-      instalarAmiga: ["To compile on the Amiga", "A 68000 and AmigaOS 2.0 or later. Download dash-3.0.0-amiga.lha from the GitHub releases, unpack it and double-click Instalar: it puts the Dash drawer wherever you choose and adds the DASH: assign and the Path to S:User-Startup (if you already have Dash, it updates it where it is). From 2.9.1 on, Forja brings new versions from its Project menu. Then, in a Shell: dash DASH:examples/hola.dash -o RAM:hola. It also brings Forja, Dash's IDE, and Inferencia, the AI that programs on the Amiga (both use MUI: Forja 3.8 or 5, Inferencia 5)."],
-      pc: ["To compile on the PC", "Linux (x86-64 or ARM64) or Windows: download its package from the GitHub releases (dash-3.0.0-linux-x64.tar.gz, dash-3.0.0-linux-arm64.tar.gz or dash-3.0.0-windows-x64.zip) and run instalar.sh or instalar.cmd; on Linux, with the system's clang and lld. You compile on the PC and copy a ready-to-run executable to the Amiga, or you compile on the Amiga itself. For --gcc (and programs with C inside), also Lark and the m68k-amigaos-gcc cross compiler."],
+      instalarAmiga: ["To compile on the Amiga", "A 68000 and AmigaOS 2.0 or later. Download dash-3.0.1-amiga.lha from the GitHub releases, unpack it and double-click Instalar: it puts the Dash drawer wherever you choose and adds the DASH: assign and the Path to S:User-Startup (if you already have Dash, it updates it where it is). From 2.9.1 on, Forja brings new versions from its Project menu. Then, in a Shell: dash DASH:examples/hola.dash -o RAM:hola. It also brings Forja, Dash's IDE, and Inferencia, the AI that programs on the Amiga (both use MUI: Forja 3.8 or 5, Inferencia 5)."],
+      pc: ["To compile on the PC", "Linux (x86-64 or ARM64) or Windows: download its package from the GitHub releases (dash-3.0.1-linux-x64.tar.gz, dash-3.0.1-linux-arm64.tar.gz or dash-3.0.1-windows-x64.zip) and run instalar.sh or instalar.cmd; on Linux, with the system's clang and lld. You compile on the PC and copy a ready-to-run executable to the Amiga, or you compile on the Amiga itself. For --gcc (and programs with C inside), also Lark and the m68k-amigaos-gcc cross compiler."],
       guia: "Getting started guide",
     },
     pie: [

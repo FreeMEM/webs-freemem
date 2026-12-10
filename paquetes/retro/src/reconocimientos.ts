@@ -191,6 +191,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "3.0.1", es: "Arreglo: lo escrito con Print y con console_write sale en orden, sin mezclarse.", en: "Fix: what Print and console_write write comes out in order, not mixed up." },
         { version: "2.18.2", es: "Arreglo: tooltype() lee primero el icono de proyecto con el que se abrió el programa.", en: "Fix: tooltype() reads the project icon the program was opened with first." },
         { version: "2.18.1", es: "Arreglo: con DOpus de escritorio, lo pintado con desktop_canvas se quedaba en pantalla.", en: "Fix: with DOpus as the desktop, what desktop_canvas drew stayed on screen." },
         { version: "2.11.0", es: "Ventanas de fondo (window_next_backdrop, screen_show_title), para que la barra de Trasfondo quede detrás de todo.", en: "Backdrop windows (window_next_backdrop, screen_show_title), so Trasfondo's bar stays behind everything." },
