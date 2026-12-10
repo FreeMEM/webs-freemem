@@ -191,6 +191,8 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "3.1.0", es: "Print x, newline = false: escribir sin salto de línea.", en: "Print x, newline = false: writing without a line break." },
+        { version: "3.1.0", es: "Print con su apartado en el manual, el índice de Dash.guide sin entradas raras y los documentos de Dash en DASH:Docs del Amiga.", en: "Print with its own section in the manual, the Dash.guide index without odd entries, and Dash's documents in DASH:Docs on the Amiga." },
         { version: "3.0.1", es: "Arreglo: lo escrito con Print y con console_write sale en orden, sin mezclarse.", en: "Fix: what Print and console_write write comes out in order, not mixed up." },
         { version: "2.18.2", es: "Arreglo: tooltype() lee primero el icono de proyecto con el que se abrió el programa.", en: "Fix: tooltype() reads the project icon the program was opened with first." },
         { version: "2.18.1", es: "Arreglo: con DOpus de escritorio, lo pintado con desktop_canvas se quedaba en pantalla.", en: "Fix: with DOpus as the desktop, what desktop_canvas drew stayed on screen." },
