@@ -5,8 +5,8 @@
  *    con la altura doblada para que los píxeles de la pantalla hires salgan con su forma.
  *  - sal-linux: `dash --linux --x64`, en un Xvfb sin gestor de ventanas, tras tres clics (XTest); la barra de la
  *    ventana la dibuja la web.
- *  - sal-pi: `dash --linux --arm64`, igual, con qemu-aarch64 (no en una Raspberry Pi de verdad); bajo qemu cada uno
- *    de los tres clics contó dos veces, por eso dice 6.
+ *  - sal-pi: `dash --linux --arm64`, igual, tras tres clics, con qemu-aarch64 y un sysroot de ARM64 que trae
+ *    las librerías de X11 (no en una Raspberry Pi de verdad).
  *  - sal-windows: `dash --windows`, en Wine, tras tres clics.
  */
 export const SALUDA = `Window Saludo
