@@ -12,12 +12,23 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
-/* Tachyon: los colores de su logo, el azul del planeta sobre el espacio. Topaz para los títulos (la familia de
-   las tres webs); Atkinson Hyperlegible para leer. */
+/* Tachyon: el azul y el naranja del Workbench, el gris de sus ventanas y las barras de color del copper, que es lo
+   único que se mueve solo. Topaz para los títulos (la letra del Amiga); Atkinson Hyperlegible para leer. Lo técnico,
+   al final y en el azul de noche de antes. */
 :root {
+  --wb-azul: #0055aa;
+  --wb-azul-hondo: #00387a;
+  --naranja: #ff8800;
+  --blanco: #ffffff;
+  --negro: #000000;
+  --gris: #aaaaaa;
+  --tinta: #10213d;
+  --papel: #eef2f8;
+  /* la noche de "Para curiosos" (y lo que usa la tabla comparativa) */
   --espacio: #0b1736;
   --espacio-hondo: #070f24;
   --azul: #2e5bff;
@@ -25,197 +36,641 @@ img {
   --luz: #e8ecf8;
   --luz-suave: #aab5d6;
   --medida: 38rem;
-  color-scheme: dark;
 }
 
 html {
   background: var(--espacio-hondo);
-  color: var(--luz);
+  color: var(--tinta);
   font-family: var(--fuente-texto), system-ui, sans-serif;
   font-size: 112.5%;
   line-height: 1.55;
   scroll-behavior: smooth;
 }
 
-body {
-  min-height: 100vh;
-  background: linear-gradient(var(--espacio) 0, var(--espacio-hondo) 90rem);
-}
-
 a {
-  color: var(--azul-claro);
+  color: var(--wb-azul);
   text-underline-offset: 3px;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--azul-claro);
+  outline: 3px solid var(--naranja);
   outline-offset: 3px;
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--fuente-topaz), monospace;
   font-weight: 400;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 h2 {
-  font-size: 2rem;
-  margin: 0 0 1rem;
-}
-
-main p,
-main li,
-main dd {
-  max-width: var(--medida);
-}
-
-/* ---------- Portada: el salto entre estrellas y la llegada al Workbench ---------- */
-
-.portada {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 4rem 1.25rem 0;
-}
-
-.estrellas {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-}
-
-.portada-texto {
-  max-width: 44rem;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.portada h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
   margin: 0 0 1.5rem;
 }
 
-.portada h1 img {
-  width: min(32rem, 90%);
-  height: auto;
-  margin: 0 auto;
-}
-
-.lema {
-  margin: 0 0 1rem;
-  font-family: var(--fuente-topaz), monospace;
-  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
-  line-height: 1.25;
-}
-
-.portada-texto p {
-  margin-inline: auto;
-}
-
-.portada-entrada {
-  color: var(--luz-suave);
-}
-
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.75rem 0 0.75rem;
-}
-
-.portada .acciones {
-  justify-content: center;
-}
-
-.boton {
-  display: inline-block;
-  padding: 0.7rem 1.2rem;
-  font-family: var(--fuente-topaz), monospace;
-  font-size: 1rem;
-  text-decoration: none;
-  color: var(--luz);
-  background: var(--azul);
-  border: 1px solid #5b80ff;
-  border-radius: 6px;
-  box-shadow: 0 0 24px rgba(46, 91, 255, 0.45);
-}
-
-.boton:hover {
-  background: #4a71ff;
-}
-
-.boton-suave {
-  background: transparent;
-  border-color: var(--luz-suave);
-  box-shadow: none;
-}
-
-.boton-suave:hover {
-  background: rgba(232, 236, 248, 0.08);
-}
-
-.peso,
-.aviso-alfa {
-  margin: 0.25rem auto;
-  font-size: 0.85rem;
-  color: var(--luz-suave);
-}
-
-.portada-captura {
-  max-width: 68rem;
-  margin: 3.5rem auto 0;
-  /* llega desde el fondo, un poco inclinada, y se asienta */
-  animation: llegada 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
-}
-
-.portada-captura img {
-  width: 100%;
-  height: auto;
-  border-radius: 8px 8px 0 0;
-  box-shadow: 0 0 0 1px rgba(127, 157, 255, 0.35), 0 -10px 80px rgba(46, 91, 255, 0.35);
-}
-
-@keyframes llegada {
-  from {
-    opacity: 0;
-    transform: perspective(1200px) translateY(6rem) rotateX(18deg) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ---------- Secciones ---------- */
-
-.seccion {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 4.5rem 1.25rem;
+h3 {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
 }
 
 .medida {
   max-width: var(--medida);
 }
 
+/* La cabecera de la familia y el pie, sobre el azul */
+.familia {
+  background: var(--wb-azul);
+  border-bottom: 2px solid var(--negro);
+}
+
+/* ---------- Portada: el Workbench azul, el copper detrás del titular y la misma web en tres máquinas ---------- */
+
+.portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3.5rem max(1.5rem, calc((100vw - 82rem) / 2)) 5rem;
+  background: var(--wb-azul);
+  color: var(--blanco);
+}
+
+.copper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Cada barra, un degradado de un tono: oscuro, claro en el centro y oscuro, como las del copper. Suben y bajan con
+   un retraso cada una, en una ola. */
+.barra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  height: 1.6rem;
+  background: linear-gradient(
+    hsl(var(--tono) 90% 14%),
+    hsl(var(--tono) 95% 48%) 30%,
+    hsl(var(--tono) 100% 86%) 50%,
+    hsl(var(--tono) 95% 48%) 70%,
+    hsl(var(--tono) 90% 14%)
+  );
+  transform: translateY(calc(var(--i) * 1.9rem - 6rem));
+  animation: ola 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.55s);
+  opacity: 0.92;
+}
+
+@keyframes ola {
+  from {
+    transform: translateY(calc(var(--i) * 1.1rem - 9rem));
+  }
+  to {
+    transform: translateY(calc(var(--i) * 1.1rem + 6rem));
+  }
+}
+
+.portada-texto {
+  position: relative;
+}
+
+.portada-logo {
+  width: min(15rem, 60%);
+  margin: 0 0 2rem;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45));
+}
+
+.portada h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.6rem, 4.6vw, 4.3rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  /* (sobre las barras: un contorno negro, como el texto de las demos) */
+  text-shadow:
+    3px 3px 0 var(--negro),
+    -1px -1px 0 var(--negro),
+    1px -1px 0 var(--negro),
+    -1px 1px 0 var(--negro);
+}
+
+.portada-entrada {
+  max-width: 30rem;
+  font-size: 1.15rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--wb-azul);
+  border: 2px solid var(--negro);
+  box-shadow: 4px 4px 0 var(--negro);
+}
+
+.portada a {
+  color: var(--blanco);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--fuente-topaz), monospace;
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: var(--negro);
+  background: var(--naranja);
+  border: 2px solid var(--negro);
+  box-shadow: 4px 4px 0 var(--negro);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.portada .boton {
+  color: var(--negro);
+}
+
+.boton:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--negro);
+}
+
+.boton:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--negro);
+}
+
+.boton-suave {
+  background: var(--blanco);
+}
+
+.boton-peso {
+  font-family: var(--fuente-texto), sans-serif;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.peso,
+.aviso-alfa {
+  max-width: 30rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.peso {
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 56, 122, 0.85);
+}
+
+.aviso-alfa {
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* La misma web en tres máquinas */
+.escenario {
+  margin: 0;
+  position: relative;
+}
+
+.escenario-pestanas {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+}
+
+.escenario-pestana {
+  font: inherit;
+  font-family: var(--fuente-topaz), monospace;
+  font-size: 1rem;
+  padding: 0.45rem 1rem;
+  color: var(--blanco);
+  background: var(--wb-azul-hondo);
+  border: 2px solid var(--negro);
+  cursor: pointer;
+}
+
+.escenario-pestana[aria-selected="true"] {
+  color: var(--negro);
+  background: var(--blanco);
+  box-shadow: 3px 3px 0 var(--negro);
+}
+
+.marco {
+  border: 2px solid var(--negro);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55);
+  background: var(--negro);
+  animation: aparece 0.35s ease-out;
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem) scale(0.985);
+  }
+}
+
+.marco-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.9rem;
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+}
+
+.marco img {
+  width: 100%;
+}
+
+/* Linux: una barra oscura y redondeada, con tres botones redondos a la derecha */
+.marco-linux {
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.marco-linux .marco-barra {
+  background: #2b2d31;
+  color: #e6e6e6;
+  justify-content: center;
+  position: relative;
+}
+
+.marco-linux .marco-botones {
+  position: absolute;
+  right: 0.6rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.marco-linux .marco-botones span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #5c5f66;
+}
+
+.marco-linux .marco-botones span:last-child {
+  background: #e95420;
+}
+
+/* Windows: barra clara, título a la izquierda y los tres botones cuadrados a la derecha */
+.marco-windows {
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+.marco-windows .marco-barra {
+  background: #f3f3f3;
+  color: #1b1b1b;
+  padding-left: 0.8rem;
+}
+
+.marco-windows .marco-botones {
+  margin-left: auto;
+  display: flex;
+}
+
+.marco-windows .marco-botones span {
+  width: 2.4rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.escenario figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* ---------- Qué puedes hacer: escenas grandes, una a cada lado ---------- */
+
+.usos {
+  padding: 6rem max(1.5rem, calc((100vw - 76rem) / 2));
+  background: var(--blanco);
+}
+
+.usos > h2 {
+  margin-bottom: 3.5rem;
+}
+
+.uso {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 3rem;
+  align-items: center;
+  margin: 0 0 5rem;
+}
+
+.uso:nth-of-type(even) .uso-texto {
+  order: 2;
+}
+
+.uso h3 {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  color: var(--wb-azul);
+}
+
+.uso p {
+  font-size: 1.15rem;
+  max-width: 28rem;
+}
+
+.uso img {
+  border: 2px solid var(--negro);
+  box-shadow: 10px 10px 0 var(--wb-azul);
+}
+
+/* Dos webs, una sobre otra: la de detrás asoma arriba a la derecha */
+.uso-pareja {
+  position: relative;
+}
+
+.uso-pareja img:first-child {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80%;
+  box-shadow: 10px 10px 0 var(--naranja);
+}
+
+.uso-pareja img:last-child {
+  position: relative;
+  margin-top: 14%;
+  width: 80%;
+}
+
+.ademas {
+  border-top: 2px solid var(--negro);
+  padding-top: 2rem;
+}
+
+.ademas ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ademas li {
+  font-size: 1.1rem;
+  padding-left: 1.4rem;
+  position: relative;
+}
+
+.ademas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--naranja);
+  border: 2px solid var(--negro);
+}
+
+/* ---------- Los vídeos cortos ---------- */
+
+.cortos {
+  padding: 5rem max(1.5rem, calc((100vw - 76rem) / 2));
+  background: var(--negro);
+  color: var(--blanco);
+  text-align: center;
+}
+
+.cortos p {
+  margin: 0 auto 2.5rem;
+}
+
+.cortos-fila {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.corto {
+  width: min(20rem, 80vw);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 2px solid var(--gris);
+  border-radius: 1.4rem;
+  background: #111;
+}
+
+/* ---------- Un navegador, tres sistemas: Dash 3.0 abre en tres ---------- */
+
+.tres {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 6rem max(1.5rem, calc((100vw - 76rem) / 2));
+  background: var(--naranja);
+  color: var(--negro);
+}
+
+.tres p {
+  font-size: 1.2rem;
+  max-width: 30rem;
+}
+
+.tres a {
+  color: var(--negro);
+  font-family: var(--fuente-topaz), monospace;
+  font-size: 1.1rem;
+}
+
+.tres-dibujo {
+  position: relative;
+  height: 18rem;
+  font-family: var(--fuente-topaz), monospace;
+}
+
+.tres-origen,
+.tres-destino {
+  position: absolute;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--negro);
+  box-shadow: 4px 4px 0 var(--negro);
+  background: var(--blanco);
+  white-space: nowrap;
+}
+
+.tres-origen {
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 1.6rem;
+  background: var(--negro);
+  color: var(--naranja);
+}
+
+.tres-destino {
+  right: 0;
+  font-size: 1.2rem;
+}
+
+.d-amiga {
+  top: 0;
+  background: var(--wb-azul);
+  color: var(--blanco);
+}
+
+.d-linux {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.d-windows {
+  bottom: 0;
+}
+
+.tres-linea {
+  position: absolute;
+  left: 9.5rem;
+  right: 7.5rem;
+  top: 50%;
+  height: 3px;
+  background: var(--negro);
+  transform-origin: left center;
+}
+
+.l-amiga {
+  transform: rotate(-24deg);
+}
+
+.l-windows {
+  transform: rotate(24deg);
+}
+
+/* ---------- Descarga ---------- */
+
+.descarga {
+  padding: 6rem max(1.5rem, calc((100vw - 76rem) / 2));
+  background: var(--papel);
+}
+
+.descarga-sistemas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.sistema {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.75rem;
+  background: var(--blanco);
+  border: 2px solid var(--negro);
+}
+
+.sistema-amiga {
+  background: var(--wb-azul);
+  color: var(--blanco);
+  box-shadow: 8px 8px 0 var(--negro);
+}
+
+.sistema h3 {
+  margin: 0 0 0.5rem;
+}
+
+.sistema ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.1rem;
+}
+
+.sistema p {
+  margin: 0 0 0.5rem;
+}
+
+.sistema .boton {
+  margin-top: auto;
+}
+
+.sistema .boton + .boton {
+  margin-top: 0.4rem;
+}
+
+.descarga-enlaces {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem 0 0;
+}
+
+/* ---------- Novedades (las ventanas del Workbench de la familia) ---------- */
+
+.seccion {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+/* (la sección es estrecha; el blanco llega de lado a lado con una sombra recortada) */
+.seccion-novedades {
+  padding-top: 6rem;
+  background: var(--blanco);
+  box-shadow: 0 0 0 100vmax var(--blanco);
+  clip-path: inset(0 -100vmax);
+}
+
+.seccion-gracias {
+  color: var(--luz);
+}
+
+.seccion-gracias a {
+  color: var(--azul-claro);
+}
+
+/* ---------- Para curiosos: la noche de antes ---------- */
+
+.curiosos {
+  background: linear-gradient(var(--espacio), var(--espacio-hondo));
+  color: var(--luz);
+}
+
+.curiosos a {
+  color: var(--azul-claro);
+}
+
+.curiosos .seccion {
+  padding-block: 3.5rem;
+}
+
+.curiosos .seccion:first-child {
+  padding-top: 6rem;
+}
+
 .motor {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem 2.5rem;
-  margin: 2.5rem 0 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 2.5rem 0 3.5rem;
 }
 
 .motor div {
-  padding-top: 0.9rem;
-  border-top: 2px solid var(--azul);
+  border-top: 2px solid var(--azul-claro);
+  padding-top: 0.8rem;
 }
 
 .motor dt {
   font-family: var(--fuente-topaz), monospace;
-  font-size: 1.2rem;
   margin-bottom: 0.4rem;
 }
 
@@ -224,57 +679,46 @@ main dd {
   color: var(--luz-suave);
 }
 
-.acid {
-  margin-top: 2.5rem;
+.wpt {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  max-width: 44rem;
+}
+
+.wpt li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.6rem;
+}
+
+.wpt-nombre {
   font-family: var(--fuente-topaz), monospace;
-  color: var(--azul-claro);
 }
 
-.pareja {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 2rem;
+.wpt-barra {
+  height: 1.1rem;
+  background: linear-gradient(90deg, var(--luz-suave) calc(var(--cifra) * 1%), rgba(255, 255, 255, 0.08) 0);
 }
 
-.pareja figure {
-  margin: 0;
+.wpt-tachyon .wpt-barra {
+  background: linear-gradient(90deg, var(--naranja) calc(var(--cifra) * 1%), rgba(255, 255, 255, 0.08) 0);
 }
 
-.pareja img {
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(127, 157, 255, 0.3);
-}
-
-.pareja figcaption {
-  margin-top: 0.6rem;
-  font-size: 0.9rem;
-  color: var(--luz-suave);
-}
-
-.seccion-doble {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-.lista {
-  padding-left: 1.2rem;
+.wpt-cifra {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .lista li {
-  margin: 0.5rem 0;
+  margin-bottom: 0.4rem;
 }
 
 .lista li::marker {
-  color: var(--azul-claro);
+  color: var(--naranja);
 }
-
-/* ---------- Tres navegadores: la tabla, con un color por navegador ---------- */
-
 .seccion-comparativa {
   --c-tachyon: var(--azul-claro);
   --c-amelinium: #6fd3a8;
@@ -418,32 +862,50 @@ main dd {
   }
 }
 
-.seccion-dash a {
-  font-family: var(--fuente-topaz), monospace;
-}
 
-.familia {
-  border-bottom: 1px solid rgba(127, 157, 255, 0.15);
-}
+
+/* ---------- Gracias y pie ---------- */
 
 .pie {
   color: var(--luz-suave);
-  border-top: 1px solid rgba(127, 157, 255, 0.15);
 }
 
+/* ---------- Pantallas estrechas ---------- */
+
 @media (max-width: 62rem) {
-  .motor {
-    grid-template-columns: 1fr 1fr;
+  .portada,
+  .uso,
+  .tres {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .seccion-doble {
-    grid-template-columns: 1fr;
+  .uso:nth-of-type(even) .uso-texto {
+    order: 0;
+  }
+  .descarga-sistemas,
+  .motor,
+  .ademas ul {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .sistema-amiga {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 40rem) {
+  .portada {
+    padding-top: 3rem;
+  }
+  .descarga-sistemas,
   .motor,
-  .pareja {
-    grid-template-columns: 1fr;
+  .ademas ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tres-dibujo {
+    height: 14rem;
+  }
+  .tres-linea {
+    left: 7.5rem;
+    right: 6rem;
   }
 }
 
@@ -451,7 +913,8 @@ main dd {
   html {
     scroll-behavior: auto;
   }
-  .portada-captura {
+  .barra,
+  .marco {
     animation: none;
   }
 }
