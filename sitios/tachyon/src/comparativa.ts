@@ -70,7 +70,7 @@ export const COMPARATIVA = {
       ["Fuentes de las webs", "TTF, OTF, WOFF y WOFF2.", "TTF y WOFF. WOFF2 y OTF con un complemento.", "Su readme no lo dice."],
       [
         "Vídeo y sonido",
-        "Vídeo y YouTube, con sus controles, saltos y pantalla completa. En el Amiga, a 360p; en un PC, a 720p.",
+        "Vídeo con sus controles, saltos y pantalla completa: a 360p en el Amiga y a 720p en un PC. YouTube abre, pero en el Amiga va muy lento.",
         "MP4 desde un 68040. YouTube a 144p y 240p en las versiones _JS. Desde la 1.9.9, vídeos de hasta 1080p si la CPU llega.",
         "YouTube sin JavaScript, según su web. Radio por internet con un complemento.",
       ],
@@ -141,7 +141,7 @@ export const COMPARATIVA = {
       ["Web fonts", "TTF, OTF, WOFF and WOFF2.", "TTF and WOFF. WOFF2 and OTF with an add-on.", "Its readme doesn't say."],
       [
         "Video and sound",
-        "Video and YouTube, with controls, seeking and full screen. On the Amiga at 360p; on a PC at 720p.",
+        "Video with controls, seeking and full screen: 360p on the Amiga, 720p on a PC. YouTube opens, but on the Amiga it's very slow.",
         "MP4 from a 68040. YouTube at 144p and 240p in the _JS builds. Since 1.9.9, videos up to 1080p if the CPU keeps up.",
         "YouTube without JavaScript, says its website. Internet radio with an add-on.",
       ],
