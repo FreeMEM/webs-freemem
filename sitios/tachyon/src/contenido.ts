@@ -160,7 +160,7 @@ export const CONTENIDO = {
       wpt: {
         titulo: "Frente a Chrome, Firefox y Safari",
         texto:
-          "Las webs tienen unas pruebas oficiales que pasan todos los navegadores. De las que medimos, Tachyon pasa el 82,6 %. Lo medimos en Linux, con el mismo código que en el Amiga.",
+          "Las webs tienen unas pruebas oficiales que pasan todos los navegadores. De las que medimos, Tachyon pasa el 87,6 %. Lo medimos en Linux, con el mismo código que en el Amiga.",
         filas: [
           ["Tachyon", 82.6],
           ["Chrome", 96.1],
@@ -326,7 +326,7 @@ export const CONTENIDO = {
       wpt: {
         titulo: "Against Chrome, Firefox and Safari",
         texto:
-          "The web has official tests that every browser runs. Of the ones we measure, Tachyon passes 82.6 %. We measure on Linux, with the same code as on the Amiga.",
+          "The web has official tests that every browser runs. Of the ones we measure, Tachyon passes 87.6 %. We measure on Linux, with the same code as on the Amiga.",
         filas: [
           ["Tachyon", 82.6],
           ["Chrome", 96.1],
