@@ -112,6 +112,18 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
   ],
   forja: [
     {
+      persona: "Jose",
+      aportes: [
+        { version: "0.9", es: "El diseñador visual de ventanas: se dibuja la ventana y doble clic en un objeto lleva a su código.", en: "The visual window designer: draw the window, and a double click on an object goes to its code." },
+      ],
+    },
+    {
+      persona: "SantiDarkG",
+      aportes: [
+        { version: "0.9", es: "Los modelos 3D del Taller 3D, el editor 3D de Titan Force.", en: "The 3D models of the 3D Workshop, the Titan Force 3D editor." },
+      ],
+    },
+    {
       persona: "David Martínez",
       aportes: [
         { version: "0.6.2", es: "Las variables del depurador en árbol: listas y structs que se despliegan, con desplazamiento a lo ancho.", en: "The debugger's variables as a tree: lists and structs that unfold, with sideways scrolling." },
@@ -140,6 +152,12 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     },
   ],
   dash: [
+    {
+      persona: "Aurora Rogers",
+      aportes: [
+        { version: "3.2.0", es: "Arreglo: usar como tipo un struct o un enum privado de otro módulo da error, también sin choque de nombres.", en: "Fix: using a private struct or enum of another module as a type is an error, also without a name clash." },
+      ],
+    },
     {
       persona: "SantiDarkG",
       aportes: [
