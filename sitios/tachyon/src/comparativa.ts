@@ -39,7 +39,7 @@ export const COMPARATIVA = {
       ["Interfaz", "En el Amiga, MUI 3.8 o 5.", "Propia, con sus menús y sus pestañas.", "Propia, al estilo de Firefox, y acepta sus temas."],
       [
         "HTML y CSS",
-        "HTML5 con Hubbub, el analizador de NetSurf. Flexbox, Grid, :has(), @layer, transformaciones y animaciones. Pasa el 82,6 % de las pruebas oficiales que medimos.",
+        "HTML5 con Hubbub, el analizador de NetSurf. Flexbox, Grid, :has(), @layer, transformaciones y animaciones. Pasa el 87,6 % de las pruebas oficiales que medimos.",
         "Motor propio, el mismo que usa su cliente de correo. En sus últimas versiones, Grid, filtros, máscaras y shape-outside.",
         "Flexbox, Grid básico, variables CSS, @media, float y tablas.",
       ],
@@ -110,7 +110,7 @@ export const COMPARATIVA = {
       ["Interface", "On the Amiga, MUI 3.8 or 5.", "Its own, with menus and tabs.", "Its own, Firefox style, and it takes Firefox themes."],
       [
         "HTML and CSS",
-        "HTML5 with Hubbub, NetSurf's parser. Flexbox, Grid, :has(), @layer, transforms and animations. It passes 82.6 % of the official tests we measure.",
+        "HTML5 with Hubbub, NetSurf's parser. Flexbox, Grid, :has(), @layer, transforms and animations. It passes 87.6 % of the official tests we measure.",
         "Its own engine, shared with its email client. Recent versions add Grid, filters, masks and shape-outside.",
         "Flexbox, basic Grid, CSS variables, @media, float and tables.",
       ],

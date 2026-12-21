@@ -162,7 +162,7 @@ export const CONTENIDO = {
         texto:
           "Las webs tienen unas pruebas oficiales que pasan todos los navegadores. De las que medimos, Tachyon pasa el 87,6 %. Lo medimos en Linux, con el mismo código que en el Amiga.",
         filas: [
-          ["Tachyon", 82.6],
+          ["Tachyon", 87.6],
           ["Chrome", 96.1],
           ["Firefox", 96.8],
           ["Safari", 93.8],
@@ -328,7 +328,7 @@ export const CONTENIDO = {
         texto:
           "The web has official tests that every browser runs. Of the ones we measure, Tachyon passes 87.6 %. We measure on Linux, with the same code as on the Amiga.",
         filas: [
-          ["Tachyon", 82.6],
+          ["Tachyon", 87.6],
           ["Chrome", 96.1],
           ["Firefox", 96.8],
           ["Safari", 93.8],
