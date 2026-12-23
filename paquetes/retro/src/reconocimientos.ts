@@ -267,6 +267,12 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
   ],
   tachyon: [
     {
+      persona: "Miguel (C= Amiga Factory)",
+      aportes: [
+        { version: "0.13.12-alfa", es: "Contó que Google bloqueaba sus búsquedas y no salía la casilla para seguir. Arreglado: la casilla y las fotos de la prueba se ven y se pueden pulsar, y Tachyon explica el bloqueo y ofrece otros buscadores.", en: "Reported that Google blocked searches and the checkbox to go on did not show up. Fixed: the checkbox and the test's pictures show and can be clicked, and Tachyon explains the block and offers other search engines." },
+      ],
+    },
+    {
       persona: "PerspexSphinx",
       aportes: [
         { version: "0.12.0-alfa", es: "Iconificar Tachyon (Amiga-I) y cambiar el tamaño del texto (Amiga +, - y 0).", en: "Iconify Tachyon (Amiga-I) and change the text size (Amiga +, - and 0)." },
