@@ -103,7 +103,7 @@ export const CONTENIDO = {
       amiga: {
         titulo: "Para tu Amiga",
         lista: [
-          "AmigaOS 3.2. También vale 3.5, 3.9 y 4.",
+          "AmigaOS 3.2. También valen 3.5 y 3.9.",
           "Un 68020 con FPU o algo mejor. Con tarjeta gráfica se disfruta mucho más.",
           "Memoria Fast. Las webs de hoy piden decenas de megas.",
           "MUI, una pila TCP/IP y AmiSSL 5.1.",
@@ -269,7 +269,7 @@ export const CONTENIDO = {
       amiga: {
         titulo: "For your Amiga",
         lista: [
-          "AmigaOS 3.2. 3.5, 3.9 and 4 work too.",
+          "AmigaOS 3.2. 3.5 and 3.9 work too.",
           "A 68020 with an FPU or better. It's much nicer with a graphics card.",
           "Fast RAM. Today's sites need tens of megabytes.",
           "MUI, a TCP/IP stack and AmiSSL 5.1.",

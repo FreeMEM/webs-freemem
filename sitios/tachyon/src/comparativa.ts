@@ -32,7 +32,7 @@ export const COMPARATIVA = {
       ["Versión", "0.13.8 alfa", "1.9.9", "0.9.532 beta"],
       [
         "Máquinas",
-        "68020 con FPU o mejor y AmigaOS 3.x. También AmigaOS 4, con su emulación de 68k. Y Linux (PC y Raspberry Pi) y Windows.",
+        "68020 con FPU o mejor y AmigaOS 3.x. También Linux (PC y Raspberry Pi) y Windows.",
         "Desde un 68000, con una versión mínima para AmigaOS 1.3. Versiones para AmigaOS 4, MorphOS, WarpOS, PowerUP y AROS (también en Raspberry Pi).",
         "68020 o mejor (hay una versión para 68000), AmigaOS 3.1 o posterior y 8 MB de Fast. AmigaOS 4 y AROS, anunciados.",
       ],
@@ -103,7 +103,7 @@ export const COMPARATIVA = {
       ["Version", "0.13.8 alpha", "1.9.9", "0.9.532 beta"],
       [
         "Machines",
-        "68020 with FPU or better and AmigaOS 3.x. Also AmigaOS 4, through its 68k emulation. And Linux (PC and Raspberry Pi) and Windows.",
+        "68020 with FPU or better and AmigaOS 3.x. Also Linux (PC and Raspberry Pi) and Windows.",
         "From a 68000, with a minimal build for AmigaOS 1.3. Builds for AmigaOS 4, MorphOS, WarpOS, PowerUP and AROS (Raspberry Pi too).",
         "68020 or better (there's a 68000 build), AmigaOS 3.1 or later and 8 MB of Fast RAM. AmigaOS 4 and AROS announced.",
       ],
