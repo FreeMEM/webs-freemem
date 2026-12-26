@@ -1,23 +1,23 @@
 {
- "version": "0.14.0-beta",
- "etiqueta": "v0.14.0-beta",
+ "version": "0.14.1-beta",
+ "etiqueta": "v0.14.1-beta",
  "fecha": "2026-12-26",
- "notas": "https://github.com/FreeMEM/tachyon/releases/tag/v0.14.0-beta",
- "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.0-beta/tachyon.lha",
+ "notas": "https://github.com/FreeMEM/tachyon/releases/tag/v0.14.1-beta",
+ "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.1-beta/tachyon.lha",
  "fichero": "tachyon.lha",
- "bytes": 2971100,
+ "bytes": 3003547,
  "otros": {
   "Tachyon-linux-arm64.tar.gz": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.0-beta/Tachyon-linux-arm64.tar.gz",
-   "bytes": 10493856
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.1-beta/Tachyon-linux-arm64.tar.gz",
+   "bytes": 10548328
   },
   "Tachyon-linux-x64.tar.gz": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.0-beta/Tachyon-linux-x64.tar.gz",
-   "bytes": 10456156
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.1-beta/Tachyon-linux-x64.tar.gz",
+   "bytes": 10517082
   },
   "Tachyon-windows-x64.zip": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.0-beta/Tachyon-windows-x64.zip",
-   "bytes": 11168350
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.1-beta/Tachyon-windows-x64.zip",
+   "bytes": 11213050
   }
  }
 }
