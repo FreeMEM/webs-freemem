@@ -32,6 +32,9 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "2.11.9", es: "Arreglo: el monitor se pintaba en el panel de capas de fxPaint.", en: "Fix: the monitor was drawn on fxPaint's layers panel." },
+        { version: "2.11.9", es: "Arreglo: tras cambiar de espacio, las ventanas quedaban desordenadas y los menús salían detrás.", en: "Fix: after switching desktop, windows were out of order and menus came up behind them." },
+        { version: "2.11.9", es: "Arreglo: Alt+Tab por escritorio remoto solo cambiaba entre dos ventanas.", en: "Fix: over remote desktop, Alt+Tab only switched between two windows." },
         { version: "2.11.5", es: "Arreglo: en un PiStorm con Emu68, TrasfondoPrefs se colgaba al 100 % de CPU o tardaba mucho en abrir la página Ventanas.", en: "Fix: on a PiStorm with Emu68, TrasfondoPrefs hung at 100 % CPU or took a long time to open the Windows page." },
         { version: "2.11.4", es: "Arreglo: tras actualizar, TrasfondoPrefs seguía diciendo \"vuelve a arrancar\" con Trasfondo ya en marcha.", en: "Fix: after updating, TrasfondoPrefs kept saying \"starting again\" with Trasfondo already running." },
         { version: "2.11.3", es: "Arreglo: al cerrar o iconificar una ventana con DOpus de escritorio, los espacios se liaban y saltaban solos de uno a otro.", en: "Fix: closing or iconifying a window with DOpus as the desktop mixed up the spaces, which jumped from one to another by themselves." },
@@ -73,6 +76,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Oskis R.P",
       aportes: [
+        { version: "2.11.9", es: "Trasfondo se quita y vuelve solo cuando VisualPrefs o Plumage cierran el Workbench para aplicar sus cambios.", en: "Trasfondo quits and comes back by itself when VisualPrefs or Plumage close the Workbench to apply their changes." },
         { version: "2.11.5", es: "Arreglo: en un PiStorm con Emu68, TrasfondoPrefs se colgaba al 100 % de CPU o tardaba mucho en abrir la página Ventanas.", en: "Fix: on a PiStorm with Emu68, TrasfondoPrefs hung at 100 % CPU or took a long time to open the Windows page." },
         { version: "2.8", es: "Avisó de que el fondo perdía memoria poco a poco.", en: "Reported that the backdrop slowly lost memory." },
       ],
