@@ -223,7 +223,7 @@ h3 {
 }
 
 .peso,
-.aviso-alfa {
+.aviso-beta {
   max-width: 30rem;
   margin: 0 0 0.4rem;
   font-size: 0.9rem;
@@ -234,7 +234,7 @@ h3 {
   background: rgba(0, 56, 122, 0.85);
 }
 
-.aviso-alfa {
+.aviso-beta {
   padding: 0.25rem 0.5rem;
   background: rgba(0, 0, 0, 0.55);
 }

@@ -273,6 +273,12 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
   ],
   tachyon: [
     {
+      persona: "DeltaSoft-Amiga",
+      aportes: [
+        { version: "0.14.0-beta", es: "Mandó hecho el arreglo de las descargas que el servidor corta a medias: ya no salen estropeadas.", en: "Sent a ready-made fix for downloads that the server cuts off: they no longer come out damaged." },
+      ],
+    },
+    {
       persona: "Miguel (C= Amiga Factory)",
       aportes: [
         { version: "0.13.12-alfa", es: "Contó que Google bloqueaba sus búsquedas y no salía la casilla para seguir. Arreglado: la casilla y las fotos de la prueba se ven y se pueden pulsar, y Tachyon explica el bloqueo y ofrece otros buscadores.", en: "Reported that Google blocked searches and the checkbox to go on did not show up. Fixed: the checkbox and the test's pictures show and can be clicked, and Tachyon explains the block and offers other search engines." },

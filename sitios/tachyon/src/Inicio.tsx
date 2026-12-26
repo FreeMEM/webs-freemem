@@ -62,7 +62,7 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
               ))}
               .
             </p>
-            <p className="aviso-alfa">{t.portada.alfa}</p>
+            <p className="aviso-beta">{t.portada.beta}</p>
           </div>
           <Escenario pantallas={pantallas} etiqueta={t.portada.maquinas} />
         </section>

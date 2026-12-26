@@ -29,7 +29,7 @@ export const CONTENIDO = {
   es: {
     titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3.x), Linux y Windows",
     descripcion:
-      "Navegador web para el Amiga clásico, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En alfa.",
+      "Navegador web para el Amiga clásico, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En beta.",
     portada: {
       titulo: "La web de hoy, en tu Amiga.",
       texto:
@@ -37,7 +37,7 @@ export const CONTENIDO = {
       descargar: "Descargar para Amiga",
       otras: "También para",
       peso: `Versión ${VERSION}, ${tamano(version.bytes, "es")}`,
-      alfa: "Todavía es una alfa. Algunas páginas se ven mal o tardan.",
+      beta: "Está en beta. Todavía hay páginas que tardan o salen mal.",
       maquinas: "Tachyon en tres sistemas",
       pantallas: {
         amiga: { nombre: "Amiga", pie: "amigaworld.net en un Amiga con CoffinOS" },
@@ -197,7 +197,7 @@ export const CONTENIDO = {
   en: {
     titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3.x), Linux and Windows",
     descripcion:
-      "A web browser for the classic Amiga, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In alpha.",
+      "A web browser for the classic Amiga, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In beta.",
     portada: {
       titulo: "Today's web, on your Amiga.",
       texto:
@@ -205,7 +205,7 @@ export const CONTENIDO = {
       descargar: "Download for Amiga",
       otras: "Also for",
       peso: `Version ${VERSION}, ${tamano(version.bytes, "en")}`,
-      alfa: "It's still an alpha. Some pages look wrong or are slow.",
+      beta: "It's in beta. Some pages are still slow or look wrong.",
       maquinas: "Tachyon on three systems",
       pantallas: {
         amiga: { nombre: "Amiga", pie: "amigaworld.net on an Amiga with CoffinOS" },
