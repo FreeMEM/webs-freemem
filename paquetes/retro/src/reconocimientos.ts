@@ -12,6 +12,12 @@ export type ProgramaReconocido = "dash" | "forja" | "trasfondo" | "tachyon" | "i
 export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Reconocido[]>> = {
   trasfondo: [
     {
+      persona: "Marcus (marjue12255)",
+      aportes: [
+        { version: "2.11.8", es: "Arreglo: con la barra en marcha y discos PFS3, lo guardado en el disco podía perderse al reiniciar.", en: "Fix: with the bar running and PFS3 disks, files saved to disk could be lost on reboot." },
+      ],
+    },
+    {
       persona: "Rodrigo Sáez",
       aportes: [
         { version: "2.9.9", es: "Actualizar solo instala versiones firmadas, por su aviso de seguridad privado.", en: "Update only installs signed versions, from his private security report." },
