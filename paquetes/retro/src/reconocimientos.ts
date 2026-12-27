@@ -32,6 +32,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "2.11.10", es: "Arreglo: el botón Actualizar podía decir que estabas al día sin ser verdad.", en: "Fix: the Update button could say you were up to date when it was not true." },
         { version: "2.11.9", es: "Arreglo: el monitor se pintaba en el panel de capas de fxPaint.", en: "Fix: the monitor was drawn on fxPaint's layers panel." },
         { version: "2.11.9", es: "Arreglo: tras cambiar de espacio, las ventanas quedaban desordenadas y los menús salían detrás.", en: "Fix: after switching desktop, windows were out of order and menus came up behind them." },
         { version: "2.11.9", es: "Arreglo: Alt+Tab por escritorio remoto solo cambiaba entre dos ventanas.", en: "Fix: over remote desktop, Alt+Tab only switched between two windows." },
