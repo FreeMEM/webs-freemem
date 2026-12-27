@@ -182,8 +182,8 @@ export const CONTENIDO = {
         },
         {
           estado: "Más seguro",
-          titulo: "Tus sesiones, a buen recaudo",
-          texto: "He repasado cómo guarda Tachyon las cookies y los datos de cada web. Ahora siguen las reglas de los navegadores de hoy. Si tienes una versión anterior, actualiza.",
+          titulo: "Cookies con las reglas de hoy",
+          texto: "He repasado cómo guarda Tachyon las cookies y los datos de cada web, y los separa mejor que antes. Si tienes una versión anterior, actualiza.",
         },
         {
           estado: "Arreglado",
@@ -390,8 +390,8 @@ export const CONTENIDO = {
         },
         {
           estado: "Safer",
-          titulo: "Your logins, well kept",
-          texto: "I went over how Tachyon keeps each site's cookies and data. They now follow the rules of today's browsers. If you have an earlier version, update.",
+          titulo: "Cookies by today's rules",
+          texto: "I went over how Tachyon keeps each site's cookies and data, and it separates them better than before. If you have an earlier version, update.",
         },
         {
           estado: "Fixed",
