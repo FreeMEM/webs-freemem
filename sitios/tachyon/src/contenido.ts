@@ -182,8 +182,8 @@ export const CONTENIDO = {
         },
         {
           estado: "Más seguro",
-          titulo: "Descargas enteras",
-          texto: "Si el servidor corta una descarga a medias, Tachyon se da cuenta y no te deja un fichero estropeado. El arreglo lo mandó hecho DeltaSoft-Amiga.",
+          titulo: "Tus sesiones, a buen recaudo",
+          texto: "He repasado cómo guarda Tachyon las cookies y los datos de cada web. Ahora siguen las reglas de los navegadores de hoy. Si tienes una versión anterior, actualiza.",
         },
         {
           estado: "Arreglado",
@@ -390,8 +390,8 @@ export const CONTENIDO = {
         },
         {
           estado: "Safer",
-          titulo: "Whole downloads",
-          texto: "If the server cuts a download short, Tachyon notices and doesn't leave you with a broken file. DeltaSoft-Amiga sent the fix ready-made.",
+          titulo: "Your logins, well kept",
+          texto: "I went over how Tachyon keeps each site's cookies and data. They now follow the rules of today's browsers. If you have an earlier version, update.",
         },
         {
           estado: "Fixed",

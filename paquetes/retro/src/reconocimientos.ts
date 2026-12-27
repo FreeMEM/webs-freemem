@@ -280,6 +280,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "DeltaSoft-Amiga",
       aportes: [
+        { version: "0.14.4-beta", es: "Contó siete fallos y mandó hecho el arreglo de uno. El peor podía colgar el Amiga entero al pulsar un enlace y luego una tecla de cursor.", en: "Reported seven bugs and sent one of the fixes ready-made. The worst could hang the whole Amiga when you clicked a link and then pressed a cursor key." },
         { version: "0.14.0-beta", es: "Mandó hecho el arreglo de las descargas que el servidor corta a medias: ya no salen estropeadas.", en: "Sent a ready-made fix for downloads that the server cuts off: they no longer come out damaged." },
       ],
     },
