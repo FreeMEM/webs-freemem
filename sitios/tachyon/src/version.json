@@ -18,6 +18,10 @@
   "Tachyon-windows-x64.zip": {
    "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.3-beta/Tachyon-windows-x64.zip",
    "bytes": 11539638
+  },
+  "tachyon-os4.lha": {
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.14.3-beta/tachyon-os4.lha",
+   "bytes": 4915331
   }
  }
 }

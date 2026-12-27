@@ -163,7 +163,7 @@ export const CONTENIDO = {
         {
           id: "tachyon",
           nombre: "Tachyon",
-          texto: "Un navegador web para el Amiga, con HTTPS y JavaScript. Tiene más de 30.000 líneas de Dash y ahora también funciona en Linux y en Windows.",
+          texto: "Un navegador web para el Amiga, con HTTPS y JavaScript. Tiene más de 90.000 líneas de Dash y funciona también en AmigaOS 4, en Linux y en Windows.",
           alt: "Tachyon mostrando un artículo de freemem.space en AmigaOS",
         },
         {
@@ -280,7 +280,7 @@ export const CONTENIDO = {
         ["El sistema, ya hecho", `${BUILTINS} funciones del Amiga, cada una explicada: ventanas de Intuition, GadTools, MUI y ReAction, gráficos, Blitter, Copper y sprites, sonido y módulos ProTracker, imágenes IFF, PNG y JPEG, red TCP y UDP, TLS con AmiSSL, ARexx, catálogos de idioma y mucho más. No hay que buscar en qué include está cada estructura ni hacer castings, y Dash abre las librerías que hacen falta y las cierra al acabar.`],
         ["Errores con fichero y línea", "AmigaOS 3 no protege la memoria. En C, leer un campo por un puntero NULL da basura, escribirlo machaca los vectores del procesador, que están en la dirección 0, y una división por cero acaba en un Guru. Un programa de Dash, en cambio, para con un mensaje como Error: campo de nil (en juego.dash:42), cierra sus ventanas y pantallas, libera su memoria y deja el Amiga funcionando. Con una excepción del procesador (dirección impar, instrucción ilegal, división por cero...) dice cuál fue y dónde; con --memcheck, también la línea de Dash. Funciona en cualquier Amiga, también en un 68000 sin MMU, y cuesta poco: el ejecutable de Tachyon, con 30.000 líneas, crece un 0,1 %. Lo que no puede evitar es que tu propio C (@native) escriba por un puntero salvaje."],
         ["Una orden, un ejecutable", "./dash programa.dash -o programa da el ejecutable de Amiga, en el PC o en el propio Amiga, desde un 68000 con AmigaOS 2.0. No hay que montar un SDK, elegir librerías de enlace ni escribir un Makefile. Con ./dash --gcc, el mismo programa pasa por C y lo compila el GCC de Amiga. El mismo código compila también para DashOS (AArch64). PowerPC, para MorphOS y AmigaOS 4, es el siguiente paso; mientras, los ejecutables de 68k ya funcionan en MorphOS con su emulación."],
-        ["Las herramientas", "La extensión de VS Code marca los errores mientras escribes, compila, lanza el programa en el emulador y depura con F5, y su editor visual de MUI coloca los objetos de la ventana y escribe el código. En el Amiga, Forja, el IDE de Dash, compila y depura, tiene su diseñador de ventanas MUI y trae editores de sprites y de mapas. Y Dash está probado en programas grandes: Tachyon, un navegador web de más de 30.000 líneas; Trasfondo, el escritorio que se dibuja en el fondo del Workbench; y Hangar, unas 12.000 líneas, que busca, instala y pone al día programas del Amiga."],
+        ["Las herramientas", "La extensión de VS Code marca los errores mientras escribes, compila, lanza el programa en el emulador y depura con F5, y su editor visual de MUI coloca los objetos de la ventana y escribe el código. En el Amiga, Forja, el IDE de Dash, compila y depura, tiene su diseñador de ventanas MUI y trae editores de sprites y de mapas. Y Dash está probado en programas grandes: Tachyon, un navegador web de más de 90.000 líneas; Trasfondo, el escritorio que se dibuja en el fondo del Workbench; y Hangar, unas 12.000 líneas, que busca, instala y pone al día programas del Amiga."],
       ],
     },
     curiosos: {
@@ -528,7 +528,7 @@ export const CONTENIDO = {
         {
           id: "tachyon",
           nombre: "Tachyon",
-          texto: "A web browser for the Amiga, with HTTPS and JavaScript. It has over 30,000 lines of Dash and now also runs on Linux and Windows.",
+          texto: "A web browser for the Amiga, with HTTPS and JavaScript. It has over 90,000 lines of Dash and also runs on AmigaOS 4, Linux and Windows.",
           alt: "Tachyon showing a freemem.space article on AmigaOS",
         },
         {
@@ -645,7 +645,7 @@ export const CONTENIDO = {
         ["The system, already done", `${BUILTINS} Amiga functions, each one explained: Intuition windows, GadTools, MUI and ReAction, graphics, Blitter, Copper and sprites, sound and ProTracker modules, IFF, PNG and JPEG images, TCP and UDP networking, TLS with AmiSSL, ARexx, language catalogs and much more. You don't look up which include each structure lives in or write casts, and Dash opens the libraries it needs and closes them at the end.`],
         ["Errors with file and line", "AmigaOS 3 has no memory protection. In C, reading a field through a NULL pointer gives garbage, writing it overwrites the processor's vectors, which live at address 0, and a division by zero ends in a Guru. A Dash program, instead, stops with a message like Error: campo de nil (en juego.dash:42), closes its windows and screens, frees its memory and leaves the Amiga running. With a processor exception (odd address, illegal instruction, division by zero...) it says which one and where; with --memcheck, also the Dash line. It works on any Amiga, including a 68000 with no MMU, and costs little: Tachyon's executable, with 30,000 lines, grows by 0.1%. What it can't prevent is your own C (@native) writing through a wild pointer."],
         ["One command, one executable", "./dash program.dash -o program gives you the Amiga executable, on the PC or on the Amiga itself, from a 68000 with AmigaOS 2.0. No SDK to set up, no link libraries to pick and no Makefile to write. With ./dash --gcc, the same program goes through C and the Amiga GCC compiles it. The same code also compiles for DashOS (AArch64). PowerPC, for MorphOS and AmigaOS 4, is the next step; meanwhile, the 68k executables already run on MorphOS through its emulation."],
-        ["The tools", "The VS Code extension marks errors as you type, compiles, runs the program in the emulator and debugs with F5, and its visual MUI editor places the window's objects and writes the code. On the Amiga, Forja, Dash's IDE, compiles and debugs, has its own MUI window designer and comes with sprite and map editors. And Dash is proven in large programs: Tachyon, a web browser of over 30,000 lines; Trasfondo, the desktop drawn on the Workbench backdrop; and Hangar, about 12,000 lines, which finds, installs and updates Amiga programs."],
+        ["The tools", "The VS Code extension marks errors as you type, compiles, runs the program in the emulator and debugs with F5, and its visual MUI editor places the window's objects and writes the code. On the Amiga, Forja, Dash's IDE, compiles and debugs, has its own MUI window designer and comes with sprite and map editors. And Dash is proven in large programs: Tachyon, a web browser of over 90,000 lines; Trasfondo, the desktop drawn on the Workbench backdrop; and Hangar, about 12,000 lines, which finds, installs and updates Amiga programs."],
       ],
     },
     curiosos: {

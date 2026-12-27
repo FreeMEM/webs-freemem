@@ -2,15 +2,16 @@ import { tamano, type Idioma } from "retro";
 
 import version from "./version.json";
 
-/** Los textos de la web de Tachyon. Lo que hace sale de las notas de las versiones (hasta la v0.7.4-alfa) y del README del repositorio. */
+/** Los textos de la web de Tachyon. Lo que hace sale de las notas de las versiones y del README del repositorio. */
 /** La última release (también las alfas): la pone herramientas/versiones.py antes de construir. */
 export const VERSION = version.version;
 export const REPO = "https://github.com/FreeMEM/tachyon";
 export const RELEASE = version.notas;
 export const DESCARGA = version.descarga;
-/** Las descargas de Linux y Windows de la misma versión (herramientas/versiones.py). */
+/** Las descargas de los demás sistemas, de la misma versión (herramientas/versiones.py). */
 export const OTRAS = (
   [
+    { fichero: "tachyon-os4.lha", es: "AmigaOS 4", en: "AmigaOS 4" },
     { fichero: "Tachyon-linux-x64.tar.gz", es: "Linux (PC)", en: "Linux (PC)" },
     { fichero: "Tachyon-linux-arm64.tar.gz", es: "Linux ARM64 (Raspberry Pi)", en: "Linux ARM64 (Raspberry Pi)" },
     { fichero: "Tachyon-windows-x64.zip", es: "Windows", en: "Windows" },
@@ -22,25 +23,28 @@ export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<I
 
 /** Los vídeos cortos (verticales), en public/videos. */
 export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
+  { video: "/videos/tachyon-os4-en.mp4", portada: "/videos/tachyon-os4-en.jpg", idiomas: ["es", "en"] },
   { video: "/videos/tachyon-0138-v6-en.mp4", portada: "/videos/tachyon-0138-v6-en.jpg", idiomas: ["es", "en"] },
 ];
 
 export const CONTENIDO = {
   es: {
-    titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3.x), Linux y Windows",
+    titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3 y 4), Linux y Windows",
     descripcion:
-      "Navegador web para el Amiga clásico, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En beta.",
+      "Navegador web para el Amiga clásico y AmigaOS 4, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En beta.",
     portada: {
       titulo: "La web de hoy, en tu Amiga.",
       texto:
-        "Tachyon es un navegador para el Amiga clásico. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Y ahora también funciona en Linux y en Windows.",
-      descargar: "Descargar para Amiga",
+        "Tachyon es un navegador hecho para el Amiga. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Funciona en el Amiga clásico, en Linux y en Windows, y ahora también en AmigaOS 4.",
+      descargar: "Descargar para AmigaOS 3",
+      descargarOs4: "Descargar para AmigaOS 4",
       otras: "También para",
       peso: `Versión ${VERSION}, ${tamano(version.bytes, "es")}`,
       beta: "Está en beta. Todavía hay páginas que tardan o salen mal.",
-      maquinas: "Tachyon en tres sistemas",
+      maquinas: "Tachyon en cuatro sistemas",
       pantallas: {
-        amiga: { nombre: "Amiga", pie: "amigaworld.net en un Amiga con CoffinOS" },
+        amiga: { nombre: "AmigaOS 3", pie: "amigaworld.net en un Amiga con CoffinOS" },
+        os4: { nombre: "AmigaOS 4", pie: "El foro English Amiga Board en AmigaOS 4" },
         linux: { nombre: "Linux", pie: "morph.zone en Linux" },
         windows: { nombre: "Windows", pie: "Aminet en Windows" },
       },
@@ -62,7 +66,7 @@ export const CONTENIDO = {
         {
           titulo: "Bajar cosas de Aminet",
           texto:
-            "Escribe lo que buscas en la barra de direcciones y elige Aminet. Bájate lo que quieras y sigue navegando mientras llega.",
+            "Escribe \"a imagefx\" en la barra de direcciones y ya estás buscando en Aminet. Con el botón derecho sobre un .lha, Tachyon lo baja y lo descomprime en el cajón que le digas. Tú sigues navegando mientras llega.",
           imagen: "/imagenes/aminet.webp",
           ancho: 983,
           alto: 691,
@@ -80,35 +84,50 @@ export const CONTENIDO = {
       ],
       ademas: "Y lo de siempre",
       lista2: [
-        "Pestañas, marcadores e historial.",
+        "Pestañas, historial y marcadores con carpetas.",
+        "Ventana privada, sin historial ni cookies al cerrarla.",
+        "Busca dentro de la página con Amiga-F.",
+        "Recupera las pestañas de la última vez.",
         "Recuerda dónde has iniciado sesión.",
-        "Se actualiza solo con un clic.",
+        "Copia texto y guarda imágenes.",
+        "En el Amiga se actualiza con un clic.",
         "Está en diez idiomas.",
       ],
     },
     cortos: {
       titulo: "Míralo en marcha",
-      texto: "Unos segundos en un Amiga y en un PC.",
+      texto: "Medio minuto en AmigaOS 4, y unos segundos en un Amiga clásico y en un PC.",
     },
     tres: {
-      titulo: "Un navegador, tres sistemas",
+      titulo: "Un navegador, cuatro sistemas",
       texto: [
         "Tachyon está escrito en Dash, un lenguaje que hice para programar el Amiga sin pelearme con C.",
-        "Desde Dash 3.0, el mismo código sale también para Linux y Windows. Lo que arreglo en uno llega a los tres.",
+        "El mismo código sale para el Amiga clásico, para AmigaOS 4, para Linux y para Windows. Lo que arreglo en uno llega a los cuatro.",
       ],
       enlace: "Conoce Dash",
     },
     descarga: {
       titulo: "Descárgalo",
       amiga: {
-        titulo: "Para tu Amiga",
+        titulo: "Para AmigaOS 3",
         lista: [
           "AmigaOS 3.2. También valen 3.5 y 3.9.",
           "Un 68020 con FPU o algo mejor. Con tarjeta gráfica se disfruta mucho más.",
           "Memoria Fast. Las webs de hoy piden decenas de megas.",
           "MUI, una pila TCP/IP y AmiSSL 5.1.",
         ],
-        instalar: "Descomprímelo y haz doble clic en Instalar. Si ya lo tienes, se actualiza solo.",
+        instalar: "Descomprímelo y haz doble clic en Instalar. Si ya lo tienes, pulsa el icono verde que sale arriba a la derecha.",
+      },
+      os4: {
+        titulo: "Para AmigaOS 4",
+        lista: [
+          "AmigaOS 4.1. Ya trae MUI y la pila TCP/IP.",
+          "AmiSSL 6.2 o posterior, para las webs con HTTPS. La que viene con el sistema es antigua y no sirve.",
+          "Es un programa de PowerPC, hecho para tu sistema.",
+          "Aún no se ha probado en una máquina real. Si tienes una, cuéntame cómo te va.",
+        ],
+        instalar: "Descomprímelo y haz doble clic en Instalar.",
+        amissl: "AmiSSL para AmigaOS 4, en Aminet",
       },
       linux: {
         titulo: "Para Linux",
@@ -123,28 +142,53 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Lo último",
-      texto: "Lo que llegó del 7 al 10 de diciembre de 2026, de la 0.13.5 a la 0.13.8.",
+      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.14.4.",
       boton: "Novedades",
       lista: [
         {
           estado: "Nuevo",
-          titulo: "También en Linux y Windows",
-          texto: "El mismo navegador, con las mismas páginas, en un PC o en una Raspberry Pi. Se descomprime y se abre, sin instalar nada.",
+          titulo: "Tachyon en AmigaOS 4",
+          texto: "La primera versión para PowerPC. Trae su instalador, sus iconos en color y se actualiza con un clic, como en el Amiga clásico.",
         },
         {
           estado: "Nuevo",
-          titulo: "Inspeccionar",
-          texto: "Con el botón derecho ves por dentro cualquier página, como en Chrome. Está en el Amiga y en el PC.",
+          titulo: "Ventana privada",
+          texto: "Al cerrarla no quedan ni historial ni cookies. Y en Herramientas, Borrar datos quita lo que Tachyon ha ido guardando.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Marcadores en su sitio",
+          texto: "En carpetas y con el icono de cada web al lado. Puedes traerte los de Chrome o Firefox, y llevarte los tuyos.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Copiar lo que lees",
+          texto: "Marca el texto con el ratón y cópialo. Con el botón derecho guardas también las imágenes.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Volver donde estabas",
+          texto: "Al abrir Tachyon puedes recuperar las pestañas de la última vez. Y al volver atrás, la página sale como la dejaste, sin bajarla otra vez.",
+        },
+        {
+          estado: "Más rápido",
+          titulo: "La segunda visita cuesta menos",
+          texto: "Tachyon guarda ya preparado el JavaScript de cada web. En YouTube, prepararlo la segunda vez tarda un 96 % menos que la primera.",
         },
         {
           estado: "Arreglado",
-          titulo: "Las webs de la comunidad",
-          texto: "GitHub enseña sus repositorios, y amigaworld.net y amiga-news.de ya salen en orden.",
+          titulo: "Buscar en Google",
+          texto: "Google bloqueaba las búsquedas sin decir por qué. Ahora sale su casilla y se puede pulsar, y Tachyon te ofrece otros buscadores. Lo contó Miguel, de C= Amiga Factory.",
         },
         {
-          estado: "Más ligero",
-          titulo: "Cabe en un A1200 con 8 MB",
-          texto: "Antes, abrir y cerrar páginas acababa sin memoria. Ahora Tachyon guarda sitio al empezar. Si una página no cabe, la abre sin JavaScript y te lo dice.",
+          estado: "Más seguro",
+          titulo: "Descargas enteras",
+          texto: "Si el servidor corta una descarga a medias, Tachyon se da cuenta y no te deja un fichero estropeado. El arreglo lo mandó hecho DeltaSoft-Amiga.",
+        },
+        {
+          estado: "Arreglado",
+          titulo: "GitHub, sin sustos",
+          texto: "La portada de github.com cerraba Tachyon en el Amiga. Ya no. Y en Linux, la página de un proyecto tarda un 58 % menos. Que iba lento lo contó JaviTecH.",
         },
       ],
     },
@@ -152,8 +196,8 @@ export const CONTENIDO = {
       titulo: "Para curiosos",
       texto: "Cómo va por dentro y cómo se compara con los navegadores grandes.",
       motor: [
-        ["Las webs de hoy", "Entiende el HTML, el CSS y el JavaScript que usan las webs actuales. El JavaScript lo mueve QuickJS, adaptado al 68k."],
-        ["Conexiones seguras", "Abre las webs por HTTPS con AmiSSL y comprueba sus certificados."],
+        ["Las webs de hoy", "Entiende el HTML, el CSS y el JavaScript que usan las webs actuales. El JavaScript lo mueve QuickJS, adaptado al Amiga."],
+        ["Conexiones seguras", "Abre las webs por HTTPS y comprueba sus certificados. En el Amiga, con AmiSSL."],
         ["Sus propias letras", "Cada web se ve con sus tipografías, convertidas a fuentes del Amiga."],
         ["Sin congelarse", "Las imágenes se preparan aparte, así la ventana sigue respondiendo mientras llegan."],
       ] as [string, string][],
@@ -171,7 +215,7 @@ export const CONTENIDO = {
       },
       video: {
         titulo: "Cinco minutos en un Amiga",
-        texto: "Tachyon en CoffinOS: instalarlo, actualizarlo, buscar, pestañas y descargas. Solo se han acelerado las esperas.",
+        texto: "Tachyon en CoffinOS: instalarlo, actualizarlo, buscar, pestañas y descargas. Solo se han acelerado las esperas. Es la 0.7.1, de octubre: desde entonces ha aprendido mucho.",
         boton: "Reproducir",
         titulo_video: "Tachyon 0.7.1: la web de hoy en tu Amiga clásico",
       },
@@ -180,7 +224,7 @@ export const CONTENIDO = {
         lista: [
           "Las páginas grandes, como Wikipedia, tardan bastante en un Amiga lento.",
           "YouTube abre, pero en un Amiga va muy lento.",
-          "Solo lo he probado en emuladores, no en un Amiga de verdad.",
+          "En una máquina real no lo he probado, ni en un Amiga clásico ni en uno con AmigaOS 4.",
           "Las traducciones, salvo la castellana, no las ha repasado nadie que hable el idioma.",
         ],
         informe:
@@ -195,20 +239,22 @@ export const CONTENIDO = {
     ],
   },
   en: {
-    titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3.x), Linux and Windows",
+    titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3 and 4), Linux and Windows",
     descripcion:
-      "A web browser for the classic Amiga, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In beta.",
+      "A web browser for the classic Amiga and AmigaOS 4, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In beta.",
     portada: {
       titulo: "Today's web, on your Amiga.",
       texto:
-        "Tachyon is a web browser for the classic Amiga. It opens your old forums, Aminet and GitHub, with HTTPS and JavaScript. And now it runs on Linux and Windows too.",
-      descargar: "Download for Amiga",
+        "Tachyon is a web browser made for the Amiga. It opens your old forums, Aminet and GitHub, with HTTPS and JavaScript. It runs on the classic Amiga, Linux and Windows, and now on AmigaOS 4 too.",
+      descargar: "Download for AmigaOS 3",
+      descargarOs4: "Download for AmigaOS 4",
       otras: "Also for",
       peso: `Version ${VERSION}, ${tamano(version.bytes, "en")}`,
       beta: "It's in beta. Some pages are still slow or look wrong.",
-      maquinas: "Tachyon on three systems",
+      maquinas: "Tachyon on four systems",
       pantallas: {
-        amiga: { nombre: "Amiga", pie: "amigaworld.net on an Amiga with CoffinOS" },
+        amiga: { nombre: "AmigaOS 3", pie: "amigaworld.net on an Amiga with CoffinOS" },
+        os4: { nombre: "AmigaOS 4", pie: "The English Amiga Board forum on AmigaOS 4" },
         linux: { nombre: "Linux", pie: "morph.zone on Linux" },
         windows: { nombre: "Windows", pie: "Aminet on Windows" },
       },
@@ -229,7 +275,7 @@ export const CONTENIDO = {
         },
         {
           titulo: "Grab things from Aminet",
-          texto: "Type what you're after in the address bar and choose Aminet. Download what you like and keep browsing while it arrives.",
+          texto: "Type \"a imagefx\" in the address bar and you're searching Aminet. Right-click an .lha and Tachyon downloads it and unpacks it into the drawer you choose. You keep browsing while it arrives.",
           imagen: "/imagenes/aminet.webp",
           ancho: 983,
           alto: 691,
@@ -246,35 +292,50 @@ export const CONTENIDO = {
       ],
       ademas: "And the usual",
       lista2: [
-        "Tabs, bookmarks and history.",
+        "Tabs, history and bookmarks with folders.",
+        "A private window: close it and no history or cookies are left.",
+        "Search within the page with Amiga-F.",
+        "It brings back the tabs from last time.",
         "It remembers where you're logged in.",
-        "It updates itself with one click.",
+        "Copy text and save pictures.",
+        "On the Amiga it updates with one click.",
         "It speaks ten languages.",
       ],
     },
     cortos: {
       titulo: "See it running",
-      texto: "A few seconds on an Amiga and on a PC.",
+      texto: "Half a minute on AmigaOS 4, and a few seconds on a classic Amiga and on a PC.",
     },
     tres: {
-      titulo: "One browser, three systems",
+      titulo: "One browser, four systems",
       texto: [
         "Tachyon is written in Dash, a language I made to program the Amiga without fighting C.",
-        "Since Dash 3.0, the same code also builds for Linux and Windows. Whatever I fix in one reaches all three.",
+        "The same code builds for the classic Amiga, AmigaOS 4, Linux and Windows. Whatever I fix in one reaches all four.",
       ],
       enlace: "Meet Dash",
     },
     descarga: {
       titulo: "Download it",
       amiga: {
-        titulo: "For your Amiga",
+        titulo: "For AmigaOS 3",
         lista: [
           "AmigaOS 3.2. 3.5 and 3.9 work too.",
           "A 68020 with an FPU or better. It's much nicer with a graphics card.",
           "Fast RAM. Today's sites need tens of megabytes.",
           "MUI, a TCP/IP stack and AmiSSL 5.1.",
         ],
-        instalar: "Unpack it and double-click Install. If you already have it, it updates itself.",
+        instalar: "Unpack it and double-click Instalar. If you already have it, click the green icon at the top right.",
+      },
+      os4: {
+        titulo: "For AmigaOS 4",
+        lista: [
+          "AmigaOS 4.1. MUI and the TCP/IP stack already come with it.",
+          "AmiSSL 6.2 or later, for sites with HTTPS. The one that comes with the system is old and won't do.",
+          "It's a PowerPC program, made for your system.",
+          "It hasn't been tried on a real machine yet. If you have one, tell me how it goes.",
+        ],
+        instalar: "Unpack it and double-click Instalar.",
+        amissl: "AmiSSL for AmigaOS 4, on Aminet",
       },
       linux: {
         titulo: "For Linux",
@@ -289,28 +350,53 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Latest",
-      texto: "What arrived from 7 to 10 December 2026, from 0.13.5 to 0.13.8.",
+      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.14.4.",
       boton: "What's new",
       lista: [
         {
           estado: "New",
-          titulo: "On Linux and Windows too",
-          texto: "The same browser, showing the same pages, on a PC or a Raspberry Pi. Unpack it and open it, nothing to install.",
+          titulo: "Tachyon on AmigaOS 4",
+          texto: "The first version for PowerPC. It has its own installer, colour icons and one-click updates, like on the classic Amiga.",
         },
         {
           estado: "New",
-          titulo: "Inspect",
-          texto: "Right-click any page to see inside it, like in Chrome. On the Amiga and on the PC.",
+          titulo: "Private window",
+          texto: "Close it and no history or cookies are left. And in Tools, Clear data removes what Tachyon has been keeping.",
+        },
+        {
+          estado: "New",
+          titulo: "Bookmarks in their place",
+          texto: "In folders, with each site's icon next to it. You can bring yours from Chrome or Firefox, and take them with you.",
+        },
+        {
+          estado: "New",
+          titulo: "Copy what you read",
+          texto: "Select text with the mouse and copy it. Right-click to save pictures too.",
+        },
+        {
+          estado: "New",
+          titulo: "Back where you were",
+          texto: "When you open Tachyon you can bring back last time's tabs. And when you go back, the page is as you left it, with no second download.",
+        },
+        {
+          estado: "Faster",
+          titulo: "The second visit costs less",
+          texto: "Tachyon keeps each site's JavaScript ready to run. On YouTube, getting it ready the second time takes 96 % less than the first.",
         },
         {
           estado: "Fixed",
-          titulo: "Community sites",
-          texto: "GitHub shows its repositories, and amigaworld.net and amiga-news.de now show in order.",
+          titulo: "Searching on Google",
+          texto: "Google blocked searches without saying why. Now its checkbox shows up and you can click it, and Tachyon offers other search engines. Reported by Miguel, from C= Amiga Factory.",
         },
         {
-          estado: "Lighter",
-          titulo: "Fits in an A1200 with 8 MB",
-          texto: "Opening and closing pages used to run out of memory. Now Tachyon sets memory aside at the start. If a page doesn't fit, it opens it without JavaScript and tells you.",
+          estado: "Safer",
+          titulo: "Whole downloads",
+          texto: "If the server cuts a download short, Tachyon notices and doesn't leave you with a broken file. DeltaSoft-Amiga sent the fix ready-made.",
+        },
+        {
+          estado: "Fixed",
+          titulo: "GitHub, no surprises",
+          texto: "The github.com front page used to close Tachyon on the Amiga. Not any more. And on Linux, a project page takes 58 % less time. JaviTecH reported it was slow.",
         },
       ],
     },
@@ -318,8 +404,8 @@ export const CONTENIDO = {
       titulo: "For the curious",
       texto: "How it works inside, and how it compares with the big browsers.",
       motor: [
-        ["Today's sites", "It understands the HTML, CSS and JavaScript that current sites use. JavaScript runs on QuickJS, adapted to the 68k."],
-        ["Secure connections", "It opens sites over HTTPS with AmiSSL and checks their certificates."],
+        ["Today's sites", "It understands the HTML, CSS and JavaScript that current sites use. JavaScript runs on QuickJS, adapted to the Amiga."],
+        ["Secure connections", "It opens sites over HTTPS and checks their certificates. On the Amiga, with AmiSSL."],
         ["Their own fonts", "Each site shows in its own typefaces, turned into Amiga fonts."],
         ["No freezing", "Images are prepared on the side, so the window keeps responding while they arrive."],
       ] as [string, string][],
@@ -337,7 +423,7 @@ export const CONTENIDO = {
       },
       video: {
         titulo: "Five minutes on an Amiga",
-        texto: "Tachyon on CoffinOS: installing, updating, searching, tabs and downloads. Only the waits are sped up.",
+        texto: "Tachyon on CoffinOS: installing, updating, searching, tabs and downloads. Only the waits are sped up. It's version 0.7.1, from October: it has learnt a lot since.",
         boton: "Play",
         titulo_video: "Tachyon 0.7.1: the modern web on your classic Amiga",
       },
@@ -346,7 +432,7 @@ export const CONTENIDO = {
         lista: [
           "Big pages, like Wikipedia, take a while on a slow Amiga.",
           "YouTube opens, but on an Amiga it's very slow.",
-          "I've only tried it on emulators, not on a real Amiga.",
+          "I haven't tried it on a real machine, neither a classic Amiga nor one with AmigaOS 4.",
           "Apart from Spanish, nobody who speaks the language has checked the translations.",
         ],
         informe: "If something goes wrong, the Project menu has Send debug report. It shows you what it will send first.",

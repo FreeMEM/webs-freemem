@@ -247,6 +247,7 @@ h3 {
 
 .escenario-pestanas {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0 0 0.9rem;
 }
@@ -531,8 +532,15 @@ h3 {
   color: var(--blanco);
 }
 
+.d-os4 {
+  top: 35.8%;
+  translate: 0 -50%;
+  background: var(--wb-azul);
+  color: var(--blanco);
+}
+
 .d-linux {
-  top: 50%;
+  top: 64.2%;
   translate: 0 -50%;
 }
 
@@ -540,22 +548,18 @@ h3 {
   bottom: 0;
 }
 
-.tres-linea {
+/* Las líneas llegan hasta debajo de los cuadros, que las tapan */
+.tres-lineas {
   position: absolute;
-  left: 9.5rem;
-  right: 7.5rem;
-  top: 50%;
-  height: 3px;
-  background: var(--negro);
-  transform-origin: left center;
+  left: 4rem;
+  top: 0;
+  width: calc(100% - 8rem);
+  height: 100%;
 }
 
-.l-amiga {
-  transform: rotate(-24deg);
-}
-
-.l-windows {
-  transform: rotate(24deg);
+.tres-lineas line {
+  stroke: var(--negro);
+  stroke-width: 3px;
 }
 
 /* ---------- Descarga ---------- */
@@ -567,7 +571,7 @@ h3 {
 
 .descarga-sistemas {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -585,6 +589,10 @@ h3 {
   background: var(--wb-azul);
   color: var(--blanco);
   box-shadow: 8px 8px 0 var(--negro);
+}
+
+.sistema-amiga p a {
+  color: inherit;
 }
 
 .sistema h3 {
@@ -886,9 +894,6 @@ h3 {
   .ademas ul {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .sistema-amiga {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 40rem) {
@@ -901,11 +906,7 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
   .tres-dibujo {
-    height: 14rem;
-  }
-  .tres-linea {
-    left: 7.5rem;
-    right: 6rem;
+    height: 17rem;
   }
 }
 

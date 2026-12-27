@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 export type Pantalla = {
-  id: "amiga" | "linux" | "windows";
+  id: "amiga" | "os4" | "linux" | "windows";
   nombre: string;
   pie: string;
   imagen: string;
@@ -11,7 +11,7 @@ export type Pantalla = {
   alto: number;
 };
 
-/** La misma web en tres máquinas: cada una con el marco de ventana de su sistema. Se cambia con las pestañas. */
+/** Tachyon en cuatro sistemas, cada uno con el marco de su ventana (el de los Amiga ya va en la captura). Se cambia con las pestañas. */
 export function Escenario({
   pantallas,
   etiqueta,
@@ -46,7 +46,7 @@ export function Escenario({
         className={`marco marco-${p.id}`}
         key={p.id}
       >
-        {p.id !== "amiga" && (
+        {(p.id === "linux" || p.id === "windows") && (
           <div className="marco-barra" aria-hidden="true">
             {p.id === "linux" && (
               <>

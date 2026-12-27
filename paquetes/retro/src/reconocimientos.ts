@@ -286,6 +286,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Miguel (C= Amiga Factory)",
       aportes: [
+        { version: "0.14.4-beta", es: "Contó que en un Amiga lento la comprobación de Google y YouTube se quedaban a medias, y que no se sabía si una página seguía trabajando. Ahora el estado lo dice, y los scripts largos llegan al final.", en: "Reported that on a slow Amiga Google's check and YouTube stopped halfway, and that you could not tell whether a page was still working. Now the status bar says so, and long scripts run to the end." },
         { version: "0.13.12-alfa", es: "Contó que Google bloqueaba sus búsquedas y no salía la casilla para seguir. Arreglado: la casilla y las fotos de la prueba se ven y se pueden pulsar, y Tachyon explica el bloqueo y ofrece otros buscadores.", en: "Reported that Google blocked searches and the checkbox to go on did not show up. Fixed: the checkbox and the test's pictures show and can be clicked, and Tachyon explains the block and offers other search engines." },
       ],
     },
@@ -348,6 +349,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Alex Agauser",
       aportes: [
+        { version: "0.14.4-beta", es: "El icono de cada web, junto a la dirección, en las pestañas y en los marcadores.", en: "Each site's icon, next to the address, on the tabs and in the bookmarks." },
         { version: "0.9.6", es: "Avisó de que con MUI 3.8 no se podía pegar con Amiga-V en la barra de direcciones. Arreglado en esta versión.", en: "Reported that with MUI 3.8 Amiga-V did not paste in the address bar. Fixed in this version." },
       ],
     },
