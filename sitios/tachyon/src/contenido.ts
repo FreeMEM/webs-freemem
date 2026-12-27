@@ -172,8 +172,8 @@ export const CONTENIDO = {
         },
         {
           estado: "Más rápido",
-          titulo: "La segunda visita cuesta menos",
-          texto: "Tachyon guarda ya preparado el JavaScript de cada web. En YouTube, prepararlo la segunda vez tarda un 96 % menos que la primera.",
+          titulo: "Menos espera en el Amiga",
+          texto: "La portada de noticias de la BBC tarda un 43 % menos que con la 0.14.3, y un artículo largo de la Wikipedia, un 44 % menos. Medido en un Amiga emulado.",
         },
         {
           estado: "Arreglado",
@@ -380,8 +380,8 @@ export const CONTENIDO = {
         },
         {
           estado: "Faster",
-          titulo: "The second visit costs less",
-          texto: "Tachyon keeps each site's JavaScript ready to run. On YouTube, getting it ready the second time takes 96 % less than the first.",
+          titulo: "Less waiting on the Amiga",
+          texto: "The BBC news front page takes 43 % less time than with 0.14.3, and a long Wikipedia article, 44 % less. Measured on an emulated Amiga.",
         },
         {
           estado: "Fixed",
