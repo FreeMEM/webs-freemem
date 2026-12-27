@@ -39,7 +39,8 @@ SEGUNDAS = {
 
 FUENTES = {
     "trasfondo": ("FreeMEM/trasfondo", "*.lha", False, "v"),
-    "tachyon": ("FreeMEM/tachyon", "*.lha", True, "v"),
+    # (con su nombre entero: cada versión puede llevar también tachyon-os4.lha, el de AmigaOS 4)
+    "tachyon": ("FreeMEM/tachyon", "tachyon.lha", True, "v"),
     "dash": ("FreeMEM/dash", "*.vsix", False, "vscode-"),
     "forja": ("FreeMEM/dash", "dash-*-amiga.lha", False, "v"),
     "inferencia": ("FreeMEM/dash", "dash-*-amiga.lha", False, "v"),
