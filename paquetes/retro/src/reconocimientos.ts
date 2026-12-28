@@ -278,8 +278,15 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
   ],
   tachyon: [
     {
+      persona: "Javier de las Rivas",
+      aportes: [
+        { version: "0.17.0-beta", es: "Contó que en AmigaOS 4 la rueda del ratón no movía las páginas, y que algunos signos salían como un recuadro. Arreglado lo uno y lo otro.", en: "Reported that on AmigaOS 4 the mouse wheel did not scroll pages, and that some characters came out as a box. Both are fixed." },
+      ],
+    },
+    {
       persona: "DeltaSoft-Amiga",
       aportes: [
+        { version: "0.17.0-beta", es: "Encontró un fallo del compilador de C del Amiga que daba código malo sin avisar. Tachyon ya se compila sin esa opción.", en: "Found a fault in the Amiga C compiler that gave wrong code without saying so. Tachyon is now built without that option." },
         { version: "0.16.0-beta", es: "La página ligera de YouTube para el Amiga: suya es la idea y la receta. La de un vídeo sale en segundos, cuando antes hacían falta minutos.", en: "The light YouTube page for the Amiga: the idea and the recipe are theirs. A video page is ready in seconds, where it used to take minutes." },
         { version: "0.15.0-beta", es: "Avisó de que muchos vídeos de YouTube no se veían. Arreglado: se reproducen los vídeos y los cortos.", en: "Reported that many YouTube videos did not play. Fixed: videos and Shorts play." },
         { version: "0.14.4-beta", es: "Contó siete fallos y mandó hecho el arreglo de uno. El peor podía colgar el Amiga entero al pulsar un enlace y luego una tecla de cursor.", en: "Reported seven bugs and sent one of the fixes ready-made. The worst could hang the whole Amiga when you clicked a link and then pressed a cursor key." },

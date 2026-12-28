@@ -153,9 +153,29 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Lo último",
-      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.16.0.",
+      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.17.0.",
       boton: "Novedades",
       lista: [
+        {
+          estado: "Más rápido",
+          titulo: "Las páginas largas se ven antes",
+          texto: "En el Amiga, Tachyon enseña el principio de la página y sigue con el resto mientras lees. En un CoffinOS emulado, Wikipedia se empieza a ver en 1,3 segundos, y antes en 1,7.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "La rueda del ratón, en AmigaOS 4",
+          texto: "Ya mueve las páginas. Lo contó Javier de las Rivas.",
+        },
+        {
+          estado: "Mejor",
+          titulo: "Lo que gira, gira",
+          texto: "En el Amiga, lo que una página gira al pulsarlo ya se ve girado, como la flecha de un menú que se abre.",
+        },
+        {
+          estado: "Arreglado",
+          titulo: "Fotos que faltaban",
+          texto: "Hall of Light y otras webs no servían sus fotos a Tachyon. Ahora sí.",
+        },
         {
           estado: "Más rápido",
           titulo: "YouTube, ligero en el Amiga",
@@ -411,9 +431,29 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Latest",
-      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.16.0.",
+      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.17.0.",
       boton: "What's new",
       lista: [
+        {
+          estado: "Faster",
+          titulo: "Long pages show up sooner",
+          texto: "On the Amiga, Tachyon shows you the top of the page and gets on with the rest while you read. On an emulated CoffinOS, Wikipedia starts to show in 1.3 seconds, down from 1.7.",
+        },
+        {
+          estado: "New",
+          titulo: "The mouse wheel, on AmigaOS 4",
+          texto: "It scrolls pages now. Javier de las Rivas reported it.",
+        },
+        {
+          estado: "Better",
+          titulo: "What turns, turns",
+          texto: "On the Amiga, anything a page rotates when you click it is now drawn rotated, like the arrow of a menu that opens.",
+        },
+        {
+          estado: "Fixed",
+          titulo: "Missing pictures",
+          texto: "Hall of Light and some other sites would not send their pictures to Tachyon. Now they do.",
+        },
         {
           estado: "Faster",
           titulo: "YouTube, light on the Amiga",
