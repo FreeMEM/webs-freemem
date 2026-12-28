@@ -280,6 +280,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "DeltaSoft-Amiga",
       aportes: [
+        { version: "0.16.0-beta", es: "La página ligera de YouTube para el Amiga: suya es la idea y la receta. La de un vídeo sale en segundos, cuando antes hacían falta minutos.", en: "The light YouTube page for the Amiga: the idea and the recipe are theirs. A video page is ready in seconds, where it used to take minutes." },
         { version: "0.15.0-beta", es: "Avisó de que muchos vídeos de YouTube no se veían. Arreglado: se reproducen los vídeos y los cortos.", en: "Reported that many YouTube videos did not play. Fixed: videos and Shorts play." },
         { version: "0.14.4-beta", es: "Contó siete fallos y mandó hecho el arreglo de uno. El peor podía colgar el Amiga entero al pulsar un enlace y luego una tecla de cursor.", en: "Reported seven bugs and sent one of the fixes ready-made. The worst could hang the whole Amiga when you clicked a link and then pressed a cursor key." },
         { version: "0.14.0-beta", es: "Mandó hecho el arreglo de las descargas que el servidor corta a medias: ya no salen estropeadas.", en: "Sent a ready-made fix for downloads that the server cuts off: they no longer come out damaged." },
@@ -288,6 +289,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Miguel (C= Amiga Factory)",
       aportes: [
+        { version: "0.16.0-beta", es: "Contó que la portada de YouTube se quedaba en blanco después de contestar al aviso de cookies. Arreglado.", en: "Reported that the YouTube front page went blank after answering the cookie notice. Fixed." },
         { version: "0.14.4-beta", es: "Contó que en un Amiga lento la comprobación de Google y YouTube se quedaban a medias, y que no se sabía si una página seguía trabajando. Ahora el estado lo dice, y los scripts largos llegan al final.", en: "Reported that on a slow Amiga Google's check and YouTube stopped halfway, and that you could not tell whether a page was still working. Now the status bar says so, and long scripts run to the end." },
         { version: "0.13.12-alfa", es: "Contó que Google bloqueaba sus búsquedas y no salía la casilla para seguir. Arreglado: la casilla y las fotos de la prueba se ven y se pueden pulsar, y Tachyon explica el bloqueo y ofrece otros buscadores.", en: "Reported that Google blocked searches and the checkbox to go on did not show up. Fixed: the checkbox and the test's pictures show and can be clicked, and Tachyon explains the block and offers other search engines." },
       ],

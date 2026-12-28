@@ -136,7 +136,7 @@ export const CONTENIDO = {
         lista: [
           "MorphOS 3.20 o posterior. Trae ya todo lo que hace falta.",
           "Es un programa de PowerPC, hecho para tu sistema.",
-          "Es la primera versión y solo la he probado en un emulador. Si tienes una máquina con MorphOS, cuéntame cómo te va.",
+          "Solo lo he probado en un emulador. Si tienes una máquina con MorphOS, cuéntame cómo te va.",
         ],
         instalar: "Descomprímelo y haz doble clic en Instalar.",
       },
@@ -153,9 +153,29 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Lo último",
-      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.15.0.",
+      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.16.0.",
       boton: "Novedades",
       lista: [
+        {
+          estado: "Más rápido",
+          titulo: "YouTube, ligero en el Amiga",
+          texto: "Tachyon hace su propia página de YouTube, con el buscador, el vídeo y las listas. En un Amiga emulado, la de un vídeo sale en unos 4 segundos, cuando antes hacían falta minutos. La idea y la receta son de DeltaSoft-Amiga.",
+        },
+        {
+          estado: "Mejor",
+          titulo: "Menos memoria",
+          texto: "Las páginas grandes ocupan alrededor de un 30 % menos. Si una no cabe, se queda a medias y Tachyon lo dice. Antes podía parar el Amiga entero.",
+        },
+        {
+          estado: "Arreglado",
+          titulo: "YouTube, tras el aviso de cookies",
+          texto: "La portada se quedaba en blanco al contestar. Lo contó Miguel, de C= Amiga Factory.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Los ajustes se guardan siempre",
+          texto: "Si Tachyon está en un disco donde no se puede escribir, guarda sus cosas en ENVARC:Tachyon.",
+        },
         {
           estado: "Arreglado",
           titulo: "AmiSSL 6 ya no cuelga el Amiga",
@@ -164,7 +184,7 @@ export const CONTENIDO = {
         {
           estado: "Arreglado",
           titulo: "YouTube vuelve a funcionar",
-          texto: "Se ven los vídeos y los cortos, en todos los sistemas. En el Amiga, hasta 360p, y la página tarda lo suyo en estar lista. Lo contó DeltaSoft-Amiga.",
+          texto: "Se ven los vídeos y los cortos, en todos los sistemas. En el Amiga, hasta 360p. Lo contó DeltaSoft-Amiga.",
         },
         {
           estado: "Nuevo",
@@ -254,7 +274,7 @@ export const CONTENIDO = {
         titulo: "Lo que todavía no hace",
         lista: [
           "Las páginas grandes, como Wikipedia, tardan bastante en un Amiga lento.",
-          "YouTube va lento en un Amiga: la página de un vídeo tarda uno o dos minutos en estar lista.",
+          "En el Amiga, la página ligera de YouTube no trae comentarios, y su portada no enseña vídeos: hay que buscarlos.",
           "En una máquina real no lo he probado, ni en un Amiga clásico ni con AmigaOS 4 o MorphOS.",
           "Las traducciones, salvo la castellana, no las ha repasado nadie que hable el idioma.",
         ],
@@ -374,7 +394,7 @@ export const CONTENIDO = {
         lista: [
           "MorphOS 3.20 or later. It already comes with everything you need.",
           "It's a PowerPC program, made for your system.",
-          "It's the first version and I've only tried it on an emulator. If you have a MorphOS machine, tell me how it goes.",
+          "I've only tried it on an emulator. If you have a MorphOS machine, tell me how it goes.",
         ],
         instalar: "Unpack it and double-click Instalar.",
       },
@@ -391,9 +411,29 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Latest",
-      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.15.0.",
+      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.16.0.",
       boton: "What's new",
       lista: [
+        {
+          estado: "Faster",
+          titulo: "YouTube, light on the Amiga",
+          texto: "Tachyon builds its own YouTube page, with the search box, the video and the lists. On an emulated Amiga, a video page is ready in about 4 seconds, where it used to take minutes. The idea and the recipe are DeltaSoft-Amiga's.",
+        },
+        {
+          estado: "Better",
+          titulo: "Less memory",
+          texto: "Large pages take about 30% less. If one does not fit, it stops halfway and Tachyon tells you. Before, it could bring the whole Amiga to a halt.",
+        },
+        {
+          estado: "Fixed",
+          titulo: "YouTube, after the cookie notice",
+          texto: "The front page went blank when you answered it. Miguel, from C= Amiga Factory, reported it.",
+        },
+        {
+          estado: "New",
+          titulo: "Settings are always kept",
+          texto: "If Tachyon is on a disk it cannot write to, it keeps its files in ENVARC:Tachyon.",
+        },
         {
           estado: "Fixed",
           titulo: "AmiSSL 6 no longer hangs the Amiga",
@@ -402,7 +442,7 @@ export const CONTENIDO = {
         {
           estado: "Fixed",
           titulo: "YouTube works again",
-          texto: "Videos and Shorts play on every system. On the Amiga, up to 360p, and the page takes its time to be ready. Reported by DeltaSoft-Amiga.",
+          texto: "Videos and Shorts play on every system. On the Amiga, up to 360p. Reported by DeltaSoft-Amiga.",
         },
         {
           estado: "New",
@@ -492,7 +532,7 @@ export const CONTENIDO = {
         titulo: "What it can't do yet",
         lista: [
           "Big pages, like Wikipedia, take a while on a slow Amiga.",
-          "YouTube is slow on an Amiga: a video page takes a minute or two to be ready.",
+          "On the Amiga, the light YouTube page has no comments, and its front page shows no videos: you have to search for them.",
           "I haven't tried it on a real machine, neither a classic Amiga nor one with AmigaOS 4 or MorphOS.",
           "Apart from Spanish, nobody who speaks the language has checked the translations.",
         ],
