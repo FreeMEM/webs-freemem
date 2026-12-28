@@ -36,7 +36,7 @@ export const CONTENIDO = {
     portada: {
       titulo: "La web de hoy, en tu Amiga.",
       texto:
-        "Tachyon es un navegador hecho para el Amiga. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Funciona en el Amiga clásico, en AmigaOS 4, en Linux y en Windows, y ahora también en MorphOS.",
+        "Tachyon (Taquión) es un navegador hecho para el Amiga. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Funciona en el Amiga clásico, en AmigaOS 4, en Linux y en Windows, y ahora también en MorphOS.",
       descargar: "Descargar para AmigaOS 3",
       descargarOs4: "Descargar para AmigaOS 4",
       descargarMos: "Descargar para MorphOS",
