@@ -24,7 +24,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 # Otras descargas de la misma release que la web enseña (además de la principal): su nombre (o un patrón, si lleva la
 # versión), con su dirección y tamaño
 OTROS = {
-    "tachyon": ["tachyon-os4.lha", "Tachyon-linux-x64.tar.gz", "Tachyon-linux-arm64.tar.gz", "Tachyon-windows-x64.zip"],
+    "tachyon": ["tachyon-os4.lha", "tachyon-mos.lha", "Tachyon-linux-x64.tar.gz", "Tachyon-linux-arm64.tar.gz", "Tachyon-windows-x64.zip"],
 }
 
 # Una segunda release que enseña una web, en otro fichero de su src/: la web de Dash da a bajar la extensión de VS Code

@@ -1,7 +1,7 @@
 import type { Idioma } from "retro";
 
 /**
- * Tachyon frente a los otros dos navegadores nuevos del Amiga clásico. Contrastado el 27/12/2026 con lo que publica
+ * Tachyon frente a los otros dos navegadores nuevos del Amiga clásico. Contrastado el 27/12/2026 (Tachyon, el 28) con lo que publica
  * cada autor: el readme de Amelinium 2.1.5 (juen.in; en Aminet, la 2.1.4), el de AmiFire 0.9.655 (Aminet) y la web de
  * AmiFire (eterror.pl/amifire). Lo que su readme ya no dice se ha quitado. Lo que un autor afirma sin
  * más prueba va con "según su autor". Al cambiar de versión cualquiera de los tres, se repasa entera.
@@ -27,12 +27,12 @@ export const COMPARATIVA = {
     aspecto: "",
     web: "Web",
     nota:
-      "Comparados el 27 de diciembre de 2026 con lo que publica cada autor: Tachyon 0.14.4 beta, Amelinium 2.1.5 (la de su web; en Aminet está la 2.1.4) y AmiFire 0.9.655 beta. Los tres avanzan cada semana. Si ves algo mal, avísame.",
+      "Comparados el 27 de diciembre de 2026 con lo que publica cada autor: Tachyon 0.15.0 beta (del 28), Amelinium 2.1.5 (la de su web; en Aminet está la 2.1.4) y AmiFire 0.9.655 beta. Los tres avanzan cada semana. Si ves algo mal, avísame.",
     filas: [
-      ["Versión", "0.14.4 beta", "2.1.5", "0.9.655 beta"],
+      ["Versión", "0.15.0 beta", "2.1.5", "0.9.655 beta"],
       [
         "Máquinas",
-        "68020 con FPU o mejor y AmigaOS 3.x. AmigaOS 4, nativo. También Linux (PC y Raspberry Pi) y Windows.",
+        "68020 con FPU o mejor y AmigaOS 3.x. AmigaOS 4 y MorphOS, nativo. También Linux (PC y Raspberry Pi) y Windows.",
         "Desde un 68000, con una versión mínima para AmigaOS 1.3. Versiones para AmigaOS 4, MorphOS, WarpOS, PowerUP y AROS (también en Raspberry Pi), y una experimental para Windows.",
         "68020 o mejor (hay una versión para 68000), AmigaOS 3.1 o posterior y 8 MB de Fast. MorphOS, nativo. AROS, experimental. La de AmigaOS 4 nativa, en preparación.",
       ],
@@ -57,7 +57,7 @@ export const COMPARATIVA = {
       ],
       [
         "HTTPS",
-        "AmiSSL 5 (en AmigaOS 4, la 6), y comprueba el certificado del servidor.",
+        "AmiSSL 5 o 6 (en AmigaOS 4, la 6; en MorphOS, la OpenSSL del sistema), y comprueba el certificado del servidor.",
         "AmiSSL 5 o 6, o TLS propio. Con AmiSSL se le puede pedir que compruebe el certificado; si no, no lo comprueba, y su autor lo avisa.",
         "AmiSSL 5. En MorphOS, OpenSSL incluido.",
       ],
@@ -70,7 +70,7 @@ export const COMPARATIVA = {
       ["Fuentes de las webs", "TTF, OTF, WOFF y WOFF2.", "TTF y WOFF. WOFF2 y OTF con un complemento.", "Su readme no lo dice."],
       [
         "Vídeo y sonido",
-        "Vídeo con sus controles, saltos y pantalla completa: a 360p en el Amiga y a 720p en un PC. YouTube abre, pero en el Amiga va muy lento.",
+        "Vídeo con sus controles, saltos y pantalla completa: a 360p en el Amiga y a 720p en un PC. YouTube, vídeos y cortos, aunque en el Amiga la página tarda en estar lista.",
         "MP4 desde un 68040. YouTube, en su propio reproductor, en las versiones con JavaScript. Hasta 1080p si la CPU llega.",
         "MP4 en los Amiga más rápidos y YouTube sin JavaScript, según su web. Radio por internet con un complemento.",
       ],
@@ -98,12 +98,12 @@ export const COMPARATIVA = {
     aspecto: "",
     web: "Website",
     nota:
-      "Compared on 27 December 2026, going by what each author publishes: Tachyon 0.14.4 beta, Amelinium 2.1.5 (from its website; Aminet has 2.1.4) and AmiFire 0.9.655 beta. All three move forward every week. If you spot a mistake, let me know.",
+      "Compared on 27 December 2026, going by what each author publishes: Tachyon 0.15.0 beta (from the 28th), Amelinium 2.1.5 (from its website; Aminet has 2.1.4) and AmiFire 0.9.655 beta. All three move forward every week. If you spot a mistake, let me know.",
     filas: [
-      ["Version", "0.14.4 beta", "2.1.5", "0.9.655 beta"],
+      ["Version", "0.15.0 beta", "2.1.5", "0.9.655 beta"],
       [
         "Machines",
-        "68020 with FPU or better and AmigaOS 3.x. AmigaOS 4, native. Also Linux (PC and Raspberry Pi) and Windows.",
+        "68020 with FPU or better and AmigaOS 3.x. AmigaOS 4 and MorphOS, native. Also Linux (PC and Raspberry Pi) and Windows.",
         "From a 68000, with a minimal build for AmigaOS 1.3. Builds for AmigaOS 4, MorphOS, WarpOS, PowerUP and AROS (Raspberry Pi too), plus an experimental one for Windows.",
         "68020 or better (there's a 68000 build), AmigaOS 3.1 or later and 8 MB of Fast RAM. MorphOS, native. AROS, experimental. A native AmigaOS 4 build is on its way.",
       ],
@@ -128,7 +128,7 @@ export const COMPARATIVA = {
       ],
       [
         "HTTPS",
-        "AmiSSL 5 (6 on AmigaOS 4), and it checks the server's certificate.",
+        "AmiSSL 5 or 6 (6 on AmigaOS 4; the system's OpenSSL on MorphOS), and it checks the server's certificate.",
         "AmiSSL 5 or 6, or built-in TLS. With AmiSSL it can be told to check the certificate; otherwise it doesn't, and its author says so.",
         "AmiSSL 5. On MorphOS, built-in OpenSSL.",
       ],
@@ -141,7 +141,7 @@ export const COMPARATIVA = {
       ["Web fonts", "TTF, OTF, WOFF and WOFF2.", "TTF and WOFF. WOFF2 and OTF with an add-on.", "Its readme doesn't say."],
       [
         "Video and sound",
-        "Video with controls, seeking and full screen: 360p on the Amiga, 720p on a PC. YouTube opens, but on the Amiga it's very slow.",
+        "Video with controls, seeking and full screen: 360p on the Amiga, 720p on a PC. YouTube, videos and Shorts, though on the Amiga the page takes a while to be ready.",
         "MP4 from a 68040. YouTube, in its own player, in the builds with JavaScript. Up to 1080p if the CPU keeps up.",
         "MP4 on faster Amigas and YouTube without JavaScript, says its website. Internet radio with an add-on.",
       ],

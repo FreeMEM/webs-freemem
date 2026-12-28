@@ -12,6 +12,7 @@ export const DESCARGA = version.descarga;
 export const OTRAS = (
   [
     { fichero: "tachyon-os4.lha", es: "AmigaOS 4", en: "AmigaOS 4" },
+    { fichero: "tachyon-mos.lha", es: "MorphOS", en: "MorphOS" },
     { fichero: "Tachyon-linux-x64.tar.gz", es: "Linux (PC)", en: "Linux (PC)" },
     { fichero: "Tachyon-linux-arm64.tar.gz", es: "Linux ARM64 (Raspberry Pi)", en: "Linux ARM64 (Raspberry Pi)" },
     { fichero: "Tachyon-windows-x64.zip", es: "Windows", en: "Windows" },
@@ -29,15 +30,16 @@ export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
 
 export const CONTENIDO = {
   es: {
-    titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3 y 4), Linux y Windows",
+    titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3 y 4, MorphOS), Linux y Windows",
     descripcion:
-      "Navegador web para el Amiga clásico y AmigaOS 4, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En beta.",
+      "Navegador web para el Amiga clásico, AmigaOS 4 y MorphOS, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En beta.",
     portada: {
       titulo: "La web de hoy, en tu Amiga.",
       texto:
-        "Tachyon es un navegador hecho para el Amiga. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Funciona en el Amiga clásico, en Linux y en Windows, y ahora también en AmigaOS 4.",
+        "Tachyon es un navegador hecho para el Amiga. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Funciona en el Amiga clásico, en AmigaOS 4, en Linux y en Windows, y ahora también en MorphOS.",
       descargar: "Descargar para AmigaOS 3",
       descargarOs4: "Descargar para AmigaOS 4",
+      descargarMos: "Descargar para MorphOS",
       otras: "También para",
       peso: `Versión ${VERSION}, ${tamano(version.bytes, "es")}`,
       beta: "Está en beta. Todavía hay páginas que tardan o salen mal.",
@@ -99,10 +101,10 @@ export const CONTENIDO = {
       texto: "Medio minuto en AmigaOS 4, y unos segundos en un Amiga clásico y en un PC.",
     },
     tres: {
-      titulo: "Un navegador, cuatro sistemas",
+      titulo: "Un navegador, cinco sistemas",
       texto: [
         "Tachyon está escrito en Dash, un lenguaje que hice para programar el Amiga sin pelearme con C.",
-        "El mismo código sale para el Amiga clásico, para AmigaOS 4, para Linux y para Windows. Lo que arreglo en uno llega a los cuatro.",
+        "El mismo código sale para el Amiga clásico, para AmigaOS 4, para MorphOS, para Linux y para Windows. Lo que arreglo en uno llega a los cinco.",
       ],
       enlace: "Conoce Dash",
     },
@@ -114,7 +116,7 @@ export const CONTENIDO = {
           "AmigaOS 3.2. También valen 3.5 y 3.9.",
           "Un 68020 con FPU o algo mejor. Con tarjeta gráfica se disfruta mucho más.",
           "Memoria Fast. Las webs de hoy piden decenas de megas.",
-          "MUI, una pila TCP/IP y AmiSSL 5.1.",
+          "MUI, una pila TCP/IP y AmiSSL 5.1 o posterior. La 6 también vale, desde la 0.15.0.",
         ],
         instalar: "Descomprímelo y haz doble clic en Instalar. Si ya lo tienes, pulsa el icono verde que sale arriba a la derecha.",
       },
@@ -129,6 +131,15 @@ export const CONTENIDO = {
         instalar: "Descomprímelo y haz doble clic en Instalar.",
         amissl: "AmiSSL para AmigaOS 4, en Aminet",
       },
+      mos: {
+        titulo: "Para MorphOS",
+        lista: [
+          "MorphOS 3.20 o posterior. Trae ya todo lo que hace falta.",
+          "Es un programa de PowerPC, hecho para tu sistema.",
+          "Es la primera versión y solo la he probado en un emulador. Si tienes una máquina con MorphOS, cuéntame cómo te va.",
+        ],
+        instalar: "Descomprímelo y haz doble clic en Instalar.",
+      },
       linux: {
         titulo: "Para Linux",
         texto: "Un PC de 64 bits o una Raspberry Pi. Descomprímelo y abre tachyon.",
@@ -142,9 +153,29 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Lo último",
-      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.14.4.",
+      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.15.0.",
       boton: "Novedades",
       lista: [
+        {
+          estado: "Arreglado",
+          titulo: "AmiSSL 6 ya no cuelga el Amiga",
+          texto: "Con la 0.14.4 y AmiSSL 6, el Amiga clásico se quedaba parado al abrir Tachyon. Si es tu caso, no se puede actualizar desde el programa: baja tachyon.lha de aquí y ejecuta Instalar. Lo contó Ferrán García.",
+        },
+        {
+          estado: "Arreglado",
+          titulo: "YouTube vuelve a funcionar",
+          texto: "Se ven los vídeos y los cortos, en todos los sistemas. En el Amiga, hasta 360p, y la página tarda lo suyo en estar lista. Lo contó DeltaSoft-Amiga.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Tachyon en MorphOS",
+          texto: "La primera versión, con su instalador. Hace falta MorphOS 3.20 o posterior.",
+        },
+        {
+          estado: "Nuevo",
+          titulo: "Lector de noticias",
+          texto: "Sigue las webs que tengan RSS y lee lo nuevo de todas en una sola página.",
+        },
         {
           estado: "Nuevo",
           titulo: "Tachyon en AmigaOS 4",
@@ -223,8 +254,8 @@ export const CONTENIDO = {
         titulo: "Lo que todavía no hace",
         lista: [
           "Las páginas grandes, como Wikipedia, tardan bastante en un Amiga lento.",
-          "YouTube abre, pero en un Amiga va muy lento.",
-          "En una máquina real no lo he probado, ni en un Amiga clásico ni en uno con AmigaOS 4.",
+          "YouTube va lento en un Amiga: la página de un vídeo tarda uno o dos minutos en estar lista.",
+          "En una máquina real no lo he probado, ni en un Amiga clásico ni con AmigaOS 4 o MorphOS.",
           "Las traducciones, salvo la castellana, no las ha repasado nadie que hable el idioma.",
         ],
         informe:
@@ -239,15 +270,16 @@ export const CONTENIDO = {
     ],
   },
   en: {
-    titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3 and 4), Linux and Windows",
+    titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3 and 4, MorphOS), Linux and Windows",
     descripcion:
-      "A web browser for the classic Amiga and AmigaOS 4, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In beta.",
+      "A web browser for the classic Amiga, AmigaOS 4 and MorphOS, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In beta.",
     portada: {
       titulo: "Today's web, on your Amiga.",
       texto:
-        "Tachyon is a web browser made for the Amiga. It opens your old forums, Aminet and GitHub, with HTTPS and JavaScript. It runs on the classic Amiga, Linux and Windows, and now on AmigaOS 4 too.",
+        "Tachyon is a web browser made for the Amiga. It opens your old forums, Aminet and GitHub, with HTTPS and JavaScript. It runs on the classic Amiga, AmigaOS 4, Linux and Windows, and now on MorphOS too.",
       descargar: "Download for AmigaOS 3",
       descargarOs4: "Download for AmigaOS 4",
+      descargarMos: "Download for MorphOS",
       otras: "Also for",
       peso: `Version ${VERSION}, ${tamano(version.bytes, "en")}`,
       beta: "It's in beta. Some pages are still slow or look wrong.",
@@ -307,10 +339,10 @@ export const CONTENIDO = {
       texto: "Half a minute on AmigaOS 4, and a few seconds on a classic Amiga and on a PC.",
     },
     tres: {
-      titulo: "One browser, four systems",
+      titulo: "One browser, five systems",
       texto: [
         "Tachyon is written in Dash, a language I made to program the Amiga without fighting C.",
-        "The same code builds for the classic Amiga, AmigaOS 4, Linux and Windows. Whatever I fix in one reaches all four.",
+        "The same code builds for the classic Amiga, AmigaOS 4, MorphOS, Linux and Windows. Whatever I fix in one reaches all five.",
       ],
       enlace: "Meet Dash",
     },
@@ -322,7 +354,7 @@ export const CONTENIDO = {
           "AmigaOS 3.2. 3.5 and 3.9 work too.",
           "A 68020 with an FPU or better. It's much nicer with a graphics card.",
           "Fast RAM. Today's sites need tens of megabytes.",
-          "MUI, a TCP/IP stack and AmiSSL 5.1.",
+          "MUI, a TCP/IP stack and AmiSSL 5.1 or later. Version 6 works too, from 0.15.0 on.",
         ],
         instalar: "Unpack it and double-click Instalar. If you already have it, click the green icon at the top right.",
       },
@@ -337,6 +369,15 @@ export const CONTENIDO = {
         instalar: "Unpack it and double-click Instalar.",
         amissl: "AmiSSL for AmigaOS 4, on Aminet",
       },
+      mos: {
+        titulo: "For MorphOS",
+        lista: [
+          "MorphOS 3.20 or later. It already comes with everything you need.",
+          "It's a PowerPC program, made for your system.",
+          "It's the first version and I've only tried it on an emulator. If you have a MorphOS machine, tell me how it goes.",
+        ],
+        instalar: "Unpack it and double-click Instalar.",
+      },
       linux: {
         titulo: "For Linux",
         texto: "A 64-bit PC or a Raspberry Pi. Unpack it and open tachyon.",
@@ -350,9 +391,29 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Latest",
-      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.14.4.",
+      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.15.0.",
       boton: "What's new",
       lista: [
+        {
+          estado: "Fixed",
+          titulo: "AmiSSL 6 no longer hangs the Amiga",
+          texto: "With 0.14.4 and AmiSSL 6, the classic Amiga froze when you opened Tachyon. If that's you, you can't update from the program itself: download tachyon.lha from here and run Instalar. Reported by Ferrán García.",
+        },
+        {
+          estado: "Fixed",
+          titulo: "YouTube works again",
+          texto: "Videos and Shorts play on every system. On the Amiga, up to 360p, and the page takes its time to be ready. Reported by DeltaSoft-Amiga.",
+        },
+        {
+          estado: "New",
+          titulo: "Tachyon on MorphOS",
+          texto: "The first version, with its own installer. It needs MorphOS 3.20 or later.",
+        },
+        {
+          estado: "New",
+          titulo: "News reader",
+          texto: "Follow the sites that have RSS and read what's new on all of them on a single page.",
+        },
         {
           estado: "New",
           titulo: "Tachyon on AmigaOS 4",
@@ -431,8 +492,8 @@ export const CONTENIDO = {
         titulo: "What it can't do yet",
         lista: [
           "Big pages, like Wikipedia, take a while on a slow Amiga.",
-          "YouTube opens, but on an Amiga it's very slow.",
-          "I haven't tried it on a real machine, neither a classic Amiga nor one with AmigaOS 4.",
+          "YouTube is slow on an Amiga: a video page takes a minute or two to be ready.",
+          "I haven't tried it on a real machine, neither a classic Amiga nor one with AmigaOS 4 or MorphOS.",
           "Apart from Spanish, nobody who speaks the language has checked the translations.",
         ],
         informe: "If something goes wrong, the Project menu has Send debug report. It shows you what it will send first.",

@@ -23,7 +23,7 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
     url: `${BASE}${raiz}`,
     descarga: DESCARGA,
     version: VERSION,
-    requisitos: "AmigaOS 3.2 (3.5/3.9), 68020+FPU, MUI 3.8/5, TCP/IP, AmiSSL 5.1+; AmigaOS 4.1, AmiSSL 6.2+; Linux x86-64/ARM64; Windows 10/11 x64",
+    requisitos: "AmigaOS 3.2 (3.5/3.9), 68020+FPU, MUI 3.8/5, TCP/IP, AmiSSL 5.1+; AmigaOS 4.1, AmiSSL 6.2+; MorphOS 3.20+; Linux x86-64/ARM64; Windows 10/11 x64",
     imagen: `${BASE}/og.png`,
     idioma,
     codigo: REPO,
@@ -32,7 +32,8 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
   const pantallas: Pantalla[] = ESCENAS.map((e) => ({ ...e, ...t.portada.pantallas[e.id] }));
   const cortos = CORTOS.filter((c) => c.idiomas.includes(idioma));
   const os4 = OTRAS.find((o) => o.fichero === "tachyon-os4.lha")!;
-  const escritorio = OTRAS.filter((o) => o !== os4);
+  const mos = OTRAS.find((o) => o.fichero === "tachyon-mos.lha")!;
+  const escritorio = OTRAS.filter((o) => o !== os4 && o !== mos);
   const linux = OTRAS.filter((o) => o.fichero.startsWith("Tachyon-linux"));
   const windows = OTRAS.filter((o) => o.fichero.startsWith("Tachyon-windows"));
 
@@ -56,6 +57,9 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
               </a>
               <a className="boton" href={os4.descarga}>
                 {t.portada.descargarOs4}
+              </a>
+              <a className="boton" href={mos.descarga}>
+                {t.portada.descargarMos}
               </a>
             </div>
             <p className="peso">
@@ -123,13 +127,14 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
           </div>
           <div className="tres-dibujo" aria-hidden="true">
             <svg className="tres-lineas" viewBox="0 0 100 100" preserveAspectRatio="none">
-              {[7.5, 35.8, 64.2, 92.5].map((y) => (
+              {[7.5, 28.75, 50, 71.25, 92.5].map((y) => (
                 <line key={y} x1="0" y1="50" x2="100" y2={y} vectorEffect="non-scaling-stroke" />
               ))}
             </svg>
             <span className="tres-origen">Dash</span>
             <span className="tres-destino d-amiga">AmigaOS 3</span>
             <span className="tres-destino d-os4">AmigaOS 4</span>
+            <span className="tres-destino d-mos">MorphOS</span>
             <span className="tres-destino d-linux">Linux</span>
             <span className="tres-destino d-windows">Windows</span>
           </div>
@@ -162,6 +167,18 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
               </p>
               <a className="boton" href={os4.descarga}>
                 {t.portada.descargarOs4}
+              </a>
+            </div>
+            <div className="sistema sistema-amiga">
+              <h3>{t.descarga.mos.titulo}</h3>
+              <ul>
+                {t.descarga.mos.lista.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+              <p>{t.descarga.mos.instalar}</p>
+              <a className="boton" href={mos.descarga}>
+                {t.portada.descargarMos}
               </a>
             </div>
             <div className="sistema">

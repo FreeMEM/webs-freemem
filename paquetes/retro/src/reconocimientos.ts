@@ -280,6 +280,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "DeltaSoft-Amiga",
       aportes: [
+        { version: "0.15.0-beta", es: "Avisó de que muchos vídeos de YouTube no se veían. Arreglado: se reproducen los vídeos y los cortos.", en: "Reported that many YouTube videos did not play. Fixed: videos and Shorts play." },
         { version: "0.14.4-beta", es: "Contó siete fallos y mandó hecho el arreglo de uno. El peor podía colgar el Amiga entero al pulsar un enlace y luego una tecla de cursor.", en: "Reported seven bugs and sent one of the fixes ready-made. The worst could hang the whole Amiga when you clicked a link and then pressed a cursor key." },
         { version: "0.14.0-beta", es: "Mandó hecho el arreglo de las descargas que el servidor corta a medias: ya no salen estropeadas.", en: "Sent a ready-made fix for downloads that the server cuts off: they no longer come out damaged." },
       ],
@@ -341,6 +342,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "0.15.0-beta", es: "Contó que con la 0.14.4 y AmiSSL 6 el Amiga entero se quedaba parado al abrir Tachyon. Arreglado.", en: "Reported that with 0.14.4 and AmiSSL 6 the whole Amiga froze when opening Tachyon. Fixed." },
         { version: "0.9.6", es: "Avisó de que no se podía pegar en la barra de direcciones. Arreglado: Amiga-V o el menú Proyecto pegan donde está el cursor, también con MUI 3.8.", en: "Reported that pasting in the address bar did not work. Fixed: Amiga-V or the Project menu paste at the cursor, also with MUI 3.8." },
         { version: "0.9.3", es: "Abrir ficheros del disco desde el menú (Amiga-O) y soltando su icono en la ventana.", en: "Opening files from disk from the menu (Amiga-O) and by dropping their icon on the window." },
         { version: "0.9.1", es: "Guardar un enlace o la página como fichero, para bajarse también los .readme de Aminet.", en: "Saving a link or the page as a file, to download Aminet's .readme files too." },

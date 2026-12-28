@@ -533,14 +533,21 @@ h3 {
 }
 
 .d-os4 {
-  top: 35.8%;
+  top: 28.75%;
+  translate: 0 -50%;
+  background: var(--wb-azul);
+  color: var(--blanco);
+}
+
+.d-mos {
+  top: 50%;
   translate: 0 -50%;
   background: var(--wb-azul);
   color: var(--blanco);
 }
 
 .d-linux {
-  top: 64.2%;
+  top: 71.25%;
   translate: 0 -50%;
 }
 
