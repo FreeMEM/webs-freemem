@@ -457,12 +457,6 @@ h3 {
   margin: 0 auto 2.5rem;
 }
 
-.video-ancho {
-  max-width: 60rem;
-  margin: 0 auto 3rem;
-  border: 2px solid var(--gris);
-}
-
 .cortos-fila {
   display: flex;
   justify-content: center;

@@ -1,6 +1,6 @@
 import { Gracias, Cabecera, Novedades, Pie, VideoYouTube, datosPrograma, tamano, type Idioma } from "retro";
 
-import { BASE, CONTENIDO, CORTOS, DESCARGA, OTRAS, RELEASE, REPO, VERSION, VIDEO, VIDEO_MOS } from "./contenido";
+import { BASE, CONTENIDO, CORTOS, DESCARGA, OTRAS, RELEASE, REPO, VERSION, VIDEO } from "./contenido";
 import { Comparativa } from "./Comparativa";
 import { Escenario, type Pantalla } from "./Escenario";
 
@@ -110,9 +110,6 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
           <section className="cortos" aria-labelledby="cortos">
             <h2 id="cortos">{t.cortos.titulo}</h2>
             <p>{t.cortos.texto}</p>
-            <div className="video-ancho">
-              <VideoYouTube id={VIDEO_MOS} titulo={t.cortos.mos} portada="/imagenes/video-mos.jpg" textoBoton={t.curiosos.video.boton} />
-            </div>
             <div className="cortos-fila">
               {cortos.map((c) => (
                 <video key={c.video} className="corto" src={c.video} poster={c.portada} controls playsInline preload="none" width={1080} height={1920} />
