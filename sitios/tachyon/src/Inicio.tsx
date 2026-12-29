@@ -1,6 +1,6 @@
 import { Gracias, Cabecera, Novedades, Pie, VideoYouTube, datosPrograma, tamano, type Idioma } from "retro";
 
-import { BASE, CONTENIDO, CORTOS, DESCARGA, OTRAS, RELEASE, REPO, VERSION, VIDEO } from "./contenido";
+import { BASE, CONTENIDO, CORTOS, DESCARGA, OTRAS, RELEASE, REPO, VERSION, VIDEO, VIDEO_MOS } from "./contenido";
 import { Comparativa } from "./Comparativa";
 import { Escenario, type Pantalla } from "./Escenario";
 
@@ -10,6 +10,7 @@ const BARRAS = [28, 205, 35, 320, 190, 45, 260];
 const ESCENAS: Omit<Pantalla, "nombre" | "pie">[] = [
   { id: "amiga", imagen: "/imagenes/escena-amiga.webp", ancho: 1280, alto: 1024 },
   { id: "os4", imagen: "/imagenes/escena-os4.webp", ancho: 1381, alto: 810 },
+  { id: "mos", imagen: "/imagenes/escena-mos.webp", ancho: 1381, alto: 728 },
   { id: "linux", imagen: "/imagenes/escena-linux.webp", ancho: 983, alto: 691 },
   { id: "windows", imagen: "/imagenes/escena-windows.webp", ancho: 1280, alto: 675 },
 ];
@@ -23,7 +24,7 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
     url: `${BASE}${raiz}`,
     descarga: DESCARGA,
     version: VERSION,
-    requisitos: "AmigaOS 3.2 (3.5/3.9), 68020+FPU, MUI 3.8/5, TCP/IP, AmiSSL 5.1+; AmigaOS 4.1, AmiSSL 6.2+; MorphOS 3.20+; Linux x86-64/ARM64; Windows 10/11 x64",
+    requisitos: "AmigaOS 3.2 (3.5/3.9), 68020+FPU, MUI 3.8/5, TCP/IP, AmiSSL 5.1+; AmigaOS 4.1 (native PowerPC), AmiSSL 6.2+; MorphOS 3.20+ (native PowerPC); Linux x86-64/ARM64; Windows 10/11 x64",
     imagen: `${BASE}/og.png`,
     idioma,
     codigo: REPO,
@@ -109,6 +110,9 @@ export function Inicio({ idioma }: { idioma: Idioma }) {
           <section className="cortos" aria-labelledby="cortos">
             <h2 id="cortos">{t.cortos.titulo}</h2>
             <p>{t.cortos.texto}</p>
+            <div className="video-ancho">
+              <VideoYouTube id={VIDEO_MOS} titulo={t.cortos.mos} portada="/imagenes/video-mos.jpg" textoBoton={t.curiosos.video.boton} />
+            </div>
             <div className="cortos-fila">
               {cortos.map((c) => (
                 <video key={c.video} className="corto" src={c.video} poster={c.portada} controls playsInline preload="none" width={1080} height={1920} />

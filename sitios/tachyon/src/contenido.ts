@@ -21,6 +21,8 @@ export const OTRAS = (
 export const BASE = "https://tachyon.freemem.space";
 /** El vídeo de YouTube, uno por idioma (el mismo montaje, con sus subtítulos y rótulos en cada uno). */
 export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<Idioma, string>;
+/** El vídeo de MorphOS: el mismo para los dos idiomas (rótulos en inglés, subtítulos en los dos). */
+export const VIDEO_MOS = "LC5rklhMwQ0";
 
 /** Los vídeos cortos (verticales), en public/videos. */
 export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
@@ -32,21 +34,22 @@ export const CONTENIDO = {
   es: {
     titulo: "Tachyon: navegador web moderno para Amiga (AmigaOS 3 y 4, MorphOS), Linux y Windows",
     descripcion:
-      "Navegador web para el Amiga clásico, AmigaOS 4 y MorphOS, y también para Linux y Windows. Abre los foros y las webs de la comunidad Amiga, Aminet y GitHub. Libre y escrito en Dash. En beta.",
+      "Navegador web para el Amiga clásico (68k) y, nativo de PowerPC, para AmigaOS 4 y MorphOS. También para Linux (x86-64 y ARM64) y Windows. Abre los foros de Amiga, Aminet y GitHub. Libre y escrito en Dash. En beta.",
     portada: {
       titulo: "La web de hoy, en tu Amiga.",
       texto:
-        "Tachyon (Taquión) es un navegador hecho para el Amiga. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. Funciona en el Amiga clásico, en AmigaOS 4, en Linux y en Windows, y ahora también en MorphOS.",
+        "Tachyon (Taquión) es un navegador hecho para el Amiga. Abre los foros de siempre, Aminet y GitHub, con HTTPS y JavaScript. En AmigaOS 4 y en MorphOS es un programa nativo de PowerPC; en el Amiga clásico, de 68k. También funciona en Linux (x86-64 y ARM64) y en Windows.",
       descargar: "Descargar para AmigaOS 3",
       descargarOs4: "Descargar para AmigaOS 4",
       descargarMos: "Descargar para MorphOS",
       otras: "También para",
       peso: `Versión ${VERSION}, ${tamano(version.bytes, "es")}`,
       beta: "Está en beta. Todavía hay páginas que tardan o salen mal.",
-      maquinas: "Tachyon en cuatro sistemas",
+      maquinas: "Tachyon en cinco sistemas",
       pantallas: {
         amiga: { nombre: "AmigaOS 3", pie: "amigaworld.net en un Amiga con CoffinOS" },
         os4: { nombre: "AmigaOS 4", pie: "El foro English Amiga Board en AmigaOS 4" },
+        mos: { nombre: "MorphOS", pie: "La web de la NASA en MorphOS" },
         linux: { nombre: "Linux", pie: "morph.zone en Linux" },
         windows: { nombre: "Windows", pie: "Aminet en Windows" },
       },
@@ -98,13 +101,15 @@ export const CONTENIDO = {
     },
     cortos: {
       titulo: "Míralo en marcha",
-      texto: "Medio minuto en AmigaOS 4, y unos segundos en un Amiga clásico y en un PC.",
+      mos: "Tachyon en MorphOS, al lado de Wayfarer y Amelinium",
+      texto: "En MorphOS, con webs que conoce todo el mundo. Debajo, medio minuto en AmigaOS 4 y unos segundos en un Amiga clásico y en un PC.",
     },
     tres: {
       titulo: "Un navegador, cinco sistemas",
       texto: [
         "Tachyon está escrito en Dash, un lenguaje que hice para programar el Amiga sin pelearme con C.",
         "El mismo código sale para el Amiga clásico, para AmigaOS 4, para MorphOS, para Linux y para Windows. Lo que arreglo en uno llega a los cinco.",
+        "En AmigaOS 4 y MorphOS sale un programa nativo de PowerPC: no pasa por la emulación de 68k.",
       ],
       enlace: "Conoce Dash",
     },
@@ -312,21 +317,22 @@ export const CONTENIDO = {
   en: {
     titulo: "Tachyon: a modern web browser for the Amiga (AmigaOS 3 and 4, MorphOS), Linux and Windows",
     descripcion:
-      "A web browser for the classic Amiga, AmigaOS 4 and MorphOS, and for Linux and Windows too. It opens the Amiga forums and community sites, Aminet and GitHub. Free and written in Dash. In beta.",
+      "A web browser for the classic Amiga (68k) and, as a native PowerPC program, for AmigaOS 4 and MorphOS. Also for Linux (x86-64 and ARM64) and Windows. It opens the Amiga forums, Aminet and GitHub. Free and written in Dash. In beta.",
     portada: {
       titulo: "Today's web, on your Amiga.",
       texto:
-        "Tachyon is a web browser made for the Amiga. It opens your old forums, Aminet and GitHub, with HTTPS and JavaScript. It runs on the classic Amiga, AmigaOS 4, Linux and Windows, and now on MorphOS too.",
+        "Tachyon is a web browser made for the Amiga. It opens your old forums, Aminet and GitHub, with HTTPS and JavaScript. On AmigaOS 4 and MorphOS it is a native PowerPC program; on the classic Amiga, a 68k one. It also runs on Linux (x86-64 and ARM64) and Windows.",
       descargar: "Download for AmigaOS 3",
       descargarOs4: "Download for AmigaOS 4",
       descargarMos: "Download for MorphOS",
       otras: "Also for",
       peso: `Version ${VERSION}, ${tamano(version.bytes, "en")}`,
       beta: "It's in beta. Some pages are still slow or look wrong.",
-      maquinas: "Tachyon on four systems",
+      maquinas: "Tachyon on five systems",
       pantallas: {
         amiga: { nombre: "AmigaOS 3", pie: "amigaworld.net on an Amiga with CoffinOS" },
         os4: { nombre: "AmigaOS 4", pie: "The English Amiga Board forum on AmigaOS 4" },
+        mos: { nombre: "MorphOS", pie: "The NASA website on MorphOS" },
         linux: { nombre: "Linux", pie: "morph.zone on Linux" },
         windows: { nombre: "Windows", pie: "Aminet on Windows" },
       },
@@ -376,13 +382,15 @@ export const CONTENIDO = {
     },
     cortos: {
       titulo: "See it running",
-      texto: "Half a minute on AmigaOS 4, and a few seconds on a classic Amiga and on a PC.",
+      mos: "Tachyon on MorphOS, next to Wayfarer and Amelinium",
+      texto: "On MorphOS, with sites everybody knows. Below, half a minute on AmigaOS 4 and a few seconds on a classic Amiga and on a PC.",
     },
     tres: {
       titulo: "One browser, five systems",
       texto: [
         "Tachyon is written in Dash, a language I made to program the Amiga without fighting C.",
         "The same code builds for the classic Amiga, AmigaOS 4, MorphOS, Linux and Windows. Whatever I fix in one reaches all five.",
+        "On AmigaOS 4 and MorphOS you get a native PowerPC program: no 68k emulation involved.",
       ],
       enlace: "Meet Dash",
     },

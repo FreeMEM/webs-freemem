@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 export type Pantalla = {
-  id: "amiga" | "os4" | "linux" | "windows";
+  id: "amiga" | "os4" | "mos" | "linux" | "windows";
   nombre: string;
   pie: string;
   imagen: string;
@@ -11,7 +11,7 @@ export type Pantalla = {
   alto: number;
 };
 
-/** Tachyon en cuatro sistemas, cada uno con el marco de su ventana (el de los Amiga ya va en la captura). Se cambia con las pestañas. */
+/** Tachyon en cinco sistemas, cada uno con el marco de su ventana (el de los Amiga ya va en la captura). Se cambia con las pestañas. */
 export function Escenario({
   pantallas,
   etiqueta,

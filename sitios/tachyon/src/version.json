@@ -1,31 +1,31 @@
 {
- "version": "0.16.0-beta",
- "etiqueta": "v0.16.0-beta",
+ "version": "0.17.0-beta",
+ "etiqueta": "v0.17.0-beta",
  "fecha": "2026-12-28",
- "notas": "https://github.com/FreeMEM/tachyon/releases/tag/v0.16.0-beta",
- "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.16.0-beta/tachyon.lha",
+ "notas": "https://github.com/FreeMEM/tachyon/releases/tag/v0.17.0-beta",
+ "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.17.0-beta/tachyon.lha",
  "fichero": "tachyon.lha",
- "bytes": 4073619,
+ "bytes": 4091690,
  "otros": {
   "Tachyon-linux-arm64.tar.gz": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.16.0-beta/Tachyon-linux-arm64.tar.gz",
-   "bytes": 11836805
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.17.0-beta/Tachyon-linux-arm64.tar.gz",
+   "bytes": 11857831
   },
   "Tachyon-linux-x64.tar.gz": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.16.0-beta/Tachyon-linux-x64.tar.gz",
-   "bytes": 11959938
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.17.0-beta/Tachyon-linux-x64.tar.gz",
+   "bytes": 11981119
   },
   "tachyon-mos.lha": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.16.0-beta/tachyon-mos.lha",
-   "bytes": 5406973
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.17.0-beta/tachyon-mos.lha",
+   "bytes": 5436793
   },
   "tachyon-os4.lha": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.16.0-beta/tachyon-os4.lha",
-   "bytes": 6051819
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.17.0-beta/tachyon-os4.lha",
+   "bytes": 6088761
   },
   "Tachyon-windows-x64.zip": {
-   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.16.0-beta/Tachyon-windows-x64.zip",
-   "bytes": 12641583
+   "descarga": "https://github.com/FreeMEM/tachyon/releases/download/v0.17.0-beta/Tachyon-windows-x64.zip",
+   "bytes": 12662818
   }
  }
 }
