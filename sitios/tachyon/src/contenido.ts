@@ -131,7 +131,7 @@ export const CONTENIDO = {
           "AmigaOS 4.1. Ya trae MUI y la pila TCP/IP.",
           "AmiSSL 6.2 o posterior, para las webs con HTTPS. La que viene con el sistema es antigua y no sirve.",
           "Es un programa de PowerPC, hecho para tu sistema.",
-          "Aún no se ha probado en una máquina real. Si tienes una, cuéntame cómo te va.",
+          "Ya funciona en una máquina real, un Sam460ex. Si tienes otra, cuéntame cómo te va.",
         ],
         instalar: "Descomprímelo y haz doble clic en Instalar.",
         amissl: "AmiSSL para AmigaOS 4, en Aminet",
@@ -141,7 +141,7 @@ export const CONTENIDO = {
         lista: [
           "MorphOS 3.20 o posterior. Trae ya todo lo que hace falta.",
           "Es un programa de PowerPC, hecho para tu sistema.",
-          "Solo lo he probado en un emulador. Si tienes una máquina con MorphOS, cuéntame cómo te va.",
+          "Ya funciona en una máquina real, un G5. Si tienes otra con MorphOS, cuéntame cómo te va.",
         ],
         instalar: "Descomprímelo y haz doble clic en Instalar.",
       },
@@ -280,12 +280,12 @@ export const CONTENIDO = {
       wpt: {
         titulo: "Frente a Chrome, Firefox y Safari",
         texto:
-          "Las webs tienen unas pruebas oficiales que pasan todos los navegadores. De las que medimos, Tachyon pasa el 87,6 %. Lo medimos en Linux, con el mismo código que en el Amiga.",
+          "Las webs tienen unas pruebas oficiales que pasan todos los navegadores. De las que medimos, Tachyon pasa el 82 %. Lo medimos en Linux, con el mismo código que en el Amiga.",
         filas: [
-          ["Tachyon", 87.6],
-          ["Chrome", 96.1],
-          ["Firefox", 96.8],
-          ["Safari", 93.8],
+          ["Tachyon", 82],
+          ["Chrome", 96],
+          ["Firefox", 95.8],
+          ["Safari", 92.8],
         ] as [string, number][],
         acid: "En Acid3, la prueba clásica, saca 100 de 100. El dibujo todavía no es idéntico al de referencia.",
       },
@@ -300,7 +300,7 @@ export const CONTENIDO = {
         lista: [
           "Las páginas grandes, como Wikipedia, tardan bastante en un Amiga lento.",
           "En el Amiga, la página ligera de YouTube no trae comentarios, y su portada no enseña vídeos: hay que buscarlos.",
-          "En una máquina real no lo he probado, ni en un Amiga clásico ni con AmigaOS 4 o MorphOS.",
+          "Yo solo lo pruebo en emuladores. En máquinas reales me han contado que funciona en un G5 con MorphOS y en un Sam460ex con AmigaOS 4.",
           "Las traducciones, salvo la castellana, no las ha repasado nadie que hable el idioma.",
         ],
         informe:
@@ -412,7 +412,7 @@ export const CONTENIDO = {
           "AmigaOS 4.1. MUI and the TCP/IP stack already come with it.",
           "AmiSSL 6.2 or later, for sites with HTTPS. The one that comes with the system is old and won't do.",
           "It's a PowerPC program, made for your system.",
-          "It hasn't been tried on a real machine yet. If you have one, tell me how it goes.",
+          "It already works on a real machine, a Sam460ex. If you have a different one, tell me how it goes.",
         ],
         instalar: "Unpack it and double-click Instalar.",
         amissl: "AmiSSL for AmigaOS 4, on Aminet",
@@ -422,7 +422,7 @@ export const CONTENIDO = {
         lista: [
           "MorphOS 3.20 or later. It already comes with everything you need.",
           "It's a PowerPC program, made for your system.",
-          "I've only tried it on an emulator. If you have a MorphOS machine, tell me how it goes.",
+          "It already works on a real machine, a G5. If you have a different MorphOS machine, tell me how it goes.",
         ],
         instalar: "Unpack it and double-click Instalar.",
       },
@@ -561,12 +561,12 @@ export const CONTENIDO = {
       wpt: {
         titulo: "Against Chrome, Firefox and Safari",
         texto:
-          "The web has official tests that every browser runs. Of the ones we measure, Tachyon passes 87.6 %. We measure on Linux, with the same code as on the Amiga.",
+          "The web has official tests that every browser runs. Of the ones we measure, Tachyon passes 82 %. We measure on Linux, with the same code as on the Amiga.",
         filas: [
-          ["Tachyon", 87.6],
-          ["Chrome", 96.1],
-          ["Firefox", 96.8],
-          ["Safari", 93.8],
+          ["Tachyon", 82],
+          ["Chrome", 96],
+          ["Firefox", 95.8],
+          ["Safari", 92.8],
         ] as [string, number][],
         acid: "On Acid3, the classic test, it scores 100 out of 100. The drawing isn't identical to the reference yet.",
       },
@@ -581,7 +581,7 @@ export const CONTENIDO = {
         lista: [
           "Big pages, like Wikipedia, take a while on a slow Amiga.",
           "On the Amiga, the light YouTube page has no comments, and its front page shows no videos: you have to search for them.",
-          "I haven't tried it on a real machine, neither a classic Amiga nor one with AmigaOS 4 or MorphOS.",
+          "I only test it on emulators. On real machines, people tell me it works on a G5 with MorphOS and on a Sam460ex with AmigaOS 4.",
           "Apart from Spanish, nobody who speaks the language has checked the translations.",
         ],
         informe: "If something goes wrong, the Project menu has Send debug report. It shows you what it will send first.",

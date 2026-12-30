@@ -39,7 +39,7 @@ export const COMPARATIVA = {
       ["Interfaz", "En el Amiga, MUI 3.8 o 5.", "Propia, con sus menús y sus pestañas.", "Propia, al estilo de Firefox, y acepta sus temas."],
       [
         "HTML y CSS",
-        "HTML5 con Hubbub, el analizador de NetSurf. Flexbox, Grid, :has(), @layer, transformaciones y animaciones. Pasa el 87,6 % de las pruebas oficiales que medimos.",
+        "HTML5 con Hubbub, el analizador de NetSurf. Flexbox, Grid, :has(), @layer, transformaciones y animaciones. Pasa el 82 % de las pruebas oficiales que medimos.",
         "Motor propio, el mismo que usa su cliente de correo. Flexbox, Grid, :has() y @container.",
         "Flexbox, Grid básico, variables CSS, @media, float y tablas.",
       ],
@@ -70,7 +70,7 @@ export const COMPARATIVA = {
       ["Fuentes de las webs", "TTF, OTF, WOFF y WOFF2.", "TTF y WOFF. WOFF2 y OTF con un complemento.", "Su readme no lo dice."],
       [
         "Vídeo y sonido",
-        "Vídeo con sus controles, saltos y pantalla completa: a 360p en el Amiga y a 720p en un PC. YouTube, vídeos y cortos, aunque en el Amiga la página tarda en estar lista.",
+        "Vídeo con sus controles, saltos y pantalla completa: a 360p en el Amiga y a 720p en un PC. YouTube, vídeos y cortos: en el Amiga, con una página ligera propia y hasta 360p.",
         "MP4 desde un 68040. YouTube, en su propio reproductor, en las versiones con JavaScript. Hasta 1080p si la CPU llega.",
         "MP4 en los Amiga más rápidos y YouTube sin JavaScript, según su web. Radio por internet con un complemento.",
       ],
@@ -110,7 +110,7 @@ export const COMPARATIVA = {
       ["Interface", "On the Amiga, MUI 3.8 or 5.", "Its own, with menus and tabs.", "Its own, Firefox style, and it takes Firefox themes."],
       [
         "HTML and CSS",
-        "HTML5 with Hubbub, NetSurf's parser. Flexbox, Grid, :has(), @layer, transforms and animations. It passes 87.6 % of the official tests we measure.",
+        "HTML5 with Hubbub, NetSurf's parser. Flexbox, Grid, :has(), @layer, transforms and animations. It passes 82 % of the official tests we measure.",
         "Its own engine, shared with its email client. Flexbox, Grid, :has() and @container.",
         "Flexbox, basic Grid, CSS variables, @media, float and tables.",
       ],
@@ -141,7 +141,7 @@ export const COMPARATIVA = {
       ["Web fonts", "TTF, OTF, WOFF and WOFF2.", "TTF and WOFF. WOFF2 and OTF with an add-on.", "Its readme doesn't say."],
       [
         "Video and sound",
-        "Video with controls, seeking and full screen: 360p on the Amiga, 720p on a PC. YouTube, videos and Shorts, though on the Amiga the page takes a while to be ready.",
+        "Video with controls, seeking and full screen: 360p on the Amiga, 720p on a PC. YouTube, videos and Shorts: on the Amiga, with its own light page and up to 360p.",
         "MP4 from a 68040. YouTube, in its own player, in the builds with JavaScript. Up to 1080p if the CPU keeps up.",
         "MP4 on faster Amigas and YouTube without JavaScript, says its website. Internet radio with an add-on.",
       ],
