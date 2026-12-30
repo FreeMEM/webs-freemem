@@ -32,6 +32,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "2.11.11", es: "Arreglo: la lista de tareas y el total de CPU no contaban Tachyon ni otros programas recientes hechos con Dash.", en: "Fix: the task list and the CPU total did not count Tachyon and other recent programs made with Dash." },
         { version: "2.11.10", es: "Arreglo: el botón Actualizar podía decir que estabas al día sin ser verdad.", en: "Fix: the Update button could say you were up to date when it was not true." },
         { version: "2.11.9", es: "Arreglo: el monitor se pintaba en el panel de capas de fxPaint.", en: "Fix: the monitor was drawn on fxPaint's layers panel." },
         { version: "2.11.9", es: "Arreglo: tras cambiar de espacio, las ventanas quedaban desordenadas y los menús salían detrás.", en: "Fix: after switching desktop, windows were out of order and menus came up behind them." },
@@ -85,6 +86,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "David Martínez",
       aportes: [
+        { version: "2.11.11", es: "Arreglo: la lista de tareas y el total de CPU no contaban Tachyon ni otros programas recientes hechos con Dash.", en: "Fix: the task list and the CPU total did not count Tachyon and other recent programs made with Dash." },
         { version: "2.9.5", es: "La botonera grande en dos filas del explorador, como Directory Opus 4.", en: "The file manager's big two-row button bar, like Directory Opus 4." },
         { version: "2.9.2", es: "Arreglo: TrasfondoVentanas no encajaba las ventanas, sobre todo contra el borde izquierdo.", en: "Fix: TrasfondoVentanas did not snap windows, above all against the left edge." },
         { version: "2.5", es: "Arreglo: lo que se abría desde el dock no tenía el path del Workbench.", en: "Fix: what opened from the dock lacked the Workbench path." },
