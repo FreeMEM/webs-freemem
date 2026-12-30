@@ -21,6 +21,8 @@ export const OTRAS = (
 export const BASE = "https://tachyon.freemem.space";
 /** El vídeo de YouTube, uno por idioma (el mismo montaje, con sus subtítulos y rótulos en cada uno). */
 export const VIDEO = { es: "rC5oXsmzjX0", en: "HLoaIwRBwMo" } satisfies Record<Idioma, string>;
+/** El vídeo de MorphOS: el mismo para los dos idiomas (rótulos en inglés, sin voz). */
+export const VIDEO_MOS = "-hzN4f6RnCo";
 
 /** Los vídeos cortos (verticales), en public/videos. */
 export const CORTOS: { video: string; portada: string; idiomas: Idioma[] }[] = [
@@ -99,7 +101,8 @@ export const CONTENIDO = {
     },
     cortos: {
       titulo: "Míralo en marcha",
-      texto: "Medio minuto en AmigaOS 4, y unos segundos en un Amiga clásico y en un PC.",
+      mos: "Tachyon en MorphOS: algunas webs y un vídeo de YouTube",
+      texto: "Primero, minuto y medio en MorphOS, en un emulador y con las páginas ya abiertas. Debajo, medio minuto en AmigaOS 4 y unos segundos en un Amiga clásico y en un PC.",
     },
     tres: {
       titulo: "Un navegador, cinco sistemas",
@@ -379,7 +382,8 @@ export const CONTENIDO = {
     },
     cortos: {
       titulo: "See it running",
-      texto: "Half a minute on AmigaOS 4, and a few seconds on a classic Amiga and on a PC.",
+      mos: "Tachyon on MorphOS: some websites and a YouTube video",
+      texto: "First, a minute and a half on MorphOS, in an emulator and with the pages already open. Below, half a minute on AmigaOS 4 and a few seconds on a classic Amiga and on a PC.",
     },
     tres: {
       titulo: "One browser, five systems",
