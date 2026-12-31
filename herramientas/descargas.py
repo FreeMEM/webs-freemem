@@ -16,16 +16,33 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from versiones import api  # noqa: E402
 
-PROGRAMAS = {"Trasfondo": "FreeMEM/trasfondo", "Tachyon": "FreeMEM/tachyon", "Dash": "FreeMEM/dash", "Forja": "FreeMEM/forja"}
+# Los repos de cada programa y lo que se añade a sus versiones. Chipnotik tiene tres: escritorio, 68k y PowerPC.
+PROGRAMAS = {
+    "Trasfondo": {"trasfondo": ""},
+    "Tachyon": {"tachyon": ""},
+    "Dash": {"dash": ""},
+    "Forja": {"forja": ""},
+    "Chipnotik": {"chipnotik": "", "chipnotik-68k": " (68k)", "chipnotik-ppc": " (PowerPC)"},
+    "Malla": {"malla": ""},
+    "PactoCode": {"pactocode": ""},
+    "Retinotik": {"retinotik": ""},
+}
 
 
 def toma():
     datos = {}
-    for nombre, repo in PROGRAMAS.items():
-        datos[nombre] = {
-            f"{rel['tag_name']}/{a['name']}": a["download_count"]
-            for rel in api(f"repos/{repo}/releases?per_page=100")
+    for nombre, repos in PROGRAMAS.items():
+        versiones = [
+            (rel, coletilla)
+            for repo, coletilla in repos.items()
+            for rel in api(f"repos/FreeMEM/{repo}/releases?per_page=100")
             if not rel["draft"]
+        ]
+        if len(repos) > 1:
+            versiones.sort(key=lambda v: v[0]["published_at"], reverse=True)
+        datos[nombre] = {
+            f"{rel['tag_name']}{coletilla}/{a['name']}": a["download_count"]
+            for rel, coletilla in versiones
             for a in rel["assets"]
         }
     return datos

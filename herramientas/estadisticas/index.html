@@ -37,7 +37,7 @@
       --serie-2: #d95926;
       --serie-3: #199e70;
       --serie-4: #9b72e0;
-      --serie-5: #d1ad3a;
+      --serie-5: #b8921f;
       --serie-6: #e05a8c;
     }
   }
@@ -54,7 +54,7 @@
     --serie-2: #d95926;
     --serie-3: #199e70;
     --serie-4: #9b72e0;
-    --serie-5: #d1ad3a;
+    --serie-5: #b8921f;
     --serie-6: #e05a8c;
   }
   * { box-sizing: border-box; }
@@ -141,20 +141,17 @@
   <section class="totales" id="totales" aria-label="Total por programa"></section>
 
   <h2>Descargas acumuladas, día a día</h2>
-  <div class="grafica" id="grafica">
-    <ul class="leyenda" id="leyenda"></ul>
-    <svg id="svg" viewBox="0 0 720 300" role="img" aria-labelledby="titulo-svg"><title id="titulo-svg">Descargas acumuladas de cada programa por día</title></svg>
-    <div class="globo" id="globo"></div>
-    <p class="nota" id="nota"></p>
-  </div>
+  <div class="grafica" id="grafica"></div>
+  <h2>Los proyectos nuevos, día a día</h2>
+  <div class="grafica" id="grafica-nuevos"></div>
   <details>
-    <summary>Ver los datos de la gráfica en una tabla</summary>
+    <summary>Ver los datos de las gráficas en una tabla</summary>
     <table id="tabla-dias"></table>
   </details>
 
   <h2>Por versión</h2>
   <div class="por-programa" id="por-version"></div>
-  <p class="nota">Cuentan descargas, no personas: quien baja un fichero dos veces cuenta dos, y entran las pruebas propias. Las de GitHub (no Aminet ni otras webs), y las del cliente de Hangar en hangar.freemem.space (estas sin las pruebas propias). Los paquetes (.lha, .vsix) van en los totales y en la columna "Paquete"; el resto de ficheros de cada versión (ejecutables sueltos, catálogos, vídeo, subtítulos), en "Otros ficheros". Pulsa una versión para ver sus ficheros.</p>
+  <p class="nota">Cuentan descargas, no personas: quien baja un fichero dos veces cuenta dos, y entran las pruebas propias. Las de GitHub (no Aminet ni otras webs), y las del cliente de Hangar en hangar.freemem.space (estas sin las pruebas propias). Los paquetes de cada sistema (.lha, .vsix, .deb, .pkg.tar.zst, .AppImage, .tar.gz, .zip...) van en los totales y en la columna "Paquete"; el resto de ficheros de cada versión (ejecutables sueltos, catálogos, vídeo, subtítulos), en "Otros ficheros". Pulsa una versión para ver sus ficheros.</p>
   <h2>Visitas a las webs</h2>
   <p class="sub" id="visitas-sub">Cargando…</p>
   <section class="totales" id="visitas-totales" aria-label="Visitas por web"></section>
@@ -176,8 +173,13 @@
 const SERIES = ["--serie-1", "--serie-2", "--serie-3", "--serie-4", "--serie-5", "--serie-6"];
 const fmt = new Intl.NumberFormat("es-ES");
 const fecha = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
-const esPaquete = (fichero) => /\.(lha|vsix)$/i.test(fichero);
+const esPaquete = (fichero) => /\.(lha|vsix|deb|rpm|appimage|pkg\.tar\.zst|tar|tar\.gz|tar\.xz|zip|exe|msi|dmg)$/i.test(fichero);
 const color = (i) => `var(${SERIES[i]})`;
+// Dos gráficas, cada una con su escala: los de siempre y los nuevos, que juntos quedarían aplastados contra el cero.
+// El color de cada programa es fijo. Los de un grupo pueden repetir color con los del otro: nunca van en la misma gráfica.
+const DE_SIEMPRE = { Trasfondo: 0, Tachyon: 1, Dash: 2, Forja: 3, Hangar: 4 };
+const NUEVOS = { Chipnotik: 5, Malla: 0, PactoCode: 4, Retinotik: 2 };
+const colorDe = (p) => color(DE_SIEMPRE[p] ?? NUEVOS[p] ?? 5);
 
 function el(tag, attrs = {}, hijos = []) {
   const ns = ["svg", "line", "path", "circle", "text", "g", "rect"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
@@ -191,40 +193,23 @@ function paquetes(datos) {
   return Object.entries(datos).filter(([f]) => esPaquete(f)).reduce((s, [, n]) => s + n, 0);
 }
 
-function pintar(tomas) {
-  const programas = Object.keys(tomas[tomas.length - 1].datos);
-  const ultima = tomas[tomas.length - 1];
-  const serie = programas.map((p) => tomas.map((t) => paquetes(t.datos[p] || {})));
-  document.getElementById("sub").textContent =
-    `Última toma: ${new Date(ultima.fecha + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}. Una toma al día desde el ${new Date(tomas[0].fecha + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" })}.`;
-
-  // Totales, con lo que han subido en los últimos 7 días (o desde la primera toma)
-  const totales = document.getElementById("totales");
-  programas.forEach((p, i) => {
-    const v = serie[i];
-    const atras = v[Math.max(0, v.length - 8)];
-    const dias = Math.min(7, v.length - 1);
-    totales.append(el("div", { class: "total" }, [
-      el("div", { class: "nombre" }, [el("span", { class: "marca", style: `background:${color(i)}` }), p]),
-      el("div", { class: "cifra", text: fmt.format(v[v.length - 1]) }),
-      el("div", { class: "cambio", text: dias ? `+${fmt.format(v[v.length - 1] - atras)} en ${dias === 1 ? "el último día" : `los últimos ${dias} días`}` : "Primera toma: el cambio se ve desde mañana" }),
-    ]));
-  });
-
-  // Leyenda
-  const leyenda = document.getElementById("leyenda");
-  programas.forEach((p, i) => leyenda.append(el("li", {}, [el("span", { style: `background:${color(i)}` }), p])));
-
-  // Gráfica de líneas: una por programa, un solo eje
-  const svg = document.getElementById("svg");
+// Gráfica de líneas: una por programa, un solo eje, desde el primer día en que se cuenta alguno
+function pintarLineas(caja, series, todas) {
+  const desde = Math.max(0, todas.findIndex((t, i) => series.some(({ v }) => v[i] !== null)));
+  const tomas = todas.slice(desde);
+  series = series.map(({ p, v }) => ({ p, v: v.slice(desde) }));
+  const leyenda = el("ul", { class: "leyenda" }, series.map(({ p }) => el("li", {}, [el("span", { style: `background:${colorDe(p)}` }), p])));
   const W = 720, H = 300, m = { t: 12, r: 92, b: 28, l: 40 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Descargas acumuladas por día: ${series.map(({ p }) => p).join(", ")}` });
+  const globo = el("div", { class: "globo" });
+  caja.append(leyenda, svg, globo);
   const n = tomas.length;
-  const maximo = Math.max(1, ...serie.flat());
+  const maximo = Math.max(1, ...series.flatMap(({ v }) => v.filter((x) => x !== null)));
   // el techo del eje: 4 rayas de un número redondo, lo justo para que quepa el máximo
   const base = Math.pow(10, Math.floor(Math.log10(maximo / 4)));
   const raya = Math.max(1, [1, 2, 2.5, 3, 4, 5, 6, 8, 10].map((f) => f * base).find((r) => r * 4 >= maximo));
   const techo = raya * 4;
-  const x = (i) => m.l + (n === 1 ? (W - m.l - m.r) / 2 : (i * (W - m.l - m.r)) / (n - 1));
+  const x = (i) => m.l + (n === 1 ? W - m.l - m.r : (i * (W - m.l - m.r)) / (n - 1));
   const y = (v) => H - m.b - (v / techo) * (H - m.t - m.b);
   const eje = el("g", { class: "eje" });
   for (let k = 0; k <= 4; k++) {
@@ -234,23 +219,24 @@ function pintar(tomas) {
   }
   const cada = Math.max(1, Math.ceil(n / 6));
   tomas.forEach((t, i) => {
-    if (i % cada === 0 || i === n - 1) eje.append(el("text", { x: x(i), y: H - 8, "text-anchor": "middle", text: fecha(t.fecha) }));
+    // sin rótulo si se pisaría con el del último día
+    if (i === n - 1 || (i % cada === 0 && x(n - 1) - x(i) > 48)) eje.append(el("text", { x: x(i), y: H - 8, "text-anchor": "middle", text: fecha(t.fecha) }));
   });
   svg.append(eje);
-  serie.forEach((v, i) => {
-    if (n > 1) svg.append(el("path", { d: v.map((val, j) => `${j ? "L" : "M"}${x(j)},${y(val)}`).join(""), fill: "none", stroke: color(i), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    svg.append(el("circle", { cx: x(n - 1), cy: y(v[n - 1]), r: 4, fill: color(i), stroke: "var(--superficie)", "stroke-width": 2 }));
+  series.forEach(({ p, v }) => {
+    const puntos = v.map((val, j) => [j, val]).filter(([, val]) => val !== null);
+    if (puntos.length > 1) svg.append(el("path", { d: puntos.map(([j, val], k) => `${k ? "L" : "M"}${x(j)},${y(val)}`).join(""), fill: "none", stroke: colorDe(p), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    svg.append(el("circle", { cx: x(n - 1), cy: y(v[n - 1]), r: 4, fill: colorDe(p), stroke: "var(--superficie)", "stroke-width": 2 }));
   });
-  // Rótulos al final de cada línea, separados si se pisan
-  const finales = programas.map((p, i) => ({ p, y: y(serie[i][n - 1]), v: serie[i][n - 1] })).sort((a, b) => a.y - b.y);
+  // Rótulos al final de cada línea, separados si se pisan y sin salirse por abajo
+  const finales = series.map(({ p, v }) => ({ p, y: y(v[n - 1]), v: v[n - 1] })).sort((a, b) => a.y - b.y);
   for (let k = 1; k < finales.length; k++) finales[k].y = Math.max(finales[k].y, finales[k - 1].y + 15);
+  for (let k = finales.length - 1, suelo = H - m.b; k >= 0; k--, suelo -= 15) finales[k].y = Math.min(finales[k].y, suelo);
   finales.forEach((f) => svg.append(el("text", { x: x(n - 1) + 10, y: f.y + 4, text: `${f.p} ${fmt.format(f.v)}` })));
 
   // Cruz y globo al pasar por encima
   const guia = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--tinta-3)", "stroke-width": 1, visibility: "hidden" });
   svg.append(guia);
-  const globo = document.getElementById("globo");
-  const caja = document.getElementById("grafica");
   const zona = el("rect", { x: m.l - 10, y: m.t, width: W - m.l - m.r + 20, height: H - m.t - m.b, fill: "transparent" });
   svg.append(zona);
   const mover = (ev) => {
@@ -262,7 +248,7 @@ function pintar(tomas) {
     guia.setAttribute("x2", x(i));
     guia.setAttribute("visibility", "visible");
     globo.replaceChildren(el("strong", { text: fecha(tomas[i].fecha) }),
-      ...programas.map((p, k) => el("div", {}, [el("i", { style: `background:${color(k)}` }), p, el("b", { text: fmt.format(serie[k][i]) })])));
+      ...series.filter(({ v }) => v[i] !== null).map(({ p, v }) => el("div", {}, [el("i", { style: `background:${colorDe(p)}` }), p, el("b", { text: fmt.format(v[i]) })])));
     globo.style.display = "block";
     const cr = caja.getBoundingClientRect();
     const gx = r.left - cr.left + (x(i) / W) * r.width;
@@ -271,18 +257,47 @@ function pintar(tomas) {
   };
   zona.addEventListener("pointermove", mover);
   zona.addEventListener("pointerleave", () => { globo.style.display = "none"; guia.setAttribute("visibility", "hidden"); });
-  if (n < 3) document.getElementById("nota").textContent = "El histórico empieza con la primera toma; la curva se dibuja a medida que pasan los días.";
+  if (n < 3) caja.append(el("p", { class: "nota", text: `Se cuentan desde el ${fecha(tomas[0].fecha)}: la curva se dibuja a medida que pasan los días.` }));
+}
+
+function pintar(tomas) {
+  const ultima = tomas[tomas.length - 1];
+  const programas = Object.keys(ultima.datos).sort((a, b) => (a in DE_SIEMPRE ? 0 : 1) - (b in DE_SIEMPRE ? 0 : 1));
+  // null en los días en que aún no se contaba: la línea empieza donde empiezan los datos, no en un cero inventado
+  const hay = (t, p) => Object.keys(t.datos[p] || {}).length > 0;
+  const serie = programas.map((p) => tomas.map((t) => (hay(t, p) ? paquetes(t.datos[p]) : null)));
+  const n = tomas.length;
+  // de dónde parte "los últimos 7 días": 7 tomas atrás o, si es más nuevo, su primera toma
+  const partida = programas.map((p) => Math.max(0, n - 8, tomas.findIndex((t) => hay(t, p))));
+  document.getElementById("sub").textContent =
+    `Última toma: ${new Date(ultima.fecha + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}. Una toma al día desde el ${new Date(tomas[0].fecha + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" })}.`;
+
+  // Totales, con lo que han subido en los últimos 7 días (o desde la primera toma)
+  const totales = document.getElementById("totales");
+  programas.forEach((p, i) => {
+    const v = serie[i];
+    const dias = n - 1 - partida[i];
+    const sube = `+${fmt.format(v[n - 1] - v[partida[i]])}`;
+    totales.append(el("div", { class: "total" }, [
+      el("div", { class: "nombre" }, [el("span", { class: "marca", style: `background:${colorDe(p)}` }), p]),
+      el("div", { class: "cifra", text: fmt.format(v[n - 1]) }),
+      el("div", { class: "cambio", text: dias >= 7 ? `${sube} en los últimos 7 días` : dias > 0 ? `${sube} desde el ${fecha(tomas[partida[i]].fecha)}` : "El día a día se cuenta desde hoy" }),
+    ]));
+  });
+
+  const grupo = (nuevos) => programas.map((p, i) => ({ p, v: serie[i] })).filter(({ p }) => nuevos !== (p in DE_SIEMPRE));
+  pintarLineas(document.getElementById("grafica"), grupo(false), tomas);
+  pintarLineas(document.getElementById("grafica-nuevos"), grupo(true), tomas);
 
   // La misma información, en tabla
   const tabla = document.getElementById("tabla-dias");
   tabla.append(el("tr", {}, [el("th", { text: "Día" }), ...programas.map((p) => el("th", { class: "n", text: p }))]));
   [...tomas.keys()].reverse().forEach((i) =>
-    tabla.append(el("tr", {}, [el("td", { text: fecha(tomas[i].fecha) }), ...serie.map((v) => el("td", { class: "n", text: fmt.format(v[i]) }))])));
+    tabla.append(el("tr", {}, [el("td", { text: fecha(tomas[i].fecha) }), ...serie.map((v) => el("td", { class: "n", text: v[i] === null ? "" : fmt.format(v[i]) }))])));
 
   // Por versión: un programa cada vez (pestañas), una fila por versión con su paquete, el resto de ficheros y lo
   // que ha subido en 7 días; los ficheros sueltos, al abrir la fila. Las más nuevas arriba y solo unas pocas a la vista.
   const porVersion = document.getElementById("por-version");
-  const hace7 = tomas[Math.max(0, tomas.length - 8)];
   const pestanas = el("div", { class: "pestanas", role: "tablist" });
   const panel = el("div");
   porVersion.append(pestanas, panel);
@@ -290,7 +305,7 @@ function pintar(tomas) {
   const mostrar = (i) => {
     const p = programas[i];
     [...pestanas.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
-    const antes = hace7.datos[p] || {};
+    const antes = tomas[partida[i]].datos[p] || {};
     const versiones = new Map();
     Object.entries(ultima.datos[p] || {}).forEach(([clave, cuenta]) => {
       const corte = clave.indexOf("/");
@@ -311,7 +326,7 @@ function pintar(tomas) {
       const oculta = k >= VISIBLES ? " oculta" : "";
       const fila = el("tr", { class: `version${oculta}`, tabindex: "0", "aria-expanded": "false", title: "Ver sus ficheros" }, [
         el("td", {}, [el("span", { class: "flecha", "aria-hidden": "true", text: "▸" }), version]),
-        el("td", { class: "barra" }, [el("span", { style: `width:${(v.paquete / tope) * 100}%;background:${color(i)}` })]),
+        el("td", { class: "barra" }, [el("span", { style: `width:${(v.paquete / tope) * 100}%;background:${colorDe(p)}` })]),
         el("td", { class: "n", text: fmt.format(v.paquete) }),
         el("td", { class: "n semana", text: v.semana ? `+${fmt.format(v.semana)}` : "" }),
         el("td", { class: "n otro-n", text: v.otros ? fmt.format(v.otros) : "" }),
@@ -342,7 +357,7 @@ function pintar(tomas) {
   };
   programas.forEach((p, i) => {
     const total = serie[i][n - 1];
-    const b = el("button", { type: "button", role: "tab" }, [el("span", { class: "marca", style: `background:${color(i)}` }), p, el("small", { text: fmt.format(total) })]);
+    const b = el("button", { type: "button", role: "tab" }, [el("span", { class: "marca", style: `background:${colorDe(p)}` }), p, el("small", { text: fmt.format(total) })]);
     b.addEventListener("click", () => mostrar(i));
     pestanas.append(b);
   });
@@ -406,6 +421,7 @@ function conHangar(tomas, hangar) {
   if (!hangar) return tomas;
   const dias = Object.keys(hangar).sort();
   return tomas.map((t) => {
+    if (t.fecha < dias[0]) return t;
     const n = dias.filter((d) => d <= t.fecha).reduce((s, d) => s + (hangar[d].cliente || 0), 0);
     return { ...t, datos: { ...t.datos, Hangar: { "cliente/Hangar.lha": n } } };
   });
