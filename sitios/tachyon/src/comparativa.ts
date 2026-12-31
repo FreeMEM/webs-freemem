@@ -1,8 +1,8 @@
 import type { Idioma } from "retro";
 
 /**
- * Tachyon frente a los otros dos navegadores nuevos del Amiga clásico. Contrastado el 30/12/2026 con lo que publica
- * cada autor: el readme de Amelinium 2.1.9 (juen.in; en Aminet, la 2.1.7) y la web y la lista de cambios de
+ * Tachyon frente a los otros dos navegadores nuevos del Amiga clásico. Contrastado el 31/12/2026 con lo que publica
+ * cada autor: el readme de Amelinium 2.2.0 (juen.in; en Aminet, la 2.1.7) y la web y la lista de cambios de
  * AmiFire 0.9.691 (eterror.pl/amifire; el readme de Aminet es de una anterior). Lo que su readme ya no dice se ha quitado. Lo que un autor afirma sin
  * más prueba va con "según su autor". Al cambiar de versión cualquiera de los tres, se repasa entera.
  */
@@ -27,9 +27,9 @@ export const COMPARATIVA = {
     aspecto: "",
     web: "Web",
     nota:
-      "Comparados el 30 de diciembre de 2026 con lo que publica cada autor: Tachyon 0.17.0 beta, Amelinium 2.1.9 (la de su web; en Aminet está la 2.1.7) y AmiFire 0.9.691 beta (la de su web). Los tres avanzan cada semana. Si ves algo mal, avísame.",
+      "Comparados el 31 de diciembre de 2026 con lo que publica cada autor: Tachyon 0.18.0 beta, Amelinium 2.2.0 (la de su web; en Aminet está la 2.1.7) y AmiFire 0.9.691 beta (la de su web). Los tres avanzan cada semana. Si ves algo mal, avísame.",
     filas: [
-      ["Versión", "0.17.0 beta", "2.1.9", "0.9.691 beta"],
+      ["Versión", "0.18.0 beta", "2.2.0", "0.9.691 beta"],
       [
         "Máquinas",
         "68020 con FPU o mejor y AmigaOS 3.x. AmigaOS 4 y MorphOS, nativo. También Linux (PC y Raspberry Pi) y Windows.",
@@ -71,13 +71,13 @@ export const COMPARATIVA = {
       [
         "Vídeo y sonido",
         "Vídeo con sus controles, saltos y pantalla completa: a 360p en el Amiga y a 720p en un PC. YouTube, vídeos y cortos: en el Amiga, con una página ligera propia y hasta 360p.",
-        "MP4 desde un 68040. YouTube, en su propio reproductor, en las versiones con JavaScript. Hasta 1080p si la CPU llega.",
+        "MP4 desde un 68040. YouTube, también los directos, en su propio reproductor, en las versiones con JavaScript. Hasta 1080p si la CPU llega.",
         "MP4 en los Amiga más rápidos. YouTube, en una página ligera sin JavaScript o en la original con él. Radio por internet con un complemento.",
       ],
       [
         "Pestañas e historial",
         "Pestañas, que vuelven al abrirlo, hasta cuatro ventanas, ventana privada, historial por días con búsqueda y marcadores con carpetas, que puede traerse de Chrome o Firefox.",
-        "Pestañas, ventanas, historial y marcadores, que puede traerse de otros navegadores.",
+        "Pestañas, ventanas, historial y marcadores con carpetas, que puede traerse de otros navegadores.",
         "Pestañas, también privadas y con vista previa, historial y marcadores.",
       ],
       [
@@ -98,9 +98,9 @@ export const COMPARATIVA = {
     aspecto: "",
     web: "Website",
     nota:
-      "Compared on 30 December 2026, going by what each author publishes: Tachyon 0.17.0 beta, Amelinium 2.1.9 (from its website; Aminet has 2.1.7) and AmiFire 0.9.691 beta (from its website). All three move forward every week. If you spot a mistake, let me know.",
+      "Compared on 31 December 2026, going by what each author publishes: Tachyon 0.18.0 beta, Amelinium 2.2.0 (from its website; Aminet has 2.1.7) and AmiFire 0.9.691 beta (from its website). All three move forward every week. If you spot a mistake, let me know.",
     filas: [
-      ["Version", "0.17.0 beta", "2.1.9", "0.9.691 beta"],
+      ["Version", "0.18.0 beta", "2.2.0", "0.9.691 beta"],
       [
         "Machines",
         "68020 with FPU or better and AmigaOS 3.x. AmigaOS 4 and MorphOS, native. Also Linux (PC and Raspberry Pi) and Windows.",
@@ -142,13 +142,13 @@ export const COMPARATIVA = {
       [
         "Video and sound",
         "Video with controls, seeking and full screen: 360p on the Amiga, 720p on a PC. YouTube, videos and Shorts: on the Amiga, with its own light page and up to 360p.",
-        "MP4 from a 68040. YouTube, in its own player, in the builds with JavaScript. Up to 1080p if the CPU keeps up.",
+        "MP4 from a 68040. YouTube, live streams too, in its own player, in the builds with JavaScript. Up to 1080p if the CPU keeps up.",
         "MP4 on faster Amigas. YouTube, in a light page without JavaScript or in the original one with it. Internet radio with an add-on.",
       ],
       [
         "Tabs and history",
         "Tabs that come back when you open it, up to four windows, a private window, searchable history by day and bookmarks with folders, which it can bring from Chrome or Firefox.",
-        "Tabs, windows, history and bookmarks, which it can bring from other browsers.",
+        "Tabs, windows, history and bookmarks with folders, which it can bring from other browsers.",
         "Tabs, private ones too and with previews, history and bookmarks.",
       ],
       [

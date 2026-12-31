@@ -282,6 +282,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Javier de las Rivas",
       aportes: [
+        { version: "0.18.0-beta", es: "Contó que la rueda del ratón se quedaba corta. Ahora cada paso baja el doble.", en: "Reported that the mouse wheel fell short. Each notch now scrolls twice as far." },
         { version: "0.17.0-beta", es: "Contó que en AmigaOS 4 la rueda del ratón no movía las páginas, y que algunos signos salían como un recuadro. Arreglado lo uno y lo otro.", en: "Reported that on AmigaOS 4 the mouse wheel did not scroll pages, and that some characters came out as a box. Both are fixed." },
       ],
     },
@@ -298,6 +299,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Miguel (C= Amiga Factory)",
       aportes: [
+        { version: "0.18.0-beta", es: "Contó que el sonido de los vídeos se cortaba. Ahora se lee por delante de la imagen.", en: "Reported that video sound broke up. It is now read ahead of the picture." },
         { version: "0.16.0-beta", es: "Contó que la portada de YouTube se quedaba en blanco después de contestar al aviso de cookies. Arreglado.", en: "Reported that the YouTube front page went blank after answering the cookie notice. Fixed." },
         { version: "0.14.4-beta", es: "Contó que en un Amiga lento la comprobación de Google y YouTube se quedaban a medias, y que no se sabía si una página seguía trabajando. Ahora el estado lo dice, y los scripts largos llegan al final.", en: "Reported that on a slow Amiga Google's check and YouTube stopped halfway, and that you could not tell whether a page was still working. Now the status bar says so, and long scripts run to the end." },
         { version: "0.13.12-alfa", es: "Contó que Google bloqueaba sus búsquedas y no salía la casilla para seguir. Arreglado: la casilla y las fotos de la prueba se ven y se pueden pulsar, y Tachyon explica el bloqueo y ofrece otros buscadores.", en: "Reported that Google blocked searches and the checkbox to go on did not show up. Fixed: the checkbox and the test's pictures show and can be clicked, and Tachyon explains the block and offers other search engines." },
@@ -353,6 +355,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Ferrán García",
       aportes: [
+        { version: "0.18.0-beta", es: "Contó que las miniaturas de Wikipedia salían sin foto, que las flechas de su índice no giraban y que la lista de incidencias de GitHub daba error. Arreglado.", en: "Reported that Wikipedia's thumbnails had no picture, that the arrows in its contents list did not turn and that GitHub's issue list failed. Fixed." },
         { version: "0.15.0-beta", es: "Contó que con la 0.14.4 y AmiSSL 6 el Amiga entero se quedaba parado al abrir Tachyon. Arreglado.", en: "Reported that with 0.14.4 and AmiSSL 6 the whole Amiga froze when opening Tachyon. Fixed." },
         { version: "0.9.6", es: "Avisó de que no se podía pegar en la barra de direcciones. Arreglado: Amiga-V o el menú Proyecto pegan donde está el cursor, también con MUI 3.8.", en: "Reported that pasting in the address bar did not work. Fixed: Amiga-V or the Project menu paste at the cursor, also with MUI 3.8." },
         { version: "0.9.3", es: "Abrir ficheros del disco desde el menú (Amiga-O) y soltando su icono en la ventana.", en: "Opening files from disk from the menu (Amiga-O) and by dropping their icon on the window." },
@@ -370,6 +373,7 @@ export const RECONOCIMIENTOS: Readonly<Record<ProgramaReconocido, readonly Recon
     {
       persona: "Israel Ortuño Gogeta",
       aportes: [
+        { version: "0.18.0-beta", es: "Contó que las miniaturas de YouTube se quedaban a medias. Arreglado, también cuando otro programa ocupa el Amiga.", en: "Reported that YouTube thumbnails stopped halfway. Fixed, also when another program is keeping the Amiga busy." },
         { version: "0.7.5", es: "Avisó de que el .lha daba error al descomprimirlo. Desde entonces el paquete va comprimido, en un tercio de lo que ocupaba.", en: "Reported that the .lha failed to unpack. Since then the package is compressed, a third of its old size." },
       ],
     },

@@ -158,9 +158,39 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Lo último",
-      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.17.0.",
+      texto: "Lo mejor que ha llegado en diciembre de 2026, de la 0.13.9 a la 0.18.0.",
       boton: "Novedades",
       lista: [
+        {
+          estado: "Arreglado",
+          titulo: "YouTube, sin parones",
+          texto: "Las miniaturas de una búsqueda ya no se quedan a medias, y el sonido se lee por delante de la imagen para que no se corte. Lo contaron Israel Ortuño Gogeta y Miguel, de C= Amiga Factory.",
+        },
+        {
+          estado: "Arreglado",
+          titulo: "Un cuelgue menos",
+          texto: "Algunos dibujos SVG mal hechos podían dejar el programa colgado. Ya no. Si tienes una versión anterior, actualiza.",
+        },
+        {
+          estado: "Mejor",
+          titulo: "Más webs de ahora",
+          texto: "La de Svelte ya no da error, la de React enseña su logotipo, y las de Mastodon y Steam, su portada. Los botones redondos que salían cuadrados ya son redondos.",
+        },
+        {
+          estado: "Mejor",
+          titulo: "La rueda del ratón, más ligera",
+          texto: "Cada paso baja el doble. Y si la giras deprisa, Tachyon pinta una vez al final, no una por cada paso. Lo contó Javier de las Rivas.",
+        },
+        {
+          estado: "Mejor",
+          titulo: "Wikipedia y GitHub",
+          texto: "Las miniaturas de Wikipedia salen con su foto, y la lista de incidencias de GitHub ya no da error. Lo contó Ferrán García.",
+        },
+        {
+          estado: "Mejor",
+          titulo: "Fotos y dibujos",
+          texto: "Las fotos del móvil salen derechas, una miniatura que se abre en grande ya no se queda pixelada y los SVG se ven mucho mejor.",
+        },
         {
           estado: "Más rápido",
           titulo: "Las páginas largas se ven antes",
@@ -439,9 +469,39 @@ export const CONTENIDO = {
     },
     novedades: {
       titulo: "Latest",
-      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.17.0.",
+      texto: "The best of what arrived in December 2026, from 0.13.9 to 0.18.0.",
       boton: "What's new",
       lista: [
+        {
+          estado: "Fixed",
+          titulo: "YouTube without the stalls",
+          texto: "Search thumbnails no longer stop halfway, and the sound is read ahead of the picture so it doesn't break up. Israel Ortuño Gogeta and Miguel, from C= Amiga Factory, reported it.",
+        },
+        {
+          estado: "Fixed",
+          titulo: "One hang less",
+          texto: "Some badly made SVG drawings could hang the program. Not any more. If you have an older version, update.",
+        },
+        {
+          estado: "Better",
+          titulo: "More of today's sites",
+          texto: "Svelte's no longer fails, React's shows its logo, and Mastodon's and Steam's show their front picture. Round buttons that came out square are round now.",
+        },
+        {
+          estado: "Better",
+          titulo: "A lighter mouse wheel",
+          texto: "Each notch scrolls twice as far. And if you spin it fast, Tachyon draws once at the end, not once per notch. Javier de las Rivas brought it up.",
+        },
+        {
+          estado: "Better",
+          titulo: "Wikipedia and GitHub",
+          texto: "Wikipedia's thumbnails show their picture, and GitHub's issue list no longer fails. Ferrán García reported it.",
+        },
+        {
+          estado: "Better",
+          titulo: "Photos and drawings",
+          texto: "Phone photos come out the right way up, a thumbnail that opens large no longer stays blocky, and SVG drawings look much better.",
+        },
         {
           estado: "Faster",
           titulo: "Long pages show up sooner",
