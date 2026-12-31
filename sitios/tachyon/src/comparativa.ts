@@ -1,9 +1,9 @@
 import type { Idioma } from "retro";
 
 /**
- * Tachyon frente a los otros dos navegadores nuevos del Amiga clásico. Contrastado el 27/12/2026 (Tachyon, el 28) con lo que publica
- * cada autor: el readme de Amelinium 2.1.5 (juen.in; en Aminet, la 2.1.4), el de AmiFire 0.9.655 (Aminet) y la web de
- * AmiFire (eterror.pl/amifire). Lo que su readme ya no dice se ha quitado. Lo que un autor afirma sin
+ * Tachyon frente a los otros dos navegadores nuevos del Amiga clásico. Contrastado el 30/12/2026 con lo que publica
+ * cada autor: el readme de Amelinium 2.1.9 (juen.in; en Aminet, la 2.1.7) y la web y la lista de cambios de
+ * AmiFire 0.9.691 (eterror.pl/amifire; el readme de Aminet es de una anterior). Lo que su readme ya no dice se ha quitado. Lo que un autor afirma sin
  * más prueba va con "según su autor". Al cambiar de versión cualquiera de los tres, se repasa entera.
  */
 export type Navegador = { readonly nombre: string; readonly autor: string; readonly web: string; readonly aminet?: string };
@@ -27,21 +27,21 @@ export const COMPARATIVA = {
     aspecto: "",
     web: "Web",
     nota:
-      "Comparados el 27 de diciembre de 2026 con lo que publica cada autor: Tachyon 0.15.0 beta (del 28), Amelinium 2.1.5 (la de su web; en Aminet está la 2.1.4) y AmiFire 0.9.655 beta. Los tres avanzan cada semana. Si ves algo mal, avísame.",
+      "Comparados el 30 de diciembre de 2026 con lo que publica cada autor: Tachyon 0.17.0 beta, Amelinium 2.1.9 (la de su web; en Aminet está la 2.1.7) y AmiFire 0.9.691 beta (la de su web). Los tres avanzan cada semana. Si ves algo mal, avísame.",
     filas: [
-      ["Versión", "0.15.0 beta", "2.1.5", "0.9.655 beta"],
+      ["Versión", "0.17.0 beta", "2.1.9", "0.9.691 beta"],
       [
         "Máquinas",
         "68020 con FPU o mejor y AmigaOS 3.x. AmigaOS 4 y MorphOS, nativo. También Linux (PC y Raspberry Pi) y Windows.",
-        "Desde un 68000, con una versión mínima para AmigaOS 1.3. Versiones para AmigaOS 4, MorphOS, WarpOS, PowerUP y AROS (también en Raspberry Pi), y una experimental para Windows.",
-        "68020 o mejor (hay una versión para 68000), AmigaOS 3.1 o posterior y 8 MB de Fast. MorphOS, nativo. AROS, experimental. La de AmigaOS 4 nativa, en preparación.",
+        "Desde un 68000, con una versión mínima para AmigaOS 1.3. Versiones para AmigaOS 4, MorphOS, WarpOS, PowerUP y AROS (también en Raspberry Pi), y una experimental para Windows. Aprovecha una ZZ9000 o el VideoCore de un PiStorm.",
+        "68020 o mejor (hay una versión para 68000), AmigaOS 3.x y 8 MB de Fast. AmigaOS 4.1 y MorphOS, nativo. AROS, en PC de 64 bits y Raspberry Pi. WarpOS, experimental.",
       ],
       ["Interfaz", "En el Amiga, MUI 3.8 o 5.", "Propia, con sus menús y sus pestañas.", "Propia, al estilo de Firefox, y acepta sus temas."],
       [
         "HTML y CSS",
-        "HTML5 con Hubbub, el analizador de NetSurf. Flexbox, Grid, :has(), @layer, transformaciones y animaciones. Pasa el 82 % de las pruebas oficiales que medimos.",
-        "Motor propio, el mismo que usa su cliente de correo. Flexbox, Grid, :has() y @container.",
-        "Flexbox, Grid básico, variables CSS, @media, float y tablas.",
+        "HTML5 con Hubbub, el analizador de NetSurf. Flexbox, Grid y subgrid, :has(), @layer, @container, transformaciones en 2D y 3D y animaciones. Pasa el 82 % de las pruebas oficiales que medimos.",
+        "Motor propio, el mismo que usa su cliente de correo. Flexbox, Grid, :has(), @layer, @container y transformaciones.",
+        "Motor propio. Flexbox, Grid y subgrid, :has(), @container, transformaciones en 2D y 3D y animaciones.",
       ],
       [
         "Acid2 y Acid3",
@@ -51,40 +51,40 @@ export const COMPARATIVA = {
       ],
       [
         "JavaScript",
-        "QuickJS, encendido en todas las webs.",
-        "Propio, en las versiones _JS y en las de AROS y PowerPC. Viene apagado: se permite web a web.",
-        "AmigaJS, basado en QuickJS, como complemento. Viene apagado.",
+        "QuickJS, encendido en todas las webs. Sin WebAssembly.",
+        "Propio, en las versiones _JS y en las de AROS y PowerPC. Viene apagado: se permite web a web. WebAssembly, con un complemento.",
+        "AmigaJS, basado en QuickJS, como complemento. Viene apagado. Trae WebAssembly.",
       ],
       [
         "HTTPS",
         "AmiSSL 5 o 6 (en AmigaOS 4, la 6; en MorphOS, la OpenSSL del sistema), y comprueba el certificado del servidor.",
         "AmiSSL 5 o 6, o TLS propio. Con AmiSSL se le puede pedir que compruebe el certificado; si no, no lo comprueba, y su autor lo avisa.",
-        "AmiSSL 5. En MorphOS, OpenSSL incluido.",
+        "AmiSSL 5 o 6. En MorphOS, OpenSSL incluido. Comprueba el certificado, según su web.",
       ],
       [
         "Imágenes",
         "JPEG, PNG, GIF, BMP, WebP y SVG, decodificadas en el propio Amiga.",
         "JPEG, PNG, GIF, BMP, ICO y SVG. WebP, AVIF y JPEG XL con un complemento, o convertidas por un servicio de internet.",
-        "PNG, GIF animado, WebP, SVG e ICO. JPEG con el datatype del sistema.",
+        "JPEG, PNG, GIF, APNG, WebP, SVG e ICO, también animadas. Las demás, con los datatypes del sistema.",
       ],
-      ["Fuentes de las webs", "TTF, OTF, WOFF y WOFF2.", "TTF y WOFF. WOFF2 y OTF con un complemento.", "Su readme no lo dice."],
+      ["Fuentes de las webs", "TTF, OTF, WOFF y WOFF2.", "TTF y WOFF. WOFF2 y OTF con un complemento.", "TTF, OTF, WOFF y WOFF2, con tarjeta gráfica."],
       [
         "Vídeo y sonido",
         "Vídeo con sus controles, saltos y pantalla completa: a 360p en el Amiga y a 720p en un PC. YouTube, vídeos y cortos: en el Amiga, con una página ligera propia y hasta 360p.",
         "MP4 desde un 68040. YouTube, en su propio reproductor, en las versiones con JavaScript. Hasta 1080p si la CPU llega.",
-        "MP4 en los Amiga más rápidos y YouTube sin JavaScript, según su web. Radio por internet con un complemento.",
+        "MP4 en los Amiga más rápidos. YouTube, en una página ligera sin JavaScript o en la original con él. Radio por internet con un complemento.",
       ],
       [
         "Pestañas e historial",
-        "Pestañas, que vuelven al abrirlo, hasta cuatro ventanas, ventana privada, historial por días con búsqueda y marcadores con carpetas.",
+        "Pestañas, que vuelven al abrirlo, hasta cuatro ventanas, ventana privada, historial por días con búsqueda y marcadores con carpetas, que puede traerse de Chrome o Firefox.",
         "Pestañas, ventanas, historial y marcadores, que puede traerse de otros navegadores.",
-        "Pestañas, también privadas, historial y marcadores.",
+        "Pestañas, también privadas y con vista previa, historial y marcadores.",
       ],
       [
         "Además",
-        "Se actualiza con un clic, ARexx, modo lectura, baja y descomprime .lha, abre los PDF con lo del sistema, Inspeccionar, descargas en paralelo, 10 idiomas e informe de depuración.",
-        "Correo (Emalinium), ARexx y 12 idiomas. Con complementos: PDF, modo lectura, traductor, contraseñas, FTP y bloqueador de anuncios.",
-        "Gestor de contraseñas, bloqueador de anuncios, traductor, FTP, RSS, temas de Firefox, se actualiza con un clic y 7 idiomas, según su web.",
+        "Se actualiza con un clic, lector de RSS, ARexx, modo lectura, baja y descomprime .lha, abre los PDF con lo del sistema, Inspeccionar, descargas en paralelo, 10 idiomas e informe de depuración.",
+        "Correo (Emalinium), ARexx y 12 idiomas. Con complementos: PDF, RSS, modo lectura, traductor, contraseñas, FTP, torrents y bloqueador de anuncios.",
+        "Se actualiza con un clic, RSS, temas de Firefox y 7 idiomas. Con complementos: correo, IRC, FTP, PDF, traductor, contraseñas, inspector y bloqueador de anuncios. Todo, según su web.",
       ],
       ["Código", "Libre (MIT), en GitHub. Escrito en Dash.", "Gratis en Aminet. No publica el código.", "Gratis en Aminet. No publica el código."],
     ] satisfies readonly Fila[],
@@ -98,21 +98,21 @@ export const COMPARATIVA = {
     aspecto: "",
     web: "Website",
     nota:
-      "Compared on 27 December 2026, going by what each author publishes: Tachyon 0.15.0 beta (from the 28th), Amelinium 2.1.5 (from its website; Aminet has 2.1.4) and AmiFire 0.9.655 beta. All three move forward every week. If you spot a mistake, let me know.",
+      "Compared on 30 December 2026, going by what each author publishes: Tachyon 0.17.0 beta, Amelinium 2.1.9 (from its website; Aminet has 2.1.7) and AmiFire 0.9.691 beta (from its website). All three move forward every week. If you spot a mistake, let me know.",
     filas: [
-      ["Version", "0.15.0 beta", "2.1.5", "0.9.655 beta"],
+      ["Version", "0.17.0 beta", "2.1.9", "0.9.691 beta"],
       [
         "Machines",
         "68020 with FPU or better and AmigaOS 3.x. AmigaOS 4 and MorphOS, native. Also Linux (PC and Raspberry Pi) and Windows.",
-        "From a 68000, with a minimal build for AmigaOS 1.3. Builds for AmigaOS 4, MorphOS, WarpOS, PowerUP and AROS (Raspberry Pi too), plus an experimental one for Windows.",
-        "68020 or better (there's a 68000 build), AmigaOS 3.1 or later and 8 MB of Fast RAM. MorphOS, native. AROS, experimental. A native AmigaOS 4 build is on its way.",
+        "From a 68000, with a minimal build for AmigaOS 1.3. Builds for AmigaOS 4, MorphOS, WarpOS, PowerUP and AROS (Raspberry Pi too), plus an experimental one for Windows. It puts a ZZ9000 or a PiStorm's VideoCore to work.",
+        "68020 or better (there's a 68000 build), AmigaOS 3.x and 8 MB of Fast RAM. AmigaOS 4.1 and MorphOS, native. AROS, on 64-bit PCs and Raspberry Pi. WarpOS, experimental.",
       ],
       ["Interface", "On the Amiga, MUI 3.8 or 5.", "Its own, with menus and tabs.", "Its own, Firefox style, and it takes Firefox themes."],
       [
         "HTML and CSS",
-        "HTML5 with Hubbub, NetSurf's parser. Flexbox, Grid, :has(), @layer, transforms and animations. It passes 82 % of the official tests we measure.",
-        "Its own engine, shared with its email client. Flexbox, Grid, :has() and @container.",
-        "Flexbox, basic Grid, CSS variables, @media, float and tables.",
+        "HTML5 with Hubbub, NetSurf's parser. Flexbox, Grid and subgrid, :has(), @layer, @container, 2D and 3D transforms and animations. It passes 82 % of the official tests we measure.",
+        "Its own engine, shared with its email client. Flexbox, Grid, :has(), @layer, @container and transforms.",
+        "Its own engine. Flexbox, Grid and subgrid, :has(), @container, 2D and 3D transforms and animations.",
       ],
       [
         "Acid2 and Acid3",
@@ -122,40 +122,40 @@ export const COMPARATIVA = {
       ],
       [
         "JavaScript",
-        "QuickJS, on for every site.",
-        "Its own, in the _JS builds and the AROS and PowerPC ones. Off by default: allowed site by site.",
-        "AmigaJS, based on QuickJS, as an add-on. Off by default.",
+        "QuickJS, on for every site. No WebAssembly.",
+        "Its own, in the _JS builds and the AROS and PowerPC ones. Off by default: allowed site by site. WebAssembly with an add-on.",
+        "AmigaJS, based on QuickJS, as an add-on. Off by default. It includes WebAssembly.",
       ],
       [
         "HTTPS",
         "AmiSSL 5 or 6 (6 on AmigaOS 4; the system's OpenSSL on MorphOS), and it checks the server's certificate.",
         "AmiSSL 5 or 6, or built-in TLS. With AmiSSL it can be told to check the certificate; otherwise it doesn't, and its author says so.",
-        "AmiSSL 5. On MorphOS, built-in OpenSSL.",
+        "AmiSSL 5 or 6. On MorphOS, built-in OpenSSL. It checks the certificate, says its website.",
       ],
       [
         "Images",
         "JPEG, PNG, GIF, BMP, WebP and SVG, decoded on the Amiga itself.",
         "JPEG, PNG, GIF, BMP, ICO and SVG. WebP, AVIF and JPEG XL with an add-on, or converted by an online service.",
-        "PNG, animated GIF, WebP, SVG and ICO. JPEG through the system datatype.",
+        "JPEG, PNG, GIF, APNG, WebP, SVG and ICO, animated ones too. The rest, through the system datatypes.",
       ],
-      ["Web fonts", "TTF, OTF, WOFF and WOFF2.", "TTF and WOFF. WOFF2 and OTF with an add-on.", "Its readme doesn't say."],
+      ["Web fonts", "TTF, OTF, WOFF and WOFF2.", "TTF and WOFF. WOFF2 and OTF with an add-on.", "TTF, OTF, WOFF and WOFF2, with a graphics card."],
       [
         "Video and sound",
         "Video with controls, seeking and full screen: 360p on the Amiga, 720p on a PC. YouTube, videos and Shorts: on the Amiga, with its own light page and up to 360p.",
         "MP4 from a 68040. YouTube, in its own player, in the builds with JavaScript. Up to 1080p if the CPU keeps up.",
-        "MP4 on faster Amigas and YouTube without JavaScript, says its website. Internet radio with an add-on.",
+        "MP4 on faster Amigas. YouTube, in a light page without JavaScript or in the original one with it. Internet radio with an add-on.",
       ],
       [
         "Tabs and history",
-        "Tabs that come back when you open it, up to four windows, a private window, searchable history by day and bookmarks with folders.",
+        "Tabs that come back when you open it, up to four windows, a private window, searchable history by day and bookmarks with folders, which it can bring from Chrome or Firefox.",
         "Tabs, windows, history and bookmarks, which it can bring from other browsers.",
-        "Tabs, private ones too, history and bookmarks.",
+        "Tabs, private ones too and with previews, history and bookmarks.",
       ],
       [
         "Also",
-        "One-click updates, ARexx, reader mode, downloads and unpacks .lha files, opens PDFs with the system's tools, Inspect, parallel downloads, 10 languages and a debug report.",
-        "Email (Emalinium), ARexx and 12 languages. With add-ons: PDF, reader mode, translator, passwords, FTP and ad blocker.",
-        "Password manager, ad blocker, translator, FTP, RSS, Firefox themes, one-click updates and 7 languages, says its website.",
+        "One-click updates, RSS reader, ARexx, reader mode, downloads and unpacks .lha files, opens PDFs with the system's tools, Inspect, parallel downloads, 10 languages and a debug report.",
+        "Email (Emalinium), ARexx and 12 languages. With add-ons: PDF, RSS, reader mode, translator, passwords, FTP, torrents and ad blocker.",
+        "One-click updates, RSS, Firefox themes and 7 languages. With add-ons: email, IRC, FTP, PDF, translator, passwords, inspector and ad blocker. All of it, says its website.",
       ],
       ["Code", "Free software (MIT), on GitHub. Written in Dash.", "Free on Aminet. Source not published.", "Free on Aminet. Source not published."],
     ] satisfies readonly Fila[],
