@@ -131,7 +131,7 @@ export const CONTENIDO = {
           "AmigaOS 4.1. Ya trae MUI y la pila TCP/IP.",
           "AmiSSL 6.2 o posterior, para las webs con HTTPS. La que viene con el sistema es antigua y no sirve.",
           "Es un programa de PowerPC, hecho para tu sistema.",
-          "Ya funciona en una máquina real, un Sam460ex. Si tienes otra, cuéntame cómo te va.",
+          "Ya funciona en una máquina real: lo ha probado Javier de las Rivas en una Sam460ex con AmigaOS 4.1. Si tienes otra, cuéntame cómo te va.",
         ],
         instalar: "Descomprímelo y haz doble clic en Instalar.",
         amissl: "AmiSSL para AmigaOS 4, en Aminet",
@@ -141,7 +141,7 @@ export const CONTENIDO = {
         lista: [
           "MorphOS 3.20 o posterior. Trae ya todo lo que hace falta.",
           "Es un programa de PowerPC, hecho para tu sistema.",
-          "Ya funciona en una máquina real, un G5. Si tienes otra con MorphOS, cuéntame cómo te va.",
+          "Ya funciona en una máquina real: lo prueba Tolkien en un G5. Si tienes otra con MorphOS, cuéntame cómo te va.",
         ],
         instalar: "Descomprímelo y haz doble clic en Instalar.",
       },
@@ -330,7 +330,7 @@ export const CONTENIDO = {
         lista: [
           "Las páginas grandes, como Wikipedia, tardan bastante en un Amiga lento.",
           "En el Amiga, la página ligera de YouTube no trae comentarios, y su portada no enseña vídeos: hay que buscarlos.",
-          "Yo solo lo pruebo en emuladores. En máquinas reales me han contado que funciona en un G5 con MorphOS y en un Sam460ex con AmigaOS 4.",
+          "Yo solo lo pruebo en emuladores. En máquinas reales me han contado que funciona en un G5 con MorphOS y en una Sam460ex con AmigaOS 4.",
           "Las traducciones, salvo la castellana, no las ha repasado nadie que hable el idioma.",
         ],
         informe:
@@ -442,7 +442,7 @@ export const CONTENIDO = {
           "AmigaOS 4.1. MUI and the TCP/IP stack already come with it.",
           "AmiSSL 6.2 or later, for sites with HTTPS. The one that comes with the system is old and won't do.",
           "It's a PowerPC program, made for your system.",
-          "It already works on a real machine, a Sam460ex. If you have a different one, tell me how it goes.",
+          "It already works on a real machine: Javier de las Rivas has tried it on a Sam460ex with AmigaOS 4.1. If you have a different one, tell me how it goes.",
         ],
         instalar: "Unpack it and double-click Instalar.",
         amissl: "AmiSSL for AmigaOS 4, on Aminet",
@@ -452,7 +452,7 @@ export const CONTENIDO = {
         lista: [
           "MorphOS 3.20 or later. It already comes with everything you need.",
           "It's a PowerPC program, made for your system.",
-          "It already works on a real machine, a G5. If you have a different MorphOS machine, tell me how it goes.",
+          "It already works on a real machine: Tolkien tests it on a G5. If you have a different MorphOS machine, tell me how it goes.",
         ],
         instalar: "Unpack it and double-click Instalar.",
       },
