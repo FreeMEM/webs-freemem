@@ -9,6 +9,7 @@ token; con GITHUB_TOKEN en el entorno, más).
 Escribe el fichero solo si cambia, y dice qué ha cambiado (la salida vacía es que no hay nada nuevo).
 """
 import fnmatch
+import functools
 import json
 import os
 import sys
@@ -47,6 +48,9 @@ FUENTES = {
 }
 
 
+# (una vez por repositorio: tres webs miran las versiones de Dash, y actualizar.py pasa por aquí cada 5 minutos; sin esto se
+# gastaban las 60 consultas por hora y las webs dejaban de publicarse un rato)
+@functools.lru_cache(maxsize=None)
 def api(ruta):
     pet = urllib.request.Request(f"https://api.github.com/{ruta}", headers={"Accept": "application/vnd.github+json"})
     if os.environ.get("GITHUB_TOKEN"):
