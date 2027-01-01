@@ -24,9 +24,9 @@ export const CONTENIDO = {
     estado: {
       titulo: "Estado",
       lineas: [
-        "En desarrollo. Todo lo hecho se ha probado en el emulador QEMU, en ARM y en PC; nada todavía en una máquina real.",
+        "En desarrollo. Ya arranca en una Raspberry Pi 5 de verdad, con el escritorio, el teclado, el ratón y la caja Amiga. El resto se ha probado en el emulador QEMU, en ARM y en PC.",
         "Ya hay escritorio, caja Amiga y caja Linux, pero aún no hay ninguna versión que se pueda descargar o instalar.",
-        "Estado al 1 de diciembre de 2026.",
+        "Estado al 1 de enero de 2027.",
       ],
     },
     verMarcha: "Ver capturas",
@@ -118,9 +118,9 @@ export const CONTENIDO = {
     estado: {
       titulo: "Status",
       lineas: [
-        "In development. Everything done so far has been tested in the QEMU emulator, on ARM and on PC; nothing on a real machine yet.",
+        "In development. It already boots on a real Raspberry Pi 5, with the desktop, keyboard, mouse and the Amiga box. The rest has been tested in the QEMU emulator, on ARM and on PC.",
         "There is a desktop, an Amiga box and a Linux box, but no release you can download or install yet.",
-        "Status as of 1 December 2026.",
+        "Status as of 1 January 2027.",
       ],
     },
     verMarcha: "See screenshots",

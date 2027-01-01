@@ -235,8 +235,8 @@ export const COMPONENTES: Componente[] = [
     f("USB DWC2", "El USB de la Pi: teclado y ratón con concentrador", "juicio: 2 de 3", "disco USB; probarlo en la placa"),
     f("USB DWC2", "The Pi's USB: keyboard and mouse through a hub", "judgement: 2 of 3", "USB disk; testing it on the board")),
   c("serv", 78,
-    f("USB xHCI", "USB del PCIe: QEMU, portátiles, el VL805 de la Pi 4 y el RP1 de la Pi 5. Teclado y ratón de arranque y tabletas (puntero absoluto, como el de las máquinas virtuales)", "7 de 9 pasos", "conectar en marcha, USB 3, isócronas; los dos xHCI de la Pi 5, escritos sin probar en placa"),
-    f("USB xHCI", "USB over PCIe: QEMU, laptops, the Pi 4's VL805 and the Pi 5's RP1. Boot keyboards and mice, and tablets (absolute pointer, as in virtual machines)", "7 of 9 steps", "hot plugging, USB 3, isochronous transfers; the Pi 5's two xHCIs, written but untested on a board")),
+    f("USB xHCI", "USB del PCIe: QEMU, portátiles, el VL805 de la Pi 4 y el RP1 de la Pi 5. Teclado y ratón de arranque y tabletas (puntero absoluto, como el de las máquinas virtuales)", "7 de 9 pasos", "conectar en marcha, USB 3, isócronas; en una Pi 5 de verdad, solo probados el teclado y el ratón"),
+    f("USB xHCI", "USB over PCIe: QEMU, laptops, the Pi 4's VL805 and the Pi 5's RP1. Boot keyboards and mice, and tablets (absolute pointer, as in virtual machines)", "7 of 9 steps", "hot plugging, USB 3, isochronous transfers; on a real Pi 5, only the keyboard and mouse have been tested")),
   c("serv", 43,
     f("Red: servicio y pila TCP/IP", "smoltcp en su proceso: IPv4, IPv6, DHCP y mDNS (S13)", "juicio: 3 de 7 (IPv4, DHCP y TCP saliente)", "IPv6, mDNS, UDP, escuchar; relanzarlo sin perder la tarjeta; SACK si hace falta al medir (S12b)"),
     f("Network: service and TCP/IP stack", "smoltcp in its own process: IPv4, IPv6, DHCP and mDNS (S13)", "judgement: 3 of 7 (IPv4, DHCP and outgoing TCP)", "IPv6, mDNS, UDP, listening; restarting it without losing the card; SACK if measuring shows it is needed (S12b)")),
@@ -316,9 +316,9 @@ export const COMPONENTES: Componente[] = [
     f("Review R1 to R19", "Speed, security and stability fixes from the report", "18 of 19 steps (17 done; R18 and R19 halfway)", "from R18, all of K1 and K5; from R19, the rest of fast user switching; from R10, RNG200 and testing on a board")),
 
   // Hardware
-  c("hw", 0,
-    f("Arranque en placa real", "La Pi 4, la Pi 5 o la Pi 3 de verdad", "sin ningún arranque registrado en placa", "todo: la imagen de la Pi 4 y la tarjeta de la Pi 5 se generan, pero sin probar; tryboot, PCIe, red, HVS y HDMI"),
-    f("Booting on a real board", "A real Pi 4, Pi 5 or Pi 3", "no boot on a board recorded yet", "everything: the Pi 4 image and the Pi 5 card are built, but untested; tryboot, PCIe, network, HVS and HDMI")),
+  c("hw", 33,
+    f("Arranque en placa real", "La Pi 4, la Pi 5 o la Pi 3 de verdad", "1 de 3 placas: la Pi 5, con escritorio, teclado, ratón y caja Amiga", "en la Pi 5, red, sonido, HVS y la instalación; la Pi 4 y la Pi 3, sin probar"),
+    f("Booting on a real board", "A real Pi 4, Pi 5 or Pi 3", "1 of 3 boards: the Pi 5, with desktop, keyboard, mouse and Amiga box", "on the Pi 5, network, sound, HVS and installing; the Pi 4 and Pi 3, untested")),
   c("hw", 20,
     f("Otros ordenadores ARM", "CM5, portátiles con Snapdragon y Mac (S24)", "1 de 5 pasos de S24 (arrancar con ACPI, en QEMU)", "todo en máquinas de verdad; U7, el JIT sin big-endian, va en el banco de pruebas y aún no en la caja"),
     f("Other ARM computers", "CM5, Snapdragon laptops and Macs (S24)", "1 of 5 steps in S24 (booting with ACPI, on QEMU)", "everything on real machines; U7, the JIT without big-endian, works in the test bench but not in the box yet")),
@@ -332,18 +332,18 @@ export const estado = (n: number) => (n >= 80 ? "hecho" : n > 0 ? "curso" : "pla
 
 export const NOTAS: Record<Idioma, string[]> = {
   es: [
-    "Nada se ha probado aún en una placa de verdad. Las imágenes de la Pi 4 y la Pi 5 se generan, pero lo de HVS, V3D, PCIe, EMMC2, el USB de la placa y el apagado es código escrito, no código que funciona.",
+    "En una placa de verdad solo se ha probado la Pi 5: arranca con el escritorio, el teclado, el ratón y la caja Amiga. La imagen de la Pi 4 se genera, pero no se ha probado en la placa.",
     "La hoja de ruta hacia DashOS 0.1 (S15) va por un 65 %, a juicio: H1 a H4 hechos; H5 a un 60 % en noviembre (MUI ya va); H7 a un 70 % (faltan las caras del kit); H6 y H8 a cero. Fuera de la 0.1, la caja Linux (H9) ya abre Firefox.",
     "Las cifras marcadas \"juicio\" no tienen pasos contados en su diseño. La de Dash sale de su bitácora, sin volver a ejecutar sus tests.",
     "La caja Amiga carga bibliotecas de disco y usa el AmigaOS que ponga el usuario como capa (DashOS no trae ROM ni Workbench). MUI 5 ya funciona en ella.",
-    "Recuento hecho el 13 de noviembre de 2026 con las bitácoras del proyecto (docs/*_LOOP.md y docs/bitacoras/) y sus diseños, sobre la rama revision. El 1 de diciembre se pusieron al día las filas que más habían cambiado (JIT, MUI, chips, monitor y paquetes) y se añadieron el PC, RelevoJIT y la caja Amiga en Linux y en AROS; el resto sigue con el recuento de noviembre.",
+    "Recuento hecho el 13 de noviembre de 2026 con las bitácoras del proyecto (docs/*_LOOP.md y docs/bitacoras/) y sus diseños, sobre la rama revision. El 1 de diciembre se pusieron al día las filas que más habían cambiado (JIT, MUI, chips, monitor y paquetes) y se añadieron el PC, RelevoJIT y la caja Amiga en Linux y en AROS; el resto sigue con el recuento de noviembre. El 1 de enero de 2027 se añadió el arranque en la Pi 5 de verdad.",
   ],
   en: [
-    "Nothing has been tested on a real board yet. The Pi 4 and Pi 5 images are built, but the HVS, V3D, PCIe, EMMC2, on-board USB and power-off code is written code, not working code.",
+    "Only the Pi 5 has been tested on a real board: it boots with the desktop, keyboard, mouse and the Amiga box. The Pi 4 image is built, but it has not been tested on the board.",
     "The roadmap towards DashOS 0.1 (S15) is at about 65 %, by judgement: H1 to H4 done; H5 at 60 % in November (MUI works now); H7 at 70 % (the kit faces are missing); H6 and H8 at zero. Outside 0.1, the Linux box (H9) already opens Firefox.",
     "Figures marked \"judgement\" have no counted steps in their design. The Dash figure comes from its work log, without running its tests again.",
     "The Amiga box loads disk libraries and uses the AmigaOS the user provides as a layer (DashOS ships no ROM or Workbench). MUI 5 now works in it.",
-    "Count made on 13 November 2026 from the project's work logs (docs/*_LOOP.md and docs/bitacoras/) and its designs, on the revision branch. On 1 December the rows that had changed most were updated (JIT, MUI, chips, monitor and packages) and the PC, RelevoJIT and the Amiga box on Linux and on AROS were added; the rest still has the November count.",
+    "Count made on 13 November 2026 from the project's work logs (docs/*_LOOP.md and docs/bitacoras/) and its designs, on the revision branch. On 1 December the rows that had changed most were updated (JIT, MUI, chips, monitor and packages) and the PC, RelevoJIT and the Amiga box on Linux and on AROS were added; the rest still has the November count. Booting on a real Pi 5 was added on 1 January 2027.",
   ],
 };
 

@@ -3,8 +3,8 @@ import type { Idioma } from "retro";
 /**
  * Las características clave, en grupos (como la portada de redox-os.org), cada una con su estado. Al día del
  * 13/11/2026, puesto al día el 1/12/2026 con el README del repositorio (ARM, x86-64 y la caja en Linux): el estado que dio la sesión de DashOS sobre la rama revision (y lo hecho en ramas aún sin unir), con
- * docs/REVISION_LOOP.md y docs/diseño/RESUMEN.md. Todo lo "hecho" está probado en QEMU, no en una placa real.
- * No publicar: que la Pi 4 o la Pi 5 funcionen en hardware real, cifras que no estén medidas, ni la tienda.
+ * docs/REVISION_LOOP.md y docs/diseño/RESUMEN.md. Todo lo "hecho" está probado en QEMU; en una placa real,
+ * solo la Pi 5 y solo lo que dice docs/bitacoras/pi5.md. No publicar: que la Pi 4 funcione en hardware real, cifras que no estén medidas, ni la tienda.
  */
 export type EstadoClave = "hecho" | "curso" | "plan";
 type Grupo = { titulo: string; items: [EstadoClave, string][] };
@@ -95,7 +95,8 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
           ["hecho", "PC x86-64 en QEMU: todos los núcleos, xHCI, NVMe, IOMMU y el mismo escritorio que en ARM"],
           ["hecho", "La caja Amiga en PC con RelevoJIT, nuestro JIT 68k para x86"],
           ["hecho", "Pendrive en vivo con instalador, que puede hacer sitio encogiendo Windows"],
-          ["curso", "Imágenes para Raspberry Pi 4 y Pi 5 y el pendrive de PC, aún sin probar en una máquina real"],
+          ["curso", "Raspberry Pi 5 de verdad: arranca con el escritorio, el teclado, el ratón y la caja Amiga; aún no se puede instalar"],
+          ["curso", "Imagen para la Raspberry Pi 4 y el pendrive de PC, aún sin probar en una máquina real"],
           ["plan", "Otros ordenadores ARM que arrancan por UEFI: placas y portátiles"],
         ],
       },
@@ -196,7 +197,8 @@ export const CLAVES: Record<Idioma, { titulo: string; texto: string; estados: Re
           ["hecho", "x86-64 PC on QEMU: all cores, xHCI, NVMe, IOMMU and the same desktop as on ARM"],
           ["hecho", "The Amiga box on PC with RelevoJIT, our own 68k JIT for x86"],
           ["hecho", "Live USB stick with an installer that can make room by shrinking Windows"],
-          ["curso", "Images for the Raspberry Pi 4 and Pi 5 and the PC USB stick, not yet tested on a real machine"],
+          ["curso", "A real Raspberry Pi 5: it boots with the desktop, keyboard, mouse and the Amiga box; it cannot be installed yet"],
+          ["curso", "Image for the Raspberry Pi 4 and the PC USB stick, not yet tested on a real machine"],
           ["plan", "Other ARM computers that boot via UEFI: boards and laptops"],
         ],
       },
